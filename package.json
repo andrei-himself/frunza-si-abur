@@ -1,0 +1,15 @@
+{
+  "name": "frunza-si-abur",
+  "version": "1.0.0",
+  "description": "Site-ul ceainăriei Frunză și Abur — proiect Tehnici Web",
+  "private": true,
+  "scripts": {
+    "css": "sass resurse/scss:resurse/css",
+    "css:watch": "sass --watch resurse/scss:resurse/css"
+  },
+  "author": "Andrei Marius Coșniță",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

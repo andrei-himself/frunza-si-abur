@@ -27,10 +27,12 @@
         <link rel="stylesheet" href="resurse/css/reset.css">
         <link rel="stylesheet" href="resurse/css/general.css">
         <link rel="stylesheet" href="resurse/css/layout.css">
+        <link rel="stylesheet" href="resurse/css/nav.css">
         <link rel="stylesheet" href="resurse/css/tabel.css">
         <link rel="stylesheet" href="resurse/css/taburi.css">
         <link rel="stylesheet" href="resurse/css/link-top.css">
         <link rel="stylesheet" href="resurse/css/mathml.css">
+        <link rel="stylesheet" href="resurse/css/print.css" media="print">
     </head>
     <body id="inceput">
         <header>
@@ -40,9 +42,16 @@
                 <p>Ceainărie în București, cu ceai de specialitate</p>
             </hgroup>
             <nav aria-label="Meniul principal">
-                <ul>
+                <label id="hamburger" for="ch-meniu">
+                    <span class="bara"></span>
+                    <span class="bara"></span>
+                    <span class="bara"></span>
+                    <span class="text-ascuns">Deschide meniul</span>
+                </label>
+                <input type="checkbox" id="ch-meniu">
+                <ul class="meniu">
                     <li>
-                        <a href="/">Acasă</a>
+                        <a href="/" class="acasa"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="text-optiune">Acasă</span></a>
                         <ul>
                             <li><a href="#prezentare">Prezentare</a></li>
                             <li><a href="#ghid-preparare">Ghid de preparare</a></li>
@@ -51,9 +60,19 @@
                             <li><a href="#intrebari">Întrebări frecvente</a></li>
                         </ul>
                     </li>
-                    <li><a href="/produse">Ceaiuri</a></li>
-                    <li><a href="/galerie">Galerie</a></li>
-                    <li><a href="/despre">Despre noi</a></li>
+                    <li>
+                        <a href="/produse"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span class="text-optiune">Ceaiuri</span></a>
+                    </li>
+                    <li>
+                        <a href="/galerie"><i class="fa-solid fa-images" aria-hidden="true"></i><span class="text-optiune">Galerii</span></a>
+                        <ul>
+                            <li><a href="/galerie">Galerie statică</a></li>
+                            <li><a href="/galerie-animata">Galerie animată</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="/despre"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="text-optiune">Despre noi</span></a>
+                    </li>
                 </ul>
             </nav>
         </header>
@@ -113,9 +132,9 @@
                             <tr>
                                 <th scope="col">Familie</th>
                                 <th scope="col">Ceai</th>
-                                <th scope="col">Temperatura apei</th>
+                                <th scope="col">Apă</th>
                                 <th scope="col">Cantitate</th>
-                                <th scope="col">Timp de infuzare</th>
+                                <th scope="col">Infuzare</th>
                                 <th scope="col">Reinfuzări</th>
                             </tr>
                         </thead>
@@ -125,29 +144,29 @@
                                 <td>Sencha</td>
                                 <td>70–80 °C</td>
                                 <td>3 g</td>
-                                <td>1 minut</td>
+                                <td>1 min</td>
                                 <td>2–3</td>
                             </tr>
                             <tr>
                                 <td>Gyokuro</td>
                                 <td>50–60 °C</td>
                                 <td>5 g</td>
-                                <td>2 minute</td>
+                                <td>2 min</td>
                                 <td>3</td>
                             </tr>
                             <tr>
                                 <td>Matcha</td>
                                 <td>75–80 °C</td>
                                 <td>2 g</td>
-                                <td>se bate 30 de secunde</td>
-                                <td>nu se reinfuzează</td>
+                                <td>30 s, bătut</td>
+                                <td>nu</td>
                             </tr>
                             <tr>
                                 <th scope="row">Oolong</th>
                                 <td>Tieguanyin</td>
                                 <td>90–95 °C</td>
                                 <td>5 g</td>
-                                <td>30–60 de secunde</td>
+                                <td>30–60 s</td>
                                 <td>5–7</td>
                             </tr>
                             <tr>
@@ -155,14 +174,14 @@
                                 <td>Darjeeling</td>
                                 <td>90 °C</td>
                                 <td>3 g</td>
-                                <td>3 minute</td>
+                                <td>3 min</td>
                                 <td>1–2</td>
                             </tr>
                             <tr>
                                 <td>Assam</td>
                                 <td>95–100 °C</td>
                                 <td>3 g</td>
-                                <td>4 minute</td>
+                                <td>4 min</td>
                                 <td>1</td>
                             </tr>
                             <tr>
@@ -170,7 +189,7 @@
                                 <td>Bai Mudan</td>
                                 <td>80–85 °C</td>
                                 <td>4 g</td>
-                                <td>3–4 minute</td>
+                                <td>3–4 min</td>
                                 <td>2–3</td>
                             </tr>
                             <tr>
@@ -178,17 +197,69 @@
                                 <td>Rooibos</td>
                                 <td>100 °C</td>
                                 <td>3 g</td>
-                                <td>5–6 minute</td>
+                                <td>5–6 min</td>
                                 <td>1</td>
                             </tr>
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="6">Valorile sunt orientative. În stil gongfu (vas mic, mai multă frunză) primele infuzii durează doar 10–20 de secunde.</td>
+                                <td colspan="6">Valorile sunt orientative (s = secunde, min = minute). Matcha nu se reinfuzează, pentru că pulberea se bea cu totul. În stil gongfu (vas mic, mai multă frunză) primele infuzii durează doar 10–20 de secunde.</td>
                             </tr>
                         </tfoot>
                     </table>
                 </div>
+
+                <section id="gongfu">
+                    <h3>Infuzii în stil gongfu</h3>
+                    <p>
+                        <dfn>Gongfu cha</dfn> este metoda chinezească de preparare în care folosim un vas mic, mult ceai și infuzii
+                        foarte scurte, repetate de mai multe ori; fiecare infuzie scoate la iveală alte arome ale aceleiași frunze.
+                    </p>
+                    <p>
+                        Ceaiul verde se prepară cu apă <em>caldă</em>, nu clocotită. Pentru oolong, în stil gongfu, prima infuzie
+                        durează <s>3 minute</s> <ins>15 secunde</ins>, iar fiecare infuzie următoare durează cu câteva secunde mai mult.
+                        Timpul total de infuzare pentru <i>n</i> infuzii se calculează astfel:
+                    </p>
+                    <div class="formula">
+                        <math display="block">
+                            <mrow>
+                                <mi>T</mi>
+                                <mo>=</mo>
+                                <munderover>
+                                    <mo>∑</mo>
+                                    <mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow>
+                                    <mi>n</mi>
+                                </munderover>
+                                <mrow>
+                                    <mo>(</mo>
+                                    <msub><mi>t</mi><mn>1</mn></msub>
+                                    <mo>+</mo>
+                                    <mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                                    <mo>⋅</mo>
+                                    <mi>Δ</mi><mi>t</mi>
+                                    <mo>)</mo>
+                                </mrow>
+                                <mo>=</mo>
+                                <mi>n</mi><mo>⋅</mo><msub><mi>t</mi><mn>1</mn></msub>
+                                <mo>+</mo>
+                                <mfrac>
+                                    <mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                                    <mn>2</mn>
+                                </mfrac>
+                                <mo>⋅</mo>
+                                <mi>Δ</mi><mi>t</mi>
+                            </mrow>
+                        </math>
+                    </div>
+                    <p>
+                        De exemplu, pentru 6 infuzii, cu prima de 15 secunde și câte 5 secunde în plus la fiecare, ceaiul stă în
+                        apă 165 de secunde în total, adică mai puțin de 3 minute pentru șase cești.
+                    </p>
+                    <p>
+                        Ceremonia ceaiului japoneză pornește din aceeași idee de atenție la detalii. Despre obiectele folosite în ceremonie puteți citi la
+                        <a href="https://ro.wikipedia.org/wiki/Ceremonia_japonez%C4%83_a_ceaiului#Obiectele_ceremoniei">https://<wbr>ro.wikipedia.org/<wbr>wiki/<wbr>Ceremonia_<wbr>japoneză_<wbr>a_<wbr>ceaiului<wbr>#Obiectele_<wbr>ceremoniei</a>.
+                    </p>
+                </section>
             </section>
 
             <section id="evenimente">
@@ -261,58 +332,6 @@
                             alt="Două boluri cu matcha bătut, servite pe tăvi de lemn alături de dulciuri japoneze">
                         <figcaption>Matcha bătut, servit cu dulciuri japoneze <i lang="ja">wagashi</i>.</figcaption>
                     </figure>
-                </section>
-
-                <section id="gongfu">
-                    <h3>Infuzii în stil gongfu</h3>
-                    <p>
-                        <dfn>Gongfu cha</dfn> este metoda chinezească de preparare în care folosim un vas mic, mult ceai și infuzii
-                        foarte scurte, repetate de mai multe ori; fiecare infuzie scoate la iveală alte arome ale aceleiași frunze.
-                    </p>
-                    <p>
-                        Ceaiul verde se prepară cu apă <em>caldă</em>, nu clocotită. Pentru oolong, în stil gongfu, prima infuzie
-                        durează <s>3 minute</s> <ins>15 secunde</ins>, iar fiecare infuzie următoare durează cu câteva secunde mai mult.
-                        Timpul total de infuzare pentru <i>n</i> infuzii se calculează astfel:
-                    </p>
-                    <div class="formula">
-                        <math display="block">
-                            <mrow>
-                                <mi>T</mi>
-                                <mo>=</mo>
-                                <munderover>
-                                    <mo>∑</mo>
-                                    <mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow>
-                                    <mi>n</mi>
-                                </munderover>
-                                <mrow>
-                                    <mo>(</mo>
-                                    <msub><mi>t</mi><mn>1</mn></msub>
-                                    <mo>+</mo>
-                                    <mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
-                                    <mo>⋅</mo>
-                                    <mi>Δ</mi><mi>t</mi>
-                                    <mo>)</mo>
-                                </mrow>
-                                <mo>=</mo>
-                                <mi>n</mi><mo>⋅</mo><msub><mi>t</mi><mn>1</mn></msub>
-                                <mo>+</mo>
-                                <mfrac>
-                                    <mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
-                                    <mn>2</mn>
-                                </mfrac>
-                                <mo>⋅</mo>
-                                <mi>Δ</mi><mi>t</mi>
-                            </mrow>
-                        </math>
-                    </div>
-                    <p>
-                        De exemplu, pentru 6 infuzii, cu prima de 15 secunde și câte 5 secunde în plus la fiecare, ceaiul stă în
-                        apă 165 de secunde în total, adică mai puțin de 3 minute pentru șase cești.
-                    </p>
-                    <p>
-                        Ceremonia ceaiului japoneză pornește din aceeași idee de atenție la detalii. Despre obiectele folosite în ceremonie puteți citi la
-                        <a href="https://ro.wikipedia.org/wiki/Ceremonia_japonez%C4%83_a_ceaiului#Obiectele_ceremoniei">https://<wbr>ro.wikipedia.org/<wbr>wiki/<wbr>Ceremonia_<wbr>japoneză_<wbr>a_<wbr>ceaiului<wbr>#Obiectele_<wbr>ceremoniei</a>.
-                    </p>
                 </section>
 
                 <section id="videoclipuri">

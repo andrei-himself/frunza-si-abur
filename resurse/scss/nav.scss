@@ -1,0 +1,338 @@
+// Etapa 3: meniul site-ului (cerința individuală „variante-meniu”) și bonusurile pentru hamburger.
+// Se compilează în resurse/css/nav.css cu: npm run css   (sau npm run css:watch în timpul lucrului)
+
+// ---------- Variabile SASS (valori care se repetă) ----------
+$ecran-mediu: 1000px;
+$ecran-mic: 700px;
+
+$durata-culoare: 0.4s;        // schimbarea culorii textului la hover
+$durata-submeniu: 0.45s;      // scalarea submeniului pe ecran mare
+$durata-masca: 0.7s;          // apariția prin mască pe ecran mic
+
+$inaltime-optiune: 3rem;
+$latime-submeniu: 12rem;
+
+// Hamburger (bonusuri): 3 bare poziționate absolut, cu animații decalate.
+$nr-bare: 3;
+$inaltime-bara: 0.25rem;
+$spatiu-intre-bare: 0.4rem;
+$latime-hamburger: 2rem;
+$intarziere-bara: 300ms;      // t: fiecare bară își începe animația cu t ms după cea anterioară
+
+// ---------- Variabile CSS care depind de tema cromatică (pe body) ----------
+body {
+    --meniu-fundal: var(--c-verde-inchis);
+    --meniu-text: var(--c-crem);
+    --meniu-text-hover: var(--c-piersica);
+    --meniu-fundal-hover: var(--c-verde);
+    --submeniu-fundal: var(--c-verde-inchis);
+    --submeniu-border: var(--c-lut);
+    --hamburger-bara: var(--c-crem);
+    --hamburger-bara-inceput: var(--c-lut);
+    --hamburger-bara-mijloc: var(--c-salvie);
+    --masca-opac: var(--c-verde-inchis);  // pentru mască contează doar opacitatea culorii
+}
+
+// ---------- Blocuri reutilizate ----------
+
+// Textul care se schimbă treptat la hover: folosit de opțiunile principale și de submeniuri (@extend).
+%tranzitie-culoare {
+    color: var(--meniu-text);
+    text-decoration: none;
+    transition: color $durata-culoare ease, background-color $durata-culoare ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--meniu-text-hover);
+    }
+}
+
+// Ascunde vizual un element, dar îl lasă citit de cititoarele de ecran.
+// Mixin (nu @extend), pentru că se folosește și în interiorul @media.
+@mixin ascuns-vizual {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// Anulează mixinul de mai sus (folosit pe ecran mic, unde textul opțiunilor reapare).
+@mixin vizibil {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+}
+
+// ---------- Meniul pe ecran mare ----------
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spatiu);
+
+    hgroup,
+    hgroup p {
+        margin-block-end: 0;
+    }
+}
+
+header nav {
+    .text-ascuns,
+    #ch-meniu {
+        @include ascuns-vizual;
+    }
+
+    #hamburger {
+        display: none;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        margin: 0;
+    }
+
+    .meniu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+
+        > li {
+            position: relative;
+
+            > a {
+                @extend %tranzitie-culoare;
+                display: flex;
+                align-items: center;
+                gap: 0.45em;
+                min-height: $inaltime-optiune;
+                padding: 0 0.9rem;
+                font-weight: 700;
+                border-radius: 0.5rem;
+
+                &:hover,
+                &:focus-visible {
+                    background-color: var(--meniu-fundal-hover);
+                }
+            }
+
+            // Submeniul: se scalează de la 0 la dimensiunea completă (pe ambele axe),
+            // pornind de la mijlocul marginii de jos a butonului.
+            > ul {
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                z-index: 30;
+                min-width: $latime-submeniu;
+                padding: 0.4rem 0;
+                background-color: var(--submeniu-fundal);
+                border-top: 0.2rem solid var(--submeniu-border);
+                border-radius: 0 0 0.6rem 0.6rem;
+                box-shadow: 0 0.4rem 1rem var(--c-umbra);
+                transform-origin: top center;
+                transform: translateX(-50%) scale(0);
+                visibility: hidden;
+                transition: transform $durata-submeniu ease, visibility $durata-submeniu;
+
+                a {
+                    @extend %tranzitie-culoare;
+                    display: block;
+                    padding: 0.5rem 1rem;
+                    white-space: nowrap;
+                }
+            }
+
+            &:hover > ul,
+            &:focus-within > ul {
+                transform: translateX(-50%) scale(1);
+                visibility: visible;
+            }
+        }
+
+        // Prima opțiune: inițial doar căsuța; textul „Acasă” apare treptat la hover.
+        .acasa .text-optiune {
+            display: inline-block;
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: max-width $durata-culoare ease, opacity $durata-culoare ease;
+        }
+
+        .acasa:hover .text-optiune,
+        .acasa:focus-visible .text-optiune {
+            max-width: 6em;
+            opacity: 1;
+        }
+    }
+}
+
+// ---------- Ecran mediu: text mai mic și doar iconurile la opțiunile principale ----------
+@media screen and (max-width: $ecran-mediu) {
+    header nav .meniu {
+        font-size: 0.9rem;
+
+        > li > a {
+            padding: 0 0.8rem;
+            font-size: 1.15rem;   // iconurile rămân ușor de apăsat
+
+            .text-optiune {
+                @include ascuns-vizual;
+            }
+        }
+
+        > li > ul a {
+            font-size: 0.9rem;
+        }
+    }
+}
+
+// ---------- Ecran mic: hamburger menu ----------
+@keyframes apare-bara {
+    0% {
+        opacity: 0;
+        transform: translateX(-120%) scaleX(0.3);
+        background-color: var(--hamburger-bara-inceput);
+    }
+
+    55% {
+        opacity: 0.7;
+        transform: translateX(15%) scaleX(1.15);
+        background-color: var(--hamburger-bara-mijloc);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scaleX(1);
+        background-color: var(--hamburger-bara);
+    }
+}
+
+@media screen and (max-width: $ecran-mic) {
+    header {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        // Iconul de meniu stă în stânga titlului.
+        nav {
+            order: -1;
+        }
+    }
+
+    header nav {
+        #hamburger {
+            display: block;
+            position: relative;
+            width: $latime-hamburger;
+            height: $nr-bare * $inaltime-bara + ($nr-bare - 1) * $spatiu-intre-bare;
+            cursor: pointer;
+        }
+
+        // Bonus: iconul e făcut din 3 span-uri poziționate absolut în container.
+        .bara {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: $inaltime-bara;
+            border-radius: $inaltime-bara;
+            background-color: var(--hamburger-bara);
+            // Bonus: apariția iconului pe ecran mic e animată (culoare, transformare, opacitate).
+            animation: apare-bara 0.9s ease-out both;
+        }
+
+        // Bonus: poziția fiecărei bare și întârzierea animației ei sunt generate cu @for.
+        @for $i from 1 through $nr-bare {
+            .bara:nth-child(#{$i}) {
+                top: ($i - 1) * ($inaltime-bara + $spatiu-intre-bare);
+                animation-delay: ($i - 1) * $intarziere-bara;
+            }
+        }
+
+        // Meniul ascuns acoperă pagina sub header și apare de sus în jos printr-o mască în gradient.
+        .meniu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            flex-direction: column;
+            gap: 0;
+            padding: 0.5rem 0;
+            text-align: center;
+            background-color: var(--meniu-fundal);
+            border-radius: 0 0 var(--raza-zona) var(--raza-zona);
+            box-shadow: 0 0.6rem 1.2rem var(--c-umbra);
+            visibility: hidden;
+            mask-image: linear-gradient(to bottom, var(--masca-opac) 40%, transparent 60%);
+            mask-size: 100% 250%;
+            mask-repeat: no-repeat;
+            mask-position: 0 100%;
+            transition: mask-position $durata-masca ease, visibility $durata-masca;
+
+            > li > a {
+                justify-content: center;
+                min-height: 2.6rem;
+                border-radius: 0;
+                font-size: 1rem;
+
+                // Pe ecran mic textul opțiunilor reapare (pe ecran mediu erau doar iconurile).
+                .text-optiune {
+                    @include vizibil;
+                }
+            }
+
+            // Pe ecran mic opțiunea pentru prima pagină rămâne doar căsuța.
+            .acasa .text-optiune,
+            .acasa:hover .text-optiune,
+            .acasa:focus-visible .text-optiune {
+                @include ascuns-vizual;
+            }
+
+            // Submeniurile se deschid sub opțiune, tot prin mască în gradient.
+            > li > ul {
+                position: static;
+                min-width: 0;
+                padding: 0;
+                border-top: none;
+                border-radius: 0;
+                box-shadow: none;
+                transform: none;
+                visibility: visible;
+                max-height: 0;
+                overflow: hidden;
+                mask-image: linear-gradient(to bottom, var(--masca-opac) 40%, transparent 60%);
+                mask-size: 100% 250%;
+                mask-repeat: no-repeat;
+                mask-position: 0 100%;
+                transition: max-height $durata-masca ease, mask-position $durata-masca ease;
+            }
+
+            > li:hover > ul,
+            > li:focus-within > ul {
+                transform: none;
+                max-height: 20rem;
+                mask-position: 0 0;
+            }
+        }
+
+        #ch-meniu:checked ~ .meniu {
+            visibility: visible;
+            mask-position: 0 0;
+        }
+    }
+
+    // Focus vizibil pe hamburger când checkbox-ul ascuns primește focus de la tastatură.
+    header nav:has(#ch-meniu:focus-visible) #hamburger {
+        outline: 0.15rem solid var(--meniu-text-hover);
+        outline-offset: 0.3rem;
+    }
+}

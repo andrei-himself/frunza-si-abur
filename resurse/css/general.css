@@ -189,8 +189,9 @@ main > section {
 #date-site { background-color: var(--fundal-z7); }
 #descopera { background-color: var(--fundal-z8); }
 
-/* Subsecțiunile zonei 8 sunt despărțite printr-o linie punctată. */
-#descopera > section + section {
+/* Subsecțiunile din zone sunt despărțite de conținutul de deasupra printr-o linie punctată. */
+#descopera > section + section,
+#ghid-preparare > section {
     border-block-start: 0.125rem dashed var(--culoare-border);
     padding-block-start: var(--spatiu);
     margin-block-start: var(--spatiu);
@@ -230,7 +231,7 @@ object {
     width: 100%;
     min-width: 15rem;
     max-width: 40rem;
-    height: 26rem;
+    height: 22rem;
     margin-block-end: var(--spatiu-mic);
     border: var(--grosime-linie) solid var(--culoare-border);
 }

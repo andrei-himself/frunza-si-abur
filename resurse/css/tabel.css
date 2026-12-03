@@ -33,7 +33,7 @@
 
 #ghid-preparare th,
 #ghid-preparare td {
-    padding: 0.45em 0.55em;
+    padding: 0.45em 0.42em;
     font-size: 0.9rem;
     border: var(--grosime-linie) solid var(--tabel-border);
     transition: background-color 0.4s ease;
@@ -51,6 +51,11 @@
 
 #ghid-preparare col:nth-child(even) {
     background-color: var(--tabel-coloana-para);
+}
+
+/* Valorile (ex. „70–80 °C”) nu se rup pe mai multe rânduri; textul lung din tfoot se rupe normal. */
+#ghid-preparare tbody td {
+    white-space: nowrap;
 }
 
 #ghid-preparare thead th {

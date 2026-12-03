@@ -1,0 +1,206 @@
+/*
+ * Etapa 3: stilul pentru printare (cerința individuală „css-printare”).
+ * Fișierul se încarcă doar la printare: <link ... media="print">.
+ */
+
+body {
+    --print-negru: #000000;
+    /* Opacitatea watermark-ului e pusă pe culoare (canalul alfa), nu pe element. */
+    --print-watermark: rgb(0 0 0 / 0.3);
+
+    /* Fundalurile zonelor devin transparente (variabilele lor sunt suprascrise doar la printare). */
+    --fundal-z1: transparent;
+    --fundal-z2: transparent;
+    --fundal-z3: transparent;
+    --fundal-z4: transparent;
+    --fundal-z5: transparent;
+    --fundal-z6: transparent;
+    --fundal-z7: transparent;
+    --fundal-z8: transparent;
+    --culoare-fundal: transparent;
+
+    padding: 0;
+    background: none;
+    color: var(--print-negru);
+}
+
+/* Marginile paginilor: paginile din stânga au 2cm în stânga și 1cm în dreapta, cele din dreapta invers. */
+@page :left {
+    margin-left: 2cm;
+    margin-right: 1cm;
+}
+
+@page :right {
+    margin-left: 1cm;
+    margin-right: 2cm;
+}
+
+/* Bannerul din footer apare în dreapta-sus a primei pagini, cu chenar negru dublu,
+   pe jumătate din lățimea conținutului paginii (fără margini). */
+#banner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    margin: 0;
+    padding: 0.4em 0.6em;
+    border: 0.25em double var(--print-negru);
+    color: var(--print-negru);
+    text-align: center;
+}
+
+/* Imaginile, videoclipurile, iframe-urile, celelalte elemente media și ce depinde de ele
+   (descrierile imaginilor, taburile videoclipurilor, harta) sunt ascunse; la fel linkul către început. */
+img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
+.container-iframe, #videoclipuri, #plan, #link-top, #hamburger, header > a[href="#continut"] {
+    display: none;
+}
+
+/* Paragrafele care doar prezintă un element media ascuns nu mai au sens pe hârtie. */
+#prezentare > audio + p,
+#prezentare > p:has(+ audio),
+#meniu > p:first-of-type {
+    display: none;
+}
+
+/* Gridurile devin block, ca celulele să nu fie tăiate între pagini. */
+#continut,
+#prezentare,
+#colectie {
+    display: block;
+}
+
+/* Zonele pierd fundalurile și umbrele, ca să nu consume cerneală. */
+header,
+footer,
+main > section {
+    background: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    color: var(--print-negru);
+}
+
+main > section {
+    margin-block-end: 1.2em;
+}
+
+h2, h3, h4, dt, summary {
+    color: var(--print-negru);
+}
+
+/* Toate linkurile arată ca text normal (inclusiv cele din footer, care pe ecran sunt deschise la culoare). */
+a,
+a:visited,
+footer a,
+footer a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Prima pagină: titlul site-ului centrat, sub el meniul ca listă, apoi page break. */
+header {
+    display: block;
+    /* Lasă loc bannerului din colțul dreapta-sus. */
+    padding-top: 4.5em;
+    text-align: center;
+}
+
+header hgroup h1,
+header hgroup p {
+    color: var(--print-negru);
+}
+
+header nav {
+    text-align: start;
+    break-after: page;
+}
+
+/* Meniul: listă neordonată cu elementele unele sub altele, subopțiunile în subliste. */
+header nav ul,
+header nav .meniu,
+header nav .meniu > li > ul {
+    display: block;
+    position: static;
+    visibility: visible;
+    transform: none;
+    max-height: none;
+    overflow: visible;
+    mask-image: none;
+    list-style-type: disc;
+    padding-inline-start: 1.5em;
+    margin: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+}
+
+header nav .meniu > li > ul {
+    list-style-type: circle;
+}
+
+header nav li {
+    display: list-item;
+}
+
+header nav .meniu > li > a,
+header nav .meniu > li > ul a {
+    display: inline;
+    padding: 0;
+    min-height: 0;
+    color: var(--print-negru);
+    background: none;
+}
+
+/* Textul opțiunilor (ascuns pe ecran în unele cazuri) apare complet; iconurile nu. */
+header nav .meniu .text-optiune,
+header nav .meniu .acasa .text-optiune {
+    position: static;
+    display: inline;
+    width: auto;
+    height: auto;
+    max-width: none;
+    opacity: 1;
+    overflow: visible;
+    clip-path: none;
+}
+
+header nav .fa-solid {
+    display: none;
+}
+
+/* Înaintea footerului începe o pagină nouă. */
+footer {
+    break-before: page;
+}
+
+/* Detaliile ascunse (details) se văd deschise pe hârtie. */
+details {
+    border: none;
+    padding: 0;
+}
+
+/* Watermark pe fiecare pagină: numele pe un rând, prenumele dedesubt.
+   Un element cu position: fixed se repetă pe fiecare pagină printată. */
+body::after {
+    content: "Coșniță\A Andrei Marius";
+    white-space: pre;
+    position: fixed;
+    top: 45%;
+    left: 20%;
+    width: 60%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.6em;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--print-watermark);
+    z-index: 100;
+    pointer-events: none;
+}
