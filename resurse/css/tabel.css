@@ -1,0 +1,88 @@
+/*
+ * Etapa 2: stilizarea tabelului cu ghidul de preparare (cerința „stilizare-tabel”).
+ */
+
+/*
+ * Containerul rotunjește colțurile: border-collapse nu permite border-radius pe tabel,
+ * așa că tabelul e pus într-un div cu border-radius și overflow.
+ * overflow-x: auto taie colțurile și, pe ecran mic, adaugă scrollbar doar containerului.
+ */
+.tabel-container {
+    overflow-x: auto;
+    border: var(--grosime-linie) solid var(--tabel-border);
+    border-radius: var(--raza-zona);
+}
+
+#ghid-preparare table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    /* Ascunde marginile exterioare ale celulelor: chenarul exterior îl desenează containerul. */
+    border-style: hidden;
+    /* Capțiunea apare sub tabel. */
+    caption-side: bottom;
+}
+
+#ghid-preparare caption {
+    padding: 0.6em 0.8em;
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: start;
+    border-block-start: var(--grosime-linie) solid var(--tabel-border);
+}
+
+#ghid-preparare th,
+#ghid-preparare td {
+    padding: 0.45em 0.55em;
+    font-size: 0.9rem;
+    border: var(--grosime-linie) solid var(--tabel-border);
+    transition: background-color 0.4s ease;
+}
+
+/*
+ * Coloanele alternate se colorează prin elementele <col>, nu prin td:nth-child:
+ * din cauza rowspan, al doilea rând al unui grup începe direct cu coloana „Ceai”,
+ * deci td:nth-child(1) ar nimeri coloane diferite pe rânduri diferite.
+ * <col> descrie coloana reală, indiferent de rowspan.
+ */
+#ghid-preparare col:nth-child(odd) {
+    background-color: var(--tabel-coloana-impara);
+}
+
+#ghid-preparare col:nth-child(even) {
+    background-color: var(--tabel-coloana-para);
+}
+
+#ghid-preparare thead th {
+    background-color: var(--tabel-antet);
+    color: var(--culoare-text-inversat);
+}
+
+#ghid-preparare tfoot td {
+    background-color: var(--culoare-highlight);
+    font-size: 0.9rem;
+}
+
+/*
+ * Hover pe rând: fundalul rândului se schimbă treptat. Fundalul rândului se desenează
+ * peste cel al coloanelor, iar celula de sub cursor primește o altă culoare, peste rând.
+ */
+#ghid-preparare tbody tr {
+    transition: background-color 0.4s ease;
+}
+
+#ghid-preparare tbody tr:hover {
+    background-color: var(--tabel-rand-hover);
+}
+
+#ghid-preparare tbody tr:hover > td:hover,
+#ghid-preparare tbody tr:hover > th:hover {
+    background-color: var(--tabel-celula-hover);
+}
+
+/* Pe ecran mediu și mic tabelul își păstrează o lățime minimă; containerul primește scrollbar orizontal. */
+@media screen and (max-width: 1000px) {
+    #ghid-preparare table {
+        min-width: 42rem;
+    }
+}

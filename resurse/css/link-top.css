@@ -1,0 +1,52 @@
+/*
+ * Etapa 2: linkul către începutul paginii (cerința „link-top”).
+ * Fără imagini: forma, umbra și săgeata sunt făcute din CSS și din caracterul 🠹 (&#129081;).
+ */
+
+#link-top {
+    /* Poziție fixă, în dreapta jos, vizibil la orice derulare. */
+    position: fixed;
+    inset-inline-end: 1.5rem;
+    inset-block-end: 1.5rem;
+    z-index: 20;
+
+    /* Element de tip block (flex), cu săgeata centrată pe orizontală și pe verticală. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+
+    /* Bordură solidă, rotunjită complet doar sus (semicerc), dreaptă jos. */
+    border: 0.125rem solid var(--linktop-border);
+    border-radius: 1.6rem 1.6rem 0 0;
+    background-color: var(--linktop-fundal);
+    /* Umbra internă dă efectul de degrade pe marginea elementului. */
+    box-shadow: inset 0 0 0.8rem 0.15rem var(--linktop-umbra);
+
+    text-decoration: none;
+    /* Semi-transparent, ca să nu acopere conținutul; devine opac la hover. */
+    opacity: 0.5;
+    transition: opacity 0.5s ease, background-color 0.5s ease;
+}
+
+#sageata {
+    display: block;
+    font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--linktop-sageata);
+    transition: transform 0.5s ease, color 0.5s ease;
+}
+
+#link-top:hover,
+#link-top:focus-visible {
+    opacity: 1;
+    background-color: var(--linktop-fundal-hover);
+}
+
+#link-top:hover #sageata,
+#link-top:focus-visible #sageata {
+    color: var(--linktop-sageata-hover);
+    transform: scale(1.4);
+}

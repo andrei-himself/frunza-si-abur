@@ -1,0 +1,310 @@
+/*
+ * Etapa 2: schema cromatică, tipografia, designul zonelor și elementele de conținut.
+ * Layoutul (gridul paginii și spațierile pe dimensiuni de ecran) este în layout.css.
+ */
+
+/* ---------- Schema cromatică (cerința „schema-cromatica”) ----------
+ * Generată cu Adobe Color, armonia „Triad”, pornind de la culoarea de bază #5B7F3A.
+ * Variabilele sunt declarate pe body; în restul CSS-ului se folosesc doar prin var(...).
+ */
+body {
+    /* Cele 5 culori din Adobe Color */
+    --c-verde: #5B7F3A;        /* culoarea de bază: frunza de ceai */
+    --c-lut: #804B3B;          /* lutul ceainicelor Yixing */
+    --c-indigo: #3B4880;       /* indigo, ca ceramica și textilele japoneze */
+    --c-salvie: #BED4A9;       /* verde-salvie deschis */
+    --c-piersica: #FFE0D6;     /* piersică, pentru evidențieri */
+
+    /* Nuanțe mai închise/deschise ale acelorași culori, pentru text și fundaluri */
+    --c-verde-inchis: #36402D;
+    --c-crem: #FFF7F3;
+    --c-alb: #FFFFFF;
+    --c-salvie-deschis: #EEF4E8;
+    --c-indigo-deschis: #E6E8F4;
+    --c-lut-deschis: #F6E7E1;
+    --c-umbra: rgb(54 64 45 / 0.18);
+
+    /* Rolurile culorilor în pagină */
+    --culoare-fundal: var(--c-crem);
+    --culoare-text: var(--c-verde-inchis);
+    --culoare-text-inversat: var(--c-crem);
+    --culoare-titlu: var(--c-verde);
+    --culoare-link: var(--c-indigo);
+    --culoare-link-hover: var(--c-lut);
+    --culoare-border: var(--c-salvie);
+    --culoare-highlight: var(--c-piersica);
+    --culoare-accent: var(--c-lut);
+    --culoare-fundal-header: var(--c-verde-inchis);
+    --culoare-fundal-footer: var(--c-verde-inchis);
+
+    /* Fundalurile zonelor din grid (fiecare zonă are alt fundal) */
+    --fundal-z1: var(--c-salvie-deschis);
+    --fundal-z2: var(--c-alb);
+    --fundal-z3: var(--c-piersica);
+    --fundal-z4: var(--c-indigo-deschis);
+    --fundal-z5: var(--c-lut-deschis);
+    --fundal-z6: var(--c-salvie-deschis);
+    --fundal-z7: var(--c-indigo-deschis);
+    --fundal-z8: var(--c-alb);
+
+    /* Tabel (cerința „stilizare-tabel”) */
+    --tabel-coloana-impara: var(--c-alb);
+    --tabel-coloana-para: var(--c-salvie-deschis);
+    --tabel-antet: var(--c-verde);
+    --tabel-rand-hover: var(--c-salvie);
+    --tabel-celula-hover: var(--c-piersica);
+    --tabel-border: var(--c-salvie);
+
+    /* Taburile iframe-ului (cerința „stilizare-taburi”) */
+    --tab-border: var(--c-verde);
+    --tab-fundal: var(--c-alb);
+    --tab-stralucire: var(--c-salvie);
+    --tab-text: var(--c-verde);
+    --tab-text-hover: var(--c-lut);
+
+    /* Linkul către începutul paginii (cerința „link-top”) */
+    --linktop-fundal: var(--c-crem);
+    --linktop-fundal-hover: var(--c-salvie);
+    --linktop-umbra: var(--c-verde);
+    --linktop-border: var(--c-verde);
+    --linktop-sageata: var(--c-verde);
+    --linktop-sageata-hover: var(--c-verde-inchis);
+}
+
+/* ---------- Tipografie ---------- */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color: var(--culoare-text);
+    background-color: var(--culoare-fundal);
+}
+
+/*
+ * Fonturile externe (Google Fonts): Cormorant Garamond pentru titluri și Noto Serif JP
+ * doar pentru caracterele japoneze din ruby (Cormorant nu are kanji, fonturile japoneze nu au ș și ț). */
+h1, h2, h3, h4, blockquote, ruby {
+    font-family: "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
+}
+
+h2, h3, h4 {
+    color: var(--culoare-titlu);
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--culoare-link-hover);
+}
+
+:focus-visible {
+    outline: 0.15rem solid var(--culoare-accent);
+    outline-offset: 0.15rem;
+}
+
+/* Linkul „Sari la conținut” apare doar când primește focus de la tastatură. */
+header > a[href="#continut"] {
+    position: absolute;
+    inset-inline-start: var(--spatiu);
+    inset-block-start: -10rem;
+    padding: var(--spatiu-mic) var(--spatiu);
+    background-color: var(--culoare-highlight);
+    border-radius: var(--raza-zona);
+    z-index: 10;
+}
+
+header > a[href="#continut"]:focus {
+    inset-block-start: var(--spatiu-mic);
+}
+
+/* ---------- Header și footer ---------- */
+header,
+footer {
+    color: var(--culoare-text-inversat);
+    padding: var(--padding-zona);
+    border-radius: 0 0 var(--raza-zona) var(--raza-zona);
+    box-shadow: 0 0.3rem 0.9rem var(--c-umbra);
+}
+
+header {
+    position: relative;
+    background-color: var(--culoare-fundal-header);
+    border-block-end: 0.3rem solid var(--c-verde);
+}
+
+header hgroup h1 {
+    color: var(--c-piersica);
+    margin-block-end: 0;
+}
+
+header hgroup p {
+    color: var(--c-salvie);
+    font-size: 1.05rem;
+}
+
+footer {
+    background-color: var(--culoare-fundal-footer);
+    border-block-start: 0.3rem solid var(--c-lut);
+    border-radius: var(--raza-zona) var(--raza-zona) 0 0;
+    margin-block-start: var(--spatiere-grid);
+}
+
+footer a {
+    color: var(--c-piersica);
+}
+
+footer a:hover,
+footer a:focus-visible {
+    color: var(--c-salvie);
+}
+
+footer address {
+    font-style: normal;
+}
+
+footer address p {
+    margin-block-end: var(--spatiu-mic);
+}
+
+#banner {
+    font-weight: 700;
+    color: var(--c-salvie);
+}
+
+/* ---------- Zonele gridului (design rudimentar) ----------
+ * Fiecare zonă e izolată vizual prin: fundal diferit, border, colțuri rotunjite și umbră.
+ * Padding-ul e același pentru toate zonele (variabila --padding-zona).
+ */
+main > section {
+    min-width: 0;
+    padding: var(--padding-zona);
+    border: var(--grosime-linie) solid var(--culoare-border);
+    border-radius: var(--raza-zona);
+    box-shadow: 0 0.3rem 0.9rem var(--c-umbra);
+}
+
+#prezentare { background-color: var(--fundal-z1); }
+#ghid-preparare { background-color: var(--fundal-z2); }
+#evenimente { background-color: var(--fundal-z3); }
+#anunturi { background-color: var(--fundal-z4); }
+#utilizatori-online { background-color: var(--fundal-z5); }
+#date-utilizator { background-color: var(--fundal-z6); }
+#date-site { background-color: var(--fundal-z7); }
+#descopera { background-color: var(--fundal-z8); }
+
+/* Subsecțiunile zonei 8 sunt despărțite printr-o linie punctată. */
+#descopera > section + section {
+    border-block-start: 0.125rem dashed var(--culoare-border);
+    padding-block-start: var(--spatiu);
+    margin-block-start: var(--spatiu);
+}
+
+/* ---------- Elemente media: lățime în procente, cu minim și maxim ---------- */
+figure img {
+    width: 100%;
+    min-width: 12rem;
+    max-width: 60rem;
+}
+
+#colectie figure img {
+    max-width: 26rem;
+}
+
+iframe {
+    width: 100%;
+    min-width: 15rem;
+    max-width: 40rem;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+#vizita iframe {
+    aspect-ratio: 16 / 10;
+}
+
+audio {
+    width: 100%;
+    min-width: 15rem;
+    max-width: 30rem;
+    margin-block-end: var(--spatiu);
+}
+
+object {
+    width: 100%;
+    min-width: 15rem;
+    max-width: 40rem;
+    height: 26rem;
+    margin-block-end: var(--spatiu-mic);
+    border: var(--grosime-linie) solid var(--culoare-border);
+}
+
+/*
+ * Excepție intenționată: imaginea cu harta (map/area) își păstrează lățimea în pixeli,
+ * fiindcă atributele coords ale zonelor sunt în pixeli. Dacă imaginea s-ar micșora,
+ * zonele nu ar mai corespunde desenului; pe ecran îngust apare scroll doar în containerul ei.
+ */
+#plan {
+    overflow-x: auto;
+}
+
+#plan img {
+    max-width: none;
+    border-radius: var(--raza-zona);
+}
+
+figcaption {
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-block-start: var(--spatiu-mic);
+}
+
+/* ---------- Conținut ---------- */
+dt {
+    color: var(--culoare-titlu);
+}
+
+rt {
+    font-size: 0.6em;
+    color: var(--culoare-accent);
+}
+
+blockquote {
+    font-size: 1.2rem;
+    padding-inline-start: var(--spatiu);
+    border-inline-start: 0.25rem solid var(--culoare-accent);
+}
+
+meter {
+    width: 8rem;
+    vertical-align: middle;
+}
+
+details {
+    padding: var(--spatiu-mic) var(--spatiu);
+    border: var(--grosime-linie) solid var(--culoare-border);
+    border-radius: var(--raza-zona);
+    margin-block-end: var(--spatiu-mic);
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+details[open] summary {
+    color: var(--culoare-accent);
+    margin-block-end: var(--spatiu-mic);
+}
+
+details p {
+    margin-block-end: 0;
+}
+
+.anunt-urgent {
+    padding: var(--spatiu-mic) var(--spatiu);
+    background-color: var(--culoare-fundal);
+    border-inline-start: 0.25rem solid var(--culoare-accent);
+    border-radius: var(--raza-zona);
+}
+
+.anunt-urgent .fa-bell,
+#evenimente h2 .fa-calendar-days {
+    color: var(--culoare-accent);
+}

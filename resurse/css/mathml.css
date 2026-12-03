@@ -1,0 +1,60 @@
+/*
+ * Etapa 2, bonus: stilizarea formulei MathML din secțiunea „Infuzii în stil gongfu”.
+ * Fiecare parte a formulei are alt stil: culoare, dimensiune, italic sau bold.
+ */
+
+/* Containerul formulei: pe ecran îngust apare scroll doar aici, nu pe toată pagina. */
+#gongfu .formula {
+    overflow-x: auto;
+    padding: var(--spatiu-mic) 0;
+    margin-block-end: var(--spatiu);
+}
+
+#gongfu math {
+    font-family: "STIX Two Math", "Latin Modern Math", math;
+    font-size: 1.3rem;
+    color: var(--culoare-text);
+}
+
+@media screen and (max-width: 700px) {
+    #gongfu math {
+        font-size: 1.05rem;
+    }
+}
+
+/* Variabilele (T, n, k, t, Δ): italic, în indigo. */
+#gongfu math mi {
+    font-style: italic;
+    color: var(--c-indigo);
+}
+
+/* Constantele numerice: bold, în culoarea lutului. */
+#gongfu math mn {
+    font-weight: 700;
+    color: var(--c-lut);
+}
+
+/* Operatorii obișnuiți rămân în culoarea textului. */
+#gongfu math mo {
+    color: var(--culoare-text);
+}
+
+/* Simbolul sumei: mai mare și în verdele de bază. */
+#gongfu math munderover > mo:first-child {
+    font-size: 1.5em;
+    color: var(--c-verde);
+}
+
+/* Limitele sumei: mai mici, în verde. */
+#gongfu math munderover > :not(:first-child),
+#gongfu math munderover > :not(:first-child) * {
+    font-size: 0.8em;
+    color: var(--c-verde);
+}
+
+/* Fracția are fundal de evidențiere, ca să se distingă termenul care crește la fiecare infuzie. */
+#gongfu math mfrac {
+    background-color: var(--culoare-highlight);
+    border-radius: 0.3em;
+    padding: 0 0.2em;
+}

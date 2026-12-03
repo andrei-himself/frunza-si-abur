@@ -15,6 +15,22 @@
         <meta name="apple-mobile-web-app-title" content="Frunză și Abur">
         <link rel="manifest" href="resurse/ico/site.webmanifest">
         <meta name="msapplication-TileColor" content="#5B7F3A">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&amp;family=Noto+Serif+JP:wght@500&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&amp;text=%F0%9F%A0%B9&amp;display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+            integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+            crossorigin="anonymous" referrerpolicy="no-referrer">
+
+        <link rel="stylesheet" href="resurse/css/reset.css">
+        <link rel="stylesheet" href="resurse/css/general.css">
+        <link rel="stylesheet" href="resurse/css/layout.css">
+        <link rel="stylesheet" href="resurse/css/tabel.css">
+        <link rel="stylesheet" href="resurse/css/taburi.css">
+        <link rel="stylesheet" href="resurse/css/link-top.css">
+        <link rel="stylesheet" href="resurse/css/mathml.css">
     </head>
     <body id="inceput">
         <header>
@@ -82,91 +98,101 @@
                     Același ceai poate fi dulce sau amar, în funcție de apă, cantitate și timp. Ghidul de preparare de mai jos
                     adună valorile cu care începem în ceainărie; după prima ceașcă, ajustați după gust.
                 </p>
-                <table>
-                    <caption>Ghid de preparare pentru o ceașcă de 200 ml</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Familie</th>
-                            <th scope="col">Ceai</th>
-                            <th scope="col">Temperatura apei</th>
-                            <th scope="col">Cantitate</th>
-                            <th scope="col">Timp de infuzare</th>
-                            <th scope="col">Reinfuzări</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="rowgroup" rowspan="3">Ceai verde</th>
-                            <td>Sencha</td>
-                            <td>70–80 °C</td>
-                            <td>3 g</td>
-                            <td>1 minut</td>
-                            <td>2–3</td>
-                        </tr>
-                        <tr>
-                            <td>Gyokuro</td>
-                            <td>50–60 °C</td>
-                            <td>5 g</td>
-                            <td>2 minute</td>
-                            <td>3</td>
-                        </tr>
-                        <tr>
-                            <td>Matcha</td>
-                            <td>75–80 °C</td>
-                            <td>2 g</td>
-                            <td>se bate 30 de secunde</td>
-                            <td>nu se reinfuzează</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Oolong</th>
-                            <td>Tieguanyin</td>
-                            <td>90–95 °C</td>
-                            <td>5 g</td>
-                            <td>30–60 de secunde</td>
-                            <td>5–7</td>
-                        </tr>
-                        <tr>
-                            <th scope="rowgroup" rowspan="2">Ceai negru</th>
-                            <td>Darjeeling</td>
-                            <td>90 °C</td>
-                            <td>3 g</td>
-                            <td>3 minute</td>
-                            <td>1–2</td>
-                        </tr>
-                        <tr>
-                            <td>Assam</td>
-                            <td>95–100 °C</td>
-                            <td>3 g</td>
-                            <td>4 minute</td>
-                            <td>1</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Ceai alb</th>
-                            <td>Bai Mudan</td>
-                            <td>80–85 °C</td>
-                            <td>4 g</td>
-                            <td>3–4 minute</td>
-                            <td>2–3</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Infuzie</th>
-                            <td>Rooibos</td>
-                            <td>100 °C</td>
-                            <td>3 g</td>
-                            <td>5–6 minute</td>
-                            <td>1</td>
-                        </tr>
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="6">Valorile sunt orientative. În stil gongfu (vas mic, mai multă frunză) primele infuzii durează doar 10–20 de secunde.</td>
-                        </tr>
-                    </tfoot>
-                </table>
+                <div class="tabel-container">
+                    <table>
+                        <caption>Ghid de preparare pentru o ceașcă de 200 ml</caption>
+                        <colgroup>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col">Familie</th>
+                                <th scope="col">Ceai</th>
+                                <th scope="col">Temperatura apei</th>
+                                <th scope="col">Cantitate</th>
+                                <th scope="col">Timp de infuzare</th>
+                                <th scope="col">Reinfuzări</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="rowgroup" rowspan="3">Ceai verde</th>
+                                <td>Sencha</td>
+                                <td>70–80 °C</td>
+                                <td>3 g</td>
+                                <td>1 minut</td>
+                                <td>2–3</td>
+                            </tr>
+                            <tr>
+                                <td>Gyokuro</td>
+                                <td>50–60 °C</td>
+                                <td>5 g</td>
+                                <td>2 minute</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>Matcha</td>
+                                <td>75–80 °C</td>
+                                <td>2 g</td>
+                                <td>se bate 30 de secunde</td>
+                                <td>nu se reinfuzează</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Oolong</th>
+                                <td>Tieguanyin</td>
+                                <td>90–95 °C</td>
+                                <td>5 g</td>
+                                <td>30–60 de secunde</td>
+                                <td>5–7</td>
+                            </tr>
+                            <tr>
+                                <th scope="rowgroup" rowspan="2">Ceai negru</th>
+                                <td>Darjeeling</td>
+                                <td>90 °C</td>
+                                <td>3 g</td>
+                                <td>3 minute</td>
+                                <td>1–2</td>
+                            </tr>
+                            <tr>
+                                <td>Assam</td>
+                                <td>95–100 °C</td>
+                                <td>3 g</td>
+                                <td>4 minute</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Ceai alb</th>
+                                <td>Bai Mudan</td>
+                                <td>80–85 °C</td>
+                                <td>4 g</td>
+                                <td>3–4 minute</td>
+                                <td>2–3</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Infuzie</th>
+                                <td>Rooibos</td>
+                                <td>100 °C</td>
+                                <td>3 g</td>
+                                <td>5–6 minute</td>
+                                <td>1</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6">Valorile sunt orientative. În stil gongfu (vas mic, mai multă frunză) primele infuzii durează doar 10–20 de secunde.</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
             </section>
 
             <section id="evenimente">
-                <h2>Evenimente</h2>
+                <h2><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Evenimente</h2>
                 <p>Programul degustărilor și al atelierelor din această iarnă:</p>
                 <ol>
                     <li>
@@ -190,7 +216,10 @@
                     Locuri rezervate la atelierul de matcha:
                     <meter min="0" max="12" low="4" high="10" optimum="12" value="3">3 din 12</meter> 3 din 12.
                 </p>
-                <p><strong>Atelierele au maximum 12 locuri: rezervați până pe 15 decembrie!</strong></p>
+                <p class="anunt-urgent">
+                    <i class="fa-solid fa-bell fa-shake" aria-hidden="true"></i>
+                    <strong>Atelierele au maximum 12 locuri: rezervați până pe 15 decembrie!</strong>
+                </p>
             </section>
 
             <section id="descopera">
@@ -245,35 +274,37 @@
                         durează <s>3 minute</s> <ins>15 secunde</ins>, iar fiecare infuzie următoare durează cu câteva secunde mai mult.
                         Timpul total de infuzare pentru <i>n</i> infuzii se calculează astfel:
                     </p>
-                    <math display="block">
-                        <mrow>
-                            <mi>T</mi>
-                            <mo>=</mo>
-                            <munderover>
-                                <mo>∑</mo>
-                                <mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow>
-                                <mi>n</mi>
-                            </munderover>
+                    <div class="formula">
+                        <math display="block">
                             <mrow>
-                                <mo>(</mo>
-                                <msub><mi>t</mi><mn>1</mn></msub>
+                                <mi>T</mi>
+                                <mo>=</mo>
+                                <munderover>
+                                    <mo>∑</mo>
+                                    <mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow>
+                                    <mi>n</mi>
+                                </munderover>
+                                <mrow>
+                                    <mo>(</mo>
+                                    <msub><mi>t</mi><mn>1</mn></msub>
+                                    <mo>+</mo>
+                                    <mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                                    <mo>⋅</mo>
+                                    <mi>Δ</mi><mi>t</mi>
+                                    <mo>)</mo>
+                                </mrow>
+                                <mo>=</mo>
+                                <mi>n</mi><mo>⋅</mo><msub><mi>t</mi><mn>1</mn></msub>
                                 <mo>+</mo>
-                                <mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                                <mfrac>
+                                    <mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+                                    <mn>2</mn>
+                                </mfrac>
                                 <mo>⋅</mo>
                                 <mi>Δ</mi><mi>t</mi>
-                                <mo>)</mo>
                             </mrow>
-                            <mo>=</mo>
-                            <mi>n</mi><mo>⋅</mo><msub><mi>t</mi><mn>1</mn></msub>
-                            <mo>+</mo>
-                            <mfrac>
-                                <mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
-                                <mn>2</mn>
-                            </mfrac>
-                            <mo>⋅</mo>
-                            <mi>Δ</mi><mi>t</mi>
-                        </mrow>
-                    </math>
+                        </math>
+                    </div>
                     <p>
                         De exemplu, pentru 6 infuzii, cu prima de 15 secunde și câte 5 secunde în plus la fiecare, ceaiul stă în
                         apă 165 de secunde în total, adică mai puțin de 3 minute pentru șase cești.
@@ -327,13 +358,13 @@
                 <section id="plan">
                     <h3>Planul ceainăriei</h3>
                     <p>Apăsați pe o zonă din plan pentru a afla ce se întâmplă acolo.</p>
-                    <img src="resurse/imagini/plan-ceainarie.png" width="800" height="500" usemap="#harta-ceainarie"
+                    <img src="resurse/imagini/plan-ceainarie.png" width="480" height="300" usemap="#harta-ceainarie"
                         alt="Planul ceainăriei: sala de degustare cu masa rotundă, atelierul pentru ceremonia ceaiului, raftul cu ceaiuri vrac și colțul de lectură">
                     <map name="harta-ceainarie">
-                        <area shape="circle" coords="220,250,90" href="#ghid-preparare" alt="Masa de degustare: ghidul de preparare">
-                        <area shape="rect" coords="430,10,790,250" href="#evenimente" alt="Atelierul pentru ceremonia ceaiului: evenimente">
-                        <area shape="poly" coords="430,250,790,250,790,490,640,490,640,330,430,330" href="/produse" alt="Raftul cu ceaiuri vrac: catalogul de ceaiuri">
-                        <area shape="rect" coords="430,330,640,490" href="#intrebari" alt="Colțul de lectură: întrebări frecvente">
+                        <area shape="circle" coords="132,150,54" href="#ghid-preparare" alt="Masa de degustare: ghidul de preparare">
+                        <area shape="rect" coords="258,6,474,150" href="#evenimente" alt="Atelierul pentru ceremonia ceaiului: evenimente">
+                        <area shape="poly" coords="258,150,474,150,474,294,384,294,384,198,258,198" href="/produse" alt="Raftul cu ceaiuri vrac: catalogul de ceaiuri">
+                        <area shape="rect" coords="258,198,384,294" href="#intrebari" alt="Colțul de lectură: întrebări frecvente">
                     </map>
                 </section>
 
@@ -378,6 +409,26 @@
                         loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </section>
             </section>
+
+            <section id="anunturi">
+                <h2>Anunțuri</h2>
+                <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+            </section>
+
+            <section id="utilizatori-online">
+                <h2>Utilizatori online</h2>
+                <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla. Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
+            </section>
+
+            <section id="date-utilizator">
+                <h2>Datele tale și statistici</h2>
+                <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo.</p>
+            </section>
+
+            <section id="date-site">
+                <h2>Despre site și server</h2>
+                <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum.</p>
+            </section>
         </main>
 
         <footer>
@@ -391,7 +442,7 @@
             </address>
             <p id="banner">Acesta este un proiect școlar!</p>
             <p><small>&copy; 2026 Frunză și Abur. Toate drepturile rezervate. Pagină creată pe <time datetime="2026-12-03">3 decembrie 2026</time>.</small></p>
-            <a id="link-top" href="#inceput" title="Înapoi la începutul paginii" aria-label="Înapoi la începutul paginii">&#129081;</a>
+            <a id="link-top" href="#inceput" title="Înapoi la începutul paginii" aria-label="Înapoi la începutul paginii"><span id="sageata">&#129081;</span></a>
         </footer>
     </body>
 </html>

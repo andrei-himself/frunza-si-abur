@@ -1,0 +1,70 @@
+/*
+ * Etapa 2: linkurile care se deschid în iframe, stilizate ca taburi (cerința „stilizare-taburi”).
+ * Ca în videoclipul de exemplu: taburile atârnă sub chenarul iframe-ului, primul în stânga,
+ * al doilea la mijloc, al treilea în dreapta, iar la hover strălucirea interioară se restrânge.
+ */
+
+/*
+ * În HTML linkurile sunt înaintea iframe-ului (deasupra lui, cum cere etapa 1).
+ * Flexbox pe coloană, în ordine inversă, le afișează sub iframe fără să schimbăm HTML-ul.
+ */
+.container-iframe {
+    display: flex;
+    flex-direction: column-reverse;
+    width: 100%;
+    max-width: 40rem;
+    margin-block-end: var(--spatiu);
+}
+
+.container-iframe iframe {
+    display: block;
+    max-width: none;
+    border: 0.25rem solid var(--tab-border);
+}
+
+/* Al doilea container flex: taburile pe un rând, distribuite pe toată lățimea iframe-ului. */
+.taburi-iframe {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spatiu-mic);
+}
+
+.taburi-iframe a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8rem;
+    min-height: 3rem;
+    padding: 0.3em 0.6em;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--tab-text);
+    background-color: var(--tab-fundal);
+    /* Fără border sus: tabul pare lipit de chenarul iframe-ului. */
+    border: 0.2rem solid var(--tab-border);
+    border-block-start: none;
+    border-radius: 0 0 1.3rem 1.3rem;
+    /* Strălucirea interioară (prima umbră) și linia albă de lângă chenar (a doua umbră). */
+    box-shadow:
+        inset 0 0 0.9rem 0.35rem var(--tab-stralucire),
+        inset 0 0 0 0.15rem var(--tab-fundal);
+    transition: box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.taburi-iframe a:hover,
+.taburi-iframe a:focus-visible {
+    color: var(--tab-text-hover);
+    box-shadow:
+        inset 0 0 0.3rem 0.05rem var(--tab-stralucire),
+        inset 0 0 0 0.15rem var(--tab-fundal);
+}
+
+@media screen and (max-width: 700px) {
+    .taburi-iframe a {
+        width: 6rem;
+        font-size: 0.8rem;
+    }
+}

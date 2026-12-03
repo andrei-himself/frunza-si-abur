@@ -1,0 +1,169 @@
+/*
+ * Etapa 2: layoutul responsive al primei pagini (cerința „layout-responsive”)
+ * și spațierile din „design rudimentar”.
+ *
+ * Ecran mare: peste 1000px. Ecran mediu: 701–1000px. Ecran mic: până la 700px.
+ */
+
+/* ---------- Spațieri care depind de dimensiunea ecranului ---------- */
+body {
+    --spatiere-laterala: 3rem;   /* aceeași în stânga și în dreapta paginii */
+    --spatiere-grid: 1.5rem;     /* gap-ul dintre celulele gridului */
+    --padding-zona: 1.25rem;     /* același padding în toate zonele cu text */
+    --raza-zona: 0.9rem;
+
+    padding-inline: var(--spatiere-laterala);
+}
+
+/* Dimensiunea textului scade ușor odată cu ecranul; tranziția face trecerea lină. */
+html {
+    transition: font-size 0.6s ease;
+}
+
+/* ---------- Gridul paginii: zonele 1–8 din schema primită ---------- */
+#continut {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /*
+     * Rândul 4 e flexibil (1fr): zona 8 are cel mai mult conținut și ar lungi egal rândurile 2–4.
+     * Așa, rândurile 2 și 3 rămân cât conținutul lor (tabelul, evenimentele),
+     * iar diferența de înălțime o preiau zonele 5 și 6.
+     */
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+        "z1 z1 z1 z1"
+        "z2 z2 z8 z8"
+        "z3 z6 z8 z8"
+        "z5 z6 z8 z8"
+        "z5 z4 z4 z7";
+    gap: var(--spatiere-grid);
+    margin-block: var(--spatiere-grid);
+}
+
+#prezentare { grid-area: z1; }
+#ghid-preparare { grid-area: z2; }
+#evenimente { grid-area: z3; }
+#anunturi { grid-area: z4; }
+#utilizatori-online { grid-area: z5; }
+#date-utilizator { grid-area: z6; }
+#date-site { grid-area: z7; }
+#descopera { grid-area: z8; }
+
+/*
+ * Zona 1 (prezentarea) urmează tiparul F: titlul ocupă tot rândul de sus,
+ * primul paragraf cu cuvintele cheie îngroșate formează a doua bară orizontală,
+ * iar restul textului coboară pe coloana din stânga; imaginea susține textul în dreapta.
+ */
+#prezentare {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--spatiere-grid);
+    align-content: start;
+}
+
+#prezentare > hgroup {
+    grid-column: 1 / -1;
+}
+
+#prezentare > :not(hgroup, figure) {
+    grid-column: 1;
+}
+
+#prezentare > figure {
+    grid-column: 2;
+    grid-row: 2 / span 4;
+}
+
+/* În zona 8, cele două fotografii din colecție stau una lângă alta, ca zona să nu fie prea lungă. */
+#colectie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spatiu);
+}
+
+#colectie > :not(figure) {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Ecran mediu: altă formă, pe două coloane ---------- */
+@media screen and (max-width: 1000px) {
+    html {
+        font-size: 16px;
+    }
+
+    body {
+        --spatiere-laterala: 2rem;
+        --spatiere-grid: 1rem;
+    }
+
+    #continut {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-template-areas:
+            "z1 z1"
+            "z2 z2"
+            "z3 z4"
+            "z8 z8"
+            "z6 z5"
+            "z7 z7";
+    }
+}
+
+/* ---------- Ecran mic: o singură coloană ---------- */
+@media screen and (max-width: 700px) {
+    html {
+        font-size: 15px;
+    }
+
+    body {
+        --spatiere-laterala: 0.4rem;
+        --spatiere-grid: 0.6rem;
+        --padding-zona: 1rem;
+    }
+
+    #continut {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "z1"
+            "z2"
+            "z3"
+            "z8"
+            "z4"
+            "z6"
+            "z5"
+            "z7";
+    }
+
+    #prezentare,
+    #colectie {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #prezentare > :not(hgroup, figure),
+    #prezentare > figure {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Animațiile sunt dezactivate pe ecran mic (cu excepția celor cerute explicit în alte taskuri). */
+    .fa-shake,
+    .fa-beat,
+    .fa-beat-fade,
+    .fa-bounce,
+    .fa-fade,
+    .fa-flip,
+    .fa-spin {
+        animation: none;
+    }
+}
+
+/* Utilizatorii care cer mai puțină mișcare din setările sistemului nu văd animații. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,131 @@
+/*
+ * Etapa 2, bonus: resetarea stilurilor implicite ale browserului.
+ * Doar html și body primesc dimensiuni fixe (px); restul elementelor folosesc unități relative
+ * (rem, em, %), ca toată pagina să se scaleze din font-size-ul de pe html.
+ * Culorile vin din variabilele schemei cromatice, definite pe body în general.css.
+ */
+
+html {
+    /* Dimensiunea de bază a textului; layout.css o micșorează pe ecran mediu și mic. */
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    /* Spațieri de bază: celelalte valori derivă din ele, deci se schimbă împreună. */
+    --spatiu: 1rem;
+    --spatiu-mic: calc(var(--spatiu) / 2);
+    --spatiu-mare: calc(var(--spatiu) * 2);
+    --grosime-linie: 0.0625rem;
+
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Spațieri: toate marginile pornesc de la zero, iar textul primește aceeași spațiere verticală. */
+h1, h2, h3, h4, h5, h6,
+p, blockquote, figure, dl, dd, ol, ul,
+address, details, table, caption, hgroup {
+    margin: 0;
+    padding: 0;
+}
+
+p, blockquote, figure, dl, ol, ul, address, details, table, hgroup {
+    margin-block-end: var(--spatiu);
+}
+
+/* Titluri: aceeași greutate și o scară de dimensiuni proporționale. */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.25;
+    margin-block-end: var(--spatiu-mic);
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.15rem; }
+
+/* Stilurile bold și italic, definite explicit în loc de valorile implicite ale browserului. */
+b, strong, dt, th {
+    font-weight: 700;
+}
+
+i, em, cite, dfn {
+    font-style: italic;
+}
+
+small {
+    font-size: 0.85em;
+}
+
+/* Liste: indentare relativă și marcaje alese explicit. */
+ul, ol {
+    padding-inline-start: 1.5em;
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li + li {
+    margin-block-start: 0.25em;
+}
+
+dd {
+    margin-inline-start: 1.5em;
+    margin-block-end: var(--spatiu-mic);
+}
+
+/* Tabele: margini comune și celule fără spațiere implicită. */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+th, td {
+    padding: 0;
+    text-align: start;
+    vertical-align: top;
+}
+
+/* Media: nu depășesc niciodată containerul. */
+img, picture, video, iframe, object, audio {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+iframe {
+    border: 0;
+}
+
+/* Legături și citate: culorile vin din schema cromatică. */
+a {
+    color: var(--culoare-link);
+}
+
+blockquote {
+    margin-inline: 0;
+}
+
+abbr[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+}
