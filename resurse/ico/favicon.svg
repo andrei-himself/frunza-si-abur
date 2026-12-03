@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Frunza de ceai care se ridica precum aburul din ceasca -->
+  <path d="M31 27C21 22 21 11 37 3c5 12 3 20-6 24z" fill="#5B7F3A"/>
+  <path d="M31 27c3-7 4.5-13 6-24" fill="none" stroke="#BED4A9" stroke-width="2" stroke-linecap="round"/>
+  <!-- Ceasca din lut, cu toarta si farfurioara -->
+  <path d="M12 30h36v5c0 10-8 17-18 17S12 45 12 35z" fill="#804B3B"/>
+  <path d="M48 33h3a6.5 6.5 0 0 1 0 13h-4" fill="none" stroke="#804B3B" stroke-width="4"/>
+  <rect x="8" y="55" width="44" height="5" rx="2.5" fill="#804B3B"/>
+</svg>
