@@ -1,0 +1,181 @@
+{
+    "cale_galerie": "resurse/imagini/galerie",
+    "imagini": [
+        {
+            "fisier_imagine": "plantatie-ceai-ceata.jpg",
+            "nume_poza": "Plantație în ceață",
+            "continut_alternativ": "Dealuri acoperite de rânduri de tufe de ceai, învăluite într-o ceață luminoasă.",
+            "descriere_poza": "Plantațiile din Kannan Devan Hills, Kerala, unde ceața dimineții se ridică peste culturile de ceai.",
+            "intervale_zile": [["luni", "duminica"]],
+            "autor": "Vivek Kumar",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Amidst_the_Tea_Gardens_(Unsplash).jpg"
+        },
+        {
+            "fisier_imagine": "plantatie-ceai-terase.jpg",
+            "nume_poza": "Terase în Nuwara Eliya",
+            "continut_alternativ": "Rânduri curbe de tufe de ceai pe o pantă, cu un munte și un cer senin în fundal.",
+            "descriere_poza": "O plantație de ceai de altitudine din Nuwara Eliya, Sri Lanka, cultivată în terase.",
+            "intervale_zile": [["luni", "miercuri"], ["sambata", "duminica"]],
+            "autor": "Bergentroll",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tea-plantation_Nuwara_Eliya-2567.jpg"
+        },
+        {
+            "fisier_imagine": "frunze-ceai-proaspete.jpg",
+            "nume_poza": "Frunze proaspete",
+            "continut_alternativ": "Lăstari tineri de ceai, cu frunze verzi lucioase și margini zimțate.",
+            "descriere_poza": "Mugurele și primele frunze ale lăstarului sunt partea culeasă pentru ceaiurile fine.",
+            "intervale_zile": [["marti", "vineri"]],
+            "autor": "Ranjithsiji",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tea_Leaf_from_Munanar_-1375470.jpg"
+        },
+        {
+            "fisier_imagine": "floare-ceai.jpg",
+            "nume_poza": "Floarea de ceai",
+            "continut_alternativ": "Floare albă cu stamine galbene între frunzele verzi ale plantei de ceai.",
+            "descriere_poza": "Camellia sinensis, planta din care se face ceaiul, înflorită pe o fermă din Limuru, Kenya.",
+            "intervale_zile": [["joi", "sambata"]],
+            "autor": "Brian Oballa",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Camellia_sinensis_flower_from_a_tea_farm.jpg"
+        },
+        {
+            "fisier_imagine": "ceai-grade-fermentare.jpg",
+            "nume_poza": "Patru tipuri de ceai",
+            "continut_alternativ": "Patru cești de ceai, de la galben-verzui la brun închis, fiecare cu frunzele uscate dedesubt.",
+            "descriere_poza": "De la stânga la dreapta: ceai verde, ceai galben, oolong și ceai negru, în ordinea oxidării frunzelor.",
+            "intervale_zile": [["luni", "duminica"]],
+            "autor": "Haneburger",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tea_in_different_grade_of_fermentation.jpg"
+        },
+        {
+            "fisier_imagine": "oolong-frunze-rulate.jpg",
+            "nume_poza": "Oolong rulat",
+            "continut_alternativ": "Grămadă de frunze de ceai oolong rulate în bile mici, pe o farfurie albă.",
+            "descriere_poza": "Oolong de munte din Taiwan, ale cărui frunze rulate se desfac la fiecare infuzare.",
+            "intervale_zile": [["vineri", "luni"]],
+            "autor": "Mx. Granger",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B1%B1%E8%8C%B6_1.jpg"
+        },
+        {
+            "fisier_imagine": "ceai-inflorit.jpg",
+            "nume_poza": "Ceai înflorit",
+            "continut_alternativ": "Frunze de ceai verde legate într-o rozetă desfăcută, pe o farfurie albă cu model albastru.",
+            "descriere_poza": "Ceaiul înflorit din China e legat de mână și se deschide ca o floare în apa fierbinte.",
+            "intervale_zile": [["miercuri", "joi"], ["duminica", "duminica"]],
+            "autor": "Haneburger",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Teerose_aus_China.jpg"
+        },
+        {
+            "fisier_imagine": "ceai-galben-lingura.jpg",
+            "nume_poza": "Ceai galben Huang Ya",
+            "continut_alternativ": "Frunze uscate, subțiri, verde-argintii, într-o lingură albă de porțelan pentru ceai.",
+            "descriere_poza": "Huang Ya, un ceai galben chinezesc, așezat în chahe, lingura în care se privesc frunzele înainte de infuzare.",
+            "intervale_zile": [["luni", "marti"], ["vineri", "vineri"]],
+            "autor": "KirillK",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Gaiwan-yellow-tea-huang-ya.jpg"
+        },
+        {
+            "fisier_imagine": "ceainic-kyusu.jpg",
+            "nume_poza": "Kyusu și gyokuro",
+            "continut_alternativ": "Ceainic japonez albastru cu mâner lateral, lângă o cană albă cu ceai verde deschis.",
+            "descriere_poza": "Gyokuro infuzat 90 de secunde la 60 °C într-un kyusu, ceainicul japonez cu mâner lateral.",
+            "intervale_zile": [["marti", "joi"]],
+            "autor": "Washing Machine",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Gyokuro-with-kyusu.jpg"
+        },
+        {
+            "fisier_imagine": "ceainic-sticla.jpg",
+            "nume_poza": "Ceainic de sticlă",
+            "continut_alternativ": "Ceainic transparent cu infuzor, pe jumătate plin cu ceai verde, lângă o ceașcă mică de porțelan.",
+            "descriere_poza": "Ceainicul de sticlă lasă la vedere culoarea infuziei, aici a unui ceai verde.",
+            "intervale_zile": [["luni", "luni"], ["sambata", "sambata"]],
+            "autor": "Vee-O",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:GlassTeaPot(withYellowRoses).jpg"
+        },
+        {
+            "fisier_imagine": "ceainic-fonta.jpg",
+            "nume_poza": "Tetsubin din fontă",
+            "continut_alternativ": "Ceainic japonez din fontă, violet închis, cu suprafața în relief și mâner arcuit.",
+            "descriere_poza": "Tetsubin, ceainicul tradițional japonez din fontă, păstrează multă vreme căldura apei.",
+            "intervale_zile": [["miercuri", "sambata"]],
+            "autor": "Fg2",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tetsubin-green.jpg"
+        },
+        {
+            "fisier_imagine": "ceainic-ceasca-lapte.jpg",
+            "nume_poza": "Ceai cu lapte",
+            "continut_alternativ": "Ceainic albastru închis pe un suport metalic, o lăptăriță albă și o ceașcă de ceai cu lapte.",
+            "descriere_poza": "Un serviciu de ceai în stil englezesc: ceainic, lăptăriță și ceai negru cu lapte.",
+            "intervale_zile": [["duminica", "marti"]],
+            "autor": "Vanderdecken",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Nice_Cup_of_Tea.jpg"
+        },
+        {
+            "fisier_imagine": "gaiwan-ceai-verde.jpg",
+            "nume_poza": "Gaiwan în Chengdu",
+            "continut_alternativ": "Bol alb de porțelan plin cu frunze lungi de ceai verde infuzat, pe o masă de lemn.",
+            "descriere_poza": "Ceai verde servit în gaiwan, într-o ceainărie din Parcul Poporului din Chengdu, China.",
+            "intervale_zile": [["joi", "duminica"]],
+            "autor": "Daderot",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tea_in_People%27s_Park_-_Chengdu,_China_-_DSC05362.jpg"
+        },
+        {
+            "fisier_imagine": "ceai-floare-fluture.jpg",
+            "nume_poza": "Ceai albastru de clitoria",
+            "continut_alternativ": "Două cești pe farfurioare, una cu ceai albastru și una cu ceai violet, cu flori albastre și felii de lime.",
+            "descriere_poza": "Infuzia din flori de Clitoria ternatea devine violetă după câteva picături de suc de lime.",
+            "intervale_zile": [["luni", "miercuri"]],
+            "autor": "Mx. Granger",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Butterfly-pea_flower_tea_3.jpg"
+        },
+        {
+            "fisier_imagine": "matcha-batut-chasen.jpg",
+            "nume_poza": "Matcha bătut",
+            "continut_alternativ": "Mână care bate matcha într-un bol de ceramică, cu un tel de bambus, până la spumă.",
+            "descriere_poza": "Telul de bambus, numit chasen, amestecă pudra de matcha cu apa fierbinte până la o spumă fină.",
+            "intervale_zile": [["marti", "sambata"]],
+            "autor": "Steenbergs",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Whisk_macca_tea.jpg"
+        },
+        {
+            "fisier_imagine": "ceremonia-ceaiului-apa.jpg",
+            "nume_poza": "Apa pentru ceremonie",
+            "continut_alternativ": "Cameră cu tatami și ușă shoji, cu un ceaun de fier pe vatră și un vas de ceramică alb-albastru pe o etajeră de lemn.",
+            "descriere_poza": "La ceremonia japoneză a ceaiului, apa rece din vasul de ceramică trece cu un căuș în ceaunul de fier, unde se încălzește.",
+            "intervale_zile": [["miercuri", "miercuri"], ["vineri", "duminica"]],
+            "autor": "Douglas Perkins",
+            "licenta": "CC BY 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tea_Ceremony_Water.jpg"
+        }
+    ]
+}

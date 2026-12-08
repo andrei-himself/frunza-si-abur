@@ -1,5 +1,6 @@
 /*
- * Pagina „Despre noi”: videoclipul cu subtitrări (cerința individuală „video-vtt”).
+ * Pagina „Despre noi”: videoclipul cu subtitrări (cerința individuală „video-vtt”, etapa 4)
+ * și așezarea secțiunii despre grădinile de ceai.
  */
 body {
     --video-subtitrare-fundal: var(--c-verde-inchis);
@@ -20,4 +21,30 @@ body {
 #plantatia video::cue {
     color: var(--video-subtitrare-text);
     background-color: var(--video-subtitrare-fundal);
+}
+
+/* Grădinile: imaginea în duotone lângă text pe ecranele mari, deasupra lui pe ecranul mic. */
+.gradini-continut {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--spatiere-grid);
+    align-items: start;
+}
+
+@media screen and (max-width: 700px) {
+    .gradini-continut {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+#rezervari .card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spatiu-mic);
+}
+
+#rezervari .badge {
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
 }

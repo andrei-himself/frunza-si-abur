@@ -17,6 +17,7 @@ body {
     --fundal-z6: transparent;
     --fundal-z7: transparent;
     --fundal-z8: transparent;
+    --fundal-galerie: transparent;
     --fundal-pagina: transparent;
     --culoare-fundal: transparent;
 
@@ -57,9 +58,15 @@ img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
     display: none;
 }
 
-/* Secțiunea cu videoclipul de pe pagina Despre e doar media, deci dispare cu totul. */
-#plantatia {
+/* Secțiunile care sunt doar media (galeriile, videoclipul de pe pagina Despre, imaginea în duotone)
+   și copia decorativă a titlului cu reflexie dispar cu totul. */
+#galerie-statica, #galerie-animata, #plantatia, .duotone, .text-reflectat .reflexie {
     display: none;
+}
+
+/* Pe pagina Despre, fără imaginea în duotone, textul despre grădini ocupă toată lățimea. */
+.gradini-continut {
+    display: block;
 }
 
 /* Paragrafele care doar prezintă un element media ascuns nu mai au sens pe hârtie. */

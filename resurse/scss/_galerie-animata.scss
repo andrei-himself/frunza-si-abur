@@ -1,0 +1,129 @@
+// Etapa 5, bonus: galeria animată (cerința „galerie-animata”).
+// Fișier parțial (începe cu „_”): nu se compilează singur. Serverul îl compilează la fiecare cerere a paginii,
+// cu numărul de imagini ales atunci:  @use "galerie-animata" with ($nr-imagini: 9);
+// Așa, procentele din @keyframes și întârzierile se potrivesc exact numărului de imagini.
+
+@use "sass:math";
+
+$nr-imagini: 3 !default;
+$durata-imagine: 3.5s;     // cât timp e fiecare imagine cea curentă (inclusiv decuparea)
+$durata-decupare: 1.2s;    // cât durează decuparea care o ascunde
+$durata-totala: $nr-imagini * $durata-imagine;
+$latime: 480px;
+$inaltime: 360px;
+$grosime-chenar: 1.5rem;
+
+// Momentul t (în secunde) ca procent din durata totală a animației.
+@function procent($t) {
+    @return math.div($t, $durata-totala) * 100%;
+}
+
+// Decuparea: imaginea rămâne vizibilă doar în două benzi, la stânga lui $a și la dreapta lui $b.
+// Cu $a = $b = 50% se vede toată; cu $a = 0 și $b = 100% benzile au lățimea 0 (deschiderea pornește din centru).
+@function decupare($a, $b) {
+    @return polygon(0 0, $a 0, $a 100%, $b 100%, $b 0, 100% 0, 100% 100%, 0 100%);
+}
+
+$intreaga: decupare(50%, 50%);
+$ascunsa: decupare(0%, 100%);
+
+// Fiecare imagine trece prin același ciclu, decalat cu $durata-imagine față de cea anterioară:
+// deasupra (z-index 3) cât e curentă, apoi decupată; dedesubt (z-index 1) cât așteaptă;
+// a doua de sus (z-index 2) cât e curentă imaginea dinaintea ei, ca să apară prin decupare.
+@keyframes galerie-animata {
+    0% {
+        z-index: 3;
+        clip-path: $intreaga;
+    }
+    #{procent($durata-imagine - $durata-decupare)} {
+        z-index: 3;
+        clip-path: $intreaga;
+    }
+    #{procent($durata-imagine)} {
+        z-index: 3;
+        clip-path: $ascunsa;
+    }
+    #{procent($durata-imagine) + 0.01%} {
+        z-index: 1;
+        clip-path: $intreaga;
+    }
+    #{procent($durata-totala - $durata-imagine) - 0.01%} {
+        z-index: 1;
+    }
+    #{procent($durata-totala - $durata-imagine)} {
+        z-index: 2;
+    }
+    100% {
+        z-index: 2;
+        clip-path: $intreaga;
+    }
+}
+
+body {
+    --galerie-animata-legenda-fundal: rgb(54 64 45 / 0.75); // verde închis, semitransparent
+    --galerie-animata-legenda-text: var(--c-crem);
+}
+
+.galerie-animata {
+    position: relative;
+    width: $latime;
+    margin-inline: auto;
+    aspect-ratio: math.div($latime, $inaltime);
+    box-sizing: content-box;
+    border: $grosime-chenar solid var(--c-verde-inchis);
+    border-image: url("/resurse/imagini/chenar-galerie.svg") 32 round;
+
+    figure {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        animation: galerie-animata $durata-totala linear infinite;
+    }
+
+    @for $i from 1 through $nr-imagini {
+        figure:nth-child(#{$i}) {
+            // Întârziere negativă: la încărcare, imaginea $i e deja în punctul ei din ciclu.
+            animation-delay: ($i - 1) * $durata-imagine - $durata-totala;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+    }
+
+    figcaption {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        margin: 0;
+        padding: 0.3rem 0.6rem;
+        text-align: center;
+        font-style: normal;
+        font-weight: 700;
+        color: var(--galerie-animata-legenda-text);
+        background-color: var(--galerie-animata-legenda-fundal);
+    }
+
+    // Cât timp cursorul e pe galerie, animația se oprește.
+    &:hover figure {
+        animation-play-state: paused;
+    }
+}
+
+.mesaj-ecran-mic {
+    display: none;
+}
+
+// Galeria animată apare doar pe ecranul mare.
+@media screen and (max-width: 1000px) {
+    .galerie-animata {
+        display: none;
+    }
+
+    .mesaj-ecran-mic {
+        display: block;
+    }
+}

@@ -1,0 +1,69 @@
+// Etapa 5: Bootstrap personalizat cu schema cromatică a site-ului.
+// Variabilele trebuie definite ÎNAINTE de importul Bootstrap: acolo sunt declarate cu !default,
+// deci valorile noastre au prioritate. Compilat automat de server (compileazaScss) în resurse/css/custom.css.
+
+// Schema cromatică (aceleași valori ca variabilele CSS din general.css)
+$verde: #5B7F3A;
+$lut: #804B3B;
+$indigo: #3B4880;
+$salvie: #BED4A9;
+$piersica: #FFE0D6;
+$verde-inchis: #36402D;
+$crem: #FFF7F3;
+
+// Culorile temelor (fundalul butoanelor, insignelor, alertelor etc.)
+$primary: $verde;
+$secondary: $lut;
+$info: $indigo;
+$light: $crem;
+$dark: $verde-inchis;
+
+// Culorile textului
+$body-color: $verde-inchis;
+$body-bg: $crem;
+$headings-color: $verde;
+$link-color: $indigo;
+$link-hover-color: $lut;
+$btn-color: $crem;  // textul butoanelor închise la culoare
+
+// Dimensiunile de ecran: aceleași praguri ca în layoutul site-ului (mediu de la 701px, mare de la 1001px)
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 701px,
+    lg: 1001px,
+    xl: 1200px,
+    xxl: 1400px
+);
+$container-max-widths: (
+    sm: 540px,
+    md: 680px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1320px
+);
+
+// Razele de border (aceeași rază ca zonele site-ului, 0.9rem)
+$border-radius: 0.9rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1.3rem;
+
+// Fonturile și dimensiunea titlurilor (aceeași scară ca în reset.css)
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
+$headings-font-weight: 700;
+$h1-font-size: 2.4rem;
+$h2-font-size: 1.8rem;
+$h3-font-size: 1.4rem;
+$h4-font-size: 1.15rem;
+
+// Alte variabile alese
+$line-height-base: 1.6;          // ca în site (Bootstrap are 1.5)
+$enable-shadows: true;           // umbre pe butoane și pe câmpuri
+$btn-font-weight: 700;
+$card-border-color: $salvie;
+$card-cap-bg: $piersica;
+$badge-border-radius: 2rem;      // insigne rotunde, ca pastilele
+
+@import "bootstrap/scss/bootstrap";

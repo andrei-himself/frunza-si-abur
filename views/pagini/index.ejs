@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro">
     <head>
-        <%- include("../fragmente/head", { cssPagina: ["tabel.css", "taburi.css", "mathml.css"] }) %>
+        <%- include("../fragmente/head", { cssPagina: ["tabel.css", "taburi.css", "mathml.css", "galerie-statica.css"] }) %>
         <title>Frunză și Abur — ceainărie în București și ceai de specialitate</title>
         <meta name="description" content="Frunză și Abur este o ceainărie din București cu ceai de specialitate vrac: ceai verde, matcha, oolong, ceai negru și ceai alb. Organizăm degustare de ceai, ateliere despre ceremonia ceaiului și oferim un ghid de preparare.">
         <meta name="keywords" content="ceainărie în București, ceai de specialitate, ceai vrac, ceai verde, matcha, oolong, ceai negru, ceai alb, degustare de ceai, ceremonia ceaiului, ghid de preparare">
@@ -363,7 +363,15 @@
 
             <section id="anunturi">
                 <h2>Anunțuri</h2>
-                <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+                <p>
+                    <b>Programul de sărbători:</b> între 24 și 26 decembrie ceainăria este închisă, iar pe 31 decembrie
+                    închidem la ora 16:00.
+                </p>
+                <hr>
+                <p>
+                    <b>Ceai nou în colecție:</b> a sosit recolta de iarnă de oolong Dong Ding din Taiwan; îl puteți gusta
+                    la orice degustare.
+                </p>
             </section>
 
             <section id="utilizatori-online">
@@ -381,6 +389,7 @@
                 <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum.</p>
             </section>
 
+            <%- include("../fragmente/galerie-statica") %>
         </main>
 
         <%- include("../fragmente/footer") %>

@@ -23,11 +23,14 @@
             integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
             crossorigin="anonymous" referrerpolicy="no-referrer">
 
+        <!-- Bootstrap (personalizat în resurse/scss/custom.scss) e primul, ca stilurile site-ului să-l suprascrie. -->
+        <link rel="stylesheet" href="/resurse/css/custom.css">
         <link rel="stylesheet" href="/resurse/css/reset.css">
         <link rel="stylesheet" href="/resurse/css/general.css">
         <link rel="stylesheet" href="/resurse/css/layout.css">
         <link rel="stylesheet" href="/resurse/css/nav.css">
         <link rel="stylesheet" href="/resurse/css/linkuri.css">
+        <link rel="stylesheet" href="/resurse/css/efecte.css">
         <link rel="stylesheet" href="/resurse/css/link-top.css">
 <% for (const fisier of locals.cssPagina || []) { -%>
         <link rel="stylesheet" href="<%= fisier.startsWith('/') ? fisier : '/resurse/css/' + fisier %>">

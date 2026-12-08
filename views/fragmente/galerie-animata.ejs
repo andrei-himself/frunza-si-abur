@@ -1,0 +1,21 @@
+<%#
+    Galeria animată (bonusul etapei 5, cerința „galerie-animata”). Primește galerieAnimata.imagini:
+    3, 6, 9, 12 sau 15 imagini consecutive din JSON, alese aleator la fiecare încărcare a paginii.
+    CSS-ul animației e compilat de server din resurse/scss/_galerie-animata.scss pentru exact acest număr.
+-%>
+<section id="galerie-animata">
+                <h2>Galeria animată</h2>
+                <p>
+                    La fiecare încărcare a paginii alegem altă serie de fotografii din colecție; acum rulează
+                    <%= galerieAnimata.imagini.length %>. Duceți cursorul pe galerie ca să opriți derularea.
+                </p>
+                <p class="mesaj-ecran-mic">Galeria animată se vede pe ecranele mari. Pe ecranul acesta, vedeți <a href="/galerie">galeria statică</a>.</p>
+                <div class="galerie-animata">
+<% galerieAnimata.imagini.forEach((imagine, index) => { -%>
+                    <figure>
+                        <img src="<%= imagine.cale_mare %>" width="480" height="360" alt="<%= imagine.alt %>"<%- index === 0 ? "" : ' loading="lazy"' %>>
+                        <figcaption><%= imagine.nume_poza %></figcaption>
+                    </figure>
+<% }) -%>
+                </div>
+            </section>

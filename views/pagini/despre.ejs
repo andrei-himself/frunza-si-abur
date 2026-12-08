@@ -11,26 +11,32 @@
 
         <main id="continut" class="pagina">
             <section id="povestea">
-                <h2>Povestea noastră</h2>
-                <p>
-                    <b>Frunză și Abur</b> a început în 2019 ca un raft cu cinci borcane de ceai vrac într-o librărie din centrul
-                    Bucureștiului. Oamenii veneau pentru cărți și rămâneau la o ceașcă de oolong, așa că raftul a devenit
-                    o masă, iar masa, după doi ani, o ceainărie întreagă.
-                </p>
-                <p>
-                    Cumpărăm ceaiul direct de la grădini mici din Japonia, China, Taiwan și India, unde frunzele sunt culese
-                    și prelucrate de mână. Gustăm fiecare recoltă înainte s-o aducem și păstrăm doar ceaiurile pe care le-am
-                    bea și noi în fiecare zi.
-                </p>
-                <p>
-                    Credem că un ceai bun nu are nevoie de reguli complicate, ci de puțină atenție: apa la temperatura
-                    potrivită, timpul corect de infuzare și o ceașcă din care să bei fără grabă. De aceea, fiecare
-                    degustare începe cu povestea frunzelor și se termină cu rețeta pe care o puteți repeta acasă.
-                </p>
-                <p>
-                    Astăzi avem peste patruzeci de ceaiuri în colecție, o sală de degustare cu opt locuri și un atelier
-                    în care, de două ori pe lună, învățăm împreună ceremonia ceaiului.
-                </p>
+                <!-- Reflexia: al doilea span e o copie a titlului, întoarsă sub el (doar decorativă). -->
+                <h2 class="text-reflectat">
+                    <span>Povestea noastră</span>
+                    <span class="reflexie" aria-hidden="true">Povestea noastră</span>
+                </h2>
+                <div class="text-coloane">
+                    <p>
+                        <b>Frunză și Abur</b> a început în 2019 ca un raft cu cinci borcane de ceai vrac într-o librărie din centrul
+                        Bucureștiului. Oamenii veneau pentru cărți și rămâneau la o ceașcă de oolong, așa că raftul a devenit
+                        o masă, iar masa, după doi ani, o ceainărie întreagă.
+                    </p>
+                    <p>
+                        Cumpărăm ceaiul direct de la grădini mici din Japonia, China, Taiwan și India, unde frunzele sunt culese
+                        și prelucrate de mână. Gustăm fiecare recoltă înainte s-o aducem și păstrăm doar ceaiurile pe care le-am
+                        bea și noi în fiecare zi.
+                    </p>
+                    <p>
+                        Credem că un ceai bun nu are nevoie de reguli complicate, ci de puțină atenție: apa la temperatura
+                        potrivită, timpul corect de infuzare și o ceașcă din care să bei fără grabă. De aceea, fiecare
+                        degustare începe cu povestea frunzelor și se termină cu rețeta pe care o puteți repeta acasă.
+                    </p>
+                    <p>
+                        Astăzi avem peste patruzeci de ceaiuri în colecție, o sală de degustare cu opt locuri și un atelier
+                        în care, de două ori pe lună, învățăm împreună ceremonia ceaiului.
+                    </p>
+                </div>
             </section>
 
             <section id="plantatia">
@@ -50,14 +56,55 @@
 
             <section id="gradini">
                 <h2>Grădinile de ceai</h2>
-                <p>
-                    Cele mai multe ceaiuri ale noastre vin de pe terase de munte, unde ceața și diferențele de
-                    temperatură dintre zi și noapte cresc frunze mici și aromate.
-                </p>
-                <p>
-                    Lucrăm cu familii care cultivă ceai de generații. Le vizităm o dată la doi ani și aducem de acolo
-                    nu doar ceaiul, ci și obiceiurile cu care îl servesc.
-                </p>
+                <div class="gradini-continut">
+                    <div class="duotone" role="img" aria-label="Terase cu tufe de ceai, în culorile ceainăriei"></div>
+                    <div>
+                        <p>
+                            Cele mai multe ceaiuri ale noastre vin de pe terase de munte, unde ceața și diferențele de
+                            temperatură dintre zi și noapte cresc frunze mici și aromate.
+                        </p>
+                        <p>
+                            Lucrăm cu familii care cultivă ceai de generații. Le vizităm o dată la doi ani și aducem de acolo
+                            nu doar ceaiul, ci și obiceiurile cu care îl servesc.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rezervari">
+                <h2>Rezervări și ateliere</h2>
+                <div class="alert alert-primary" role="note">
+                    Rezervările se fac la telefon sau pe WhatsApp, cu cel puțin o zi înainte. Pentru degustările obișnuite nu e nevoie de rezervare.
+                </div>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title">Degustare de ceai <span class="badge text-bg-primary">zilnic</span></h3>
+                                <p class="card-text">Trei ceaiuri din aceeași familie, preparate la masă, cu povestea fiecăruia.</p>
+                                <a href="/#ghid-preparare" class="btn btn-primary">Ghidul de preparare</a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title">Atelier de matcha <span class="badge text-bg-secondary">12 locuri</span></h3>
+                                <p class="card-text">Învățați să cerneți pulberea și să bateți matcha cu telul de bambus.</p>
+                                <a href="/#evenimente" class="btn btn-secondary">Programul atelierelor</a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title">Ceremonia ceaiului <span class="badge text-bg-info">lunar</span></h3>
+                                <p class="card-text">O demonstrație de chanoyu, ceremonia japoneză a ceaiului, urmată de întrebări.</p>
+                                <a href="/galerie" class="btn btn-outline-primary">Vedeți galeria</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
             </section>
         </main>
 

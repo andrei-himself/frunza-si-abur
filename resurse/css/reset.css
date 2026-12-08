@@ -125,3 +125,15 @@ abbr[title] {
     cursor: help;
 }
 
+/*
+ * Corecturi după includerea Bootstrap (etapa 5). Reboot-ul Bootstrap schimbă câteva valori implicite
+ * pe care stilul site-ului nu le setase; aici le readucem la forma de dinainte.
+ * Diferențele au fost găsite comparând stilurile calculate ale tuturor elementelor, cu și fără Bootstrap.
+ */
+caption {
+    color: inherit; /* Bootstrap: culoarea secundară, semitransparentă */
+}
+
+abbr[title] {
+    text-decoration-skip-ink: auto; /* Bootstrap: none */
+}

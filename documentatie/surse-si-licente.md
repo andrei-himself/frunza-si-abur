@@ -12,6 +12,29 @@ Toate fotografiile provin de pe Wikimedia Commons și au licența CC0 (domeniu p
 
 Cele trei variante ale imaginii de prezentare au decupaje diferite (art direction): pe ecran mare se vede scena largă, pe ecran mediu o încadrare mai strânsă, iar pe ecran mic un pătrat centrat pe ceainic. Dimensiunea lor în octeți scade de la mare la mic: 101 KB, 53 KB, 35 KB.
 
+## Galeria
+
+Cele 16 fotografii ale galeriilor (`resurse/imagini/galerie/`) provin de pe Wikimedia Commons. Au fost decupate la 4:3 și redimensionate la 480×360 px; variantele pentru ecranele medii și mici le generează serverul. Două au licența CC BY, care cere atribuirea: autorul și licența apar sub fiecare fotografie și sunt salvate în `resurse/json/galerie.json`.
+
+| Fișier | Titlu în galerie | Autor | Licență | Sursă |
+| --- | --- | --- | --- | --- |
+| `plantatie-ceai-ceata.jpg` | Plantație în ceață | Vivek Kumar | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amidst_the_Tea_Gardens_(Unsplash).jpg) |
+| `plantatie-ceai-terase.jpg` | Terase în Nuwara Eliya | Bergentroll | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea-plantation_Nuwara_Eliya-2567.jpg) |
+| `frunze-ceai-proaspete.jpg` | Frunze proaspete | Ranjithsiji | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea_Leaf_from_Munanar_-1375470.jpg) |
+| `floare-ceai.jpg` | Floarea de ceai | Brian Oballa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Camellia_sinensis_flower_from_a_tea_farm.jpg) |
+| `ceai-grade-fermentare.jpg` | Patru tipuri de ceai | Haneburger | [Domeniu public](https://commons.wikimedia.org/wiki/Template:PD-self) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea_in_different_grade_of_fermentation.jpg) |
+| `oolong-frunze-rulate.jpg` | Oolong rulat | Mx. Granger | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B1%B1%E8%8C%B6_1.jpg) |
+| `ceai-inflorit.jpg` | Ceai înflorit | Haneburger | [Domeniu public](https://commons.wikimedia.org/wiki/Template:PD-self) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Teerose_aus_China.jpg) |
+| `ceai-galben-lingura.jpg` | Ceai galben Huang Ya | KirillK | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gaiwan-yellow-tea-huang-ya.jpg) |
+| `ceainic-kyusu.jpg` | Kyusu și gyokuro | Washing Machine | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gyokuro-with-kyusu.jpg) |
+| `ceainic-sticla.jpg` | Ceainic de sticlă | Vee-O | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GlassTeaPot(withYellowRoses).jpg) |
+| `ceainic-fonta.jpg` | Tetsubin din fontă | Fg2 | [Domeniu public](https://commons.wikimedia.org/wiki/Template:PD-self) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tetsubin-green.jpg) |
+| `ceainic-ceasca-lapte.jpg` | Ceai cu lapte | Vanderdecken | [Domeniu public](https://commons.wikimedia.org/wiki/Template:PD-self) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nice_Cup_of_Tea.jpg) |
+| `gaiwan-ceai-verde.jpg` | Gaiwan în Chengdu | Daderot | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea_in_People%27s_Park_-_Chengdu,_China_-_DSC05362.jpg) |
+| `ceai-floare-fluture.jpg` | Ceai albastru de clitoria | Mx. Granger | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Butterfly-pea_flower_tea_3.jpg) |
+| `matcha-batut-chasen.jpg` | Matcha bătut | Steenbergs | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whisk_macca_tea.jpg) |
+| `ceremonia-ceaiului-apa.jpg` | Apa pentru ceremonie | Douglas Perkins | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea_Ceremony_Water.jpg) |
+
 ## Videoclip
 
 | Fișier | Conținut | Autor | Licență | Sursă |
@@ -29,6 +52,7 @@ Videoclipul a fost convertit în WebM (VP9) și MP4 (H.264), la 1280×720 px, f�
 | `resurse/pdf/meniu-ceaiuri.pdf` | meniul de ceaiuri cu prețuri |
 | `resurse/audio/prezentare.mp3`, `.ogg` | prezentarea ceainăriei, înregistrată de autor |
 | `resurse/imagini/erori/*.svg` | ilustrațiile paginilor de eroare (ceașca goală, cutia încuiată, ceașca răsturnată, ceainicul cu abur în zig-zag), desenate vectorial în culorile site-ului |
+| `resurse/imagini/chenar-galerie.svg` | chenarul galeriei animate (`border-image`): flori și frunze de ceai |
 
 ## Videoclipuri YouTube
 
@@ -53,7 +77,9 @@ Videoclipurile sunt incluse prin iframe și permit includerea în alte site-uri.
 ## Biblioteci
 
 - **[Express](https://expressjs.com/)** (licența MIT) și **[EJS](https://ejs.co/)** (Apache 2.0): serverul și șabloanele paginilor.
-- **[Sass](https://sass-lang.com/dart-sass/)** (MIT): compilarea fișierelor SCSS.
+- **[Sass](https://sass-lang.com/dart-sass/)** (MIT): compilarea automată a fișierelor SCSS, de către server.
+- **[Bootstrap 5](https://getbootstrap.com/)** (MIT): compilat din sursele SCSS, cu schema cromatică a site-ului.
+- **[sharp](https://sharp.pixelplumbing.com/)** (Apache 2.0): generarea variantelor mici ale imaginilor din galerie.
 
 ## Texte și linkuri externe
 

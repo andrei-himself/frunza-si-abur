@@ -1,0 +1,112 @@
+// Etapa 5: galeria statică (cerința „galerie-statica”), folosită în prima pagină și în pagina /galerie.
+// Compilat automat de server în resurse/css/galerie-statica.css.
+
+@use "sass:list";
+
+$ecran-mediu: 1000px;
+$ecran-mic: 700px;
+$durata-tranzitie: 800ms;
+
+// Forma în zig-zag de pe ecranul mare: câte 2 imagini pe rând, locul liber se mută 3 → 2 → 1 → 2 → 3...
+// Tiparul se repetă la fiecare 4 rânduri (8 imagini); lista dă coloana fiecărei imagini din tipar.
+// Rândurile nu trebuie scrise: plasarea automată a gridului trece la rândul următor
+// când coloana cerută e la stânga celei curente.
+$coloane-zigzag: 1 2 1 3 2 3 1 3;
+
+#galerie-statica {
+    --galerie-text: var(--culoare-text);
+    --galerie-text-hover: var(--c-lut);
+    --galerie-umbra: rgb(128 75 59 / 0);          // lutul, transparent
+    --galerie-umbra-hover: rgb(128 75 59 / 0.45); // lutul, semitransparent
+    --galerie-fundal: var(--c-alb);
+    --galerie-index: var(--c-verde);
+}
+
+.grila-galerie {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spatiere-grid);
+    // Contorul CSS numerotează imaginile; indexul apare la începutul legendei.
+    counter-reset: imagine-galerie;
+
+    figure {
+        counter-increment: imagine-galerie;
+        margin: 0;
+        padding: var(--spatiu-mic);
+        background-color: var(--galerie-fundal);
+        border: var(--grosime-linie) solid var(--culoare-border);
+        border-radius: var(--raza-zona);
+        box-shadow: 0 0.2rem 0.6rem var(--c-umbra);
+    }
+
+    @for $i from 1 through list.length($coloane-zigzag) {
+        figure:nth-child(#{list.length($coloane-zigzag)}n + #{$i}) {
+            grid-column: list.nth($coloane-zigzag, $i);
+        }
+    }
+
+    img {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        border-radius: calc(var(--raza-zona) - var(--spatiu-mic));
+        filter: sepia(100%);
+        transition: filter $durata-tranzitie ease;
+    }
+
+    figcaption {
+        font-size: 1rem;
+        font-style: normal;
+        font-weight: 700;
+        color: var(--galerie-text);
+        text-shadow: 0 0 0 var(--galerie-umbra);
+        transition: color $durata-tranzitie ease, text-shadow $durata-tranzitie ease;
+
+        // Indexul în cifre romane mici: i, ii, iii, iv...
+        &::before {
+            content: counter(imagine-galerie, lower-roman) ". ";
+            color: var(--galerie-index);
+        }
+
+        small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+    }
+
+    figure:hover {
+        img {
+            filter: sepia(0%);
+        }
+
+        figcaption {
+            color: var(--galerie-text-hover);
+            text-shadow: 0 0 0.6rem var(--galerie-umbra-hover);
+        }
+    }
+}
+
+// Ecran mediu: două coloane, fără locuri libere.
+@media screen and (max-width: $ecran-mediu) {
+    .grila-galerie {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        figure:nth-child(n) {
+            grid-column: auto;
+        }
+    }
+}
+
+// Ecran mic: o coloană; imaginile nu se întind mult peste dimensiunea lor (360px), ca să nu se vadă pixelate.
+@media screen and (max-width: $ecran-mic) {
+    .grila-galerie {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+
+        figure {
+            width: 100%;
+            max-width: 24rem;
+        }
+    }
+}

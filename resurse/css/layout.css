@@ -20,7 +20,7 @@ html {
     transition: font-size 0.6s ease;
 }
 
-/* ---------- Gridul primei pagini: zonele 1–8 din schema primită ---------- */
+/* ---------- Gridul primei pagini: zonele 1–8 din schema primită, apoi galeria pe toată lățimea ---------- */
 .grila-zone {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -29,13 +29,14 @@ html {
      * Așa, rândurile 2 și 3 rămân cât conținutul lor (tabelul, evenimentele),
      * iar diferența de înălțime o preiau zonele 5 și 6.
      */
-    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto auto;
     grid-template-areas:
         "z1 z1 z1 z1"
         "z2 z2 z8 z8"
         "z3 z6 z8 z8"
         "z5 z6 z8 z8"
-        "z5 z4 z4 z7";
+        "z5 z4 z4 z7"
+        "galerie galerie galerie galerie";
     gap: var(--spatiere-grid);
     margin-block: var(--spatiere-grid);
 }
@@ -48,6 +49,7 @@ html {
 #date-utilizator { grid-area: z6; }
 #date-site { grid-area: z7; }
 #descopera { grid-area: z8; }
+.grila-zone > #galerie-statica { grid-area: galerie; }
 
 /* Celelalte pagini: secțiunile una sub alta, cu același design ca zonele primei pagini. */
 .pagina {
@@ -112,7 +114,8 @@ html {
             "z3 z4"
             "z8 z8"
             "z6 z5"
-            "z7 z7";
+            "z7 z7"
+            "galerie galerie";
     }
 }
 
@@ -138,7 +141,8 @@ html {
             "z4"
             "z6"
             "z5"
-            "z7";
+            "z7"
+            "galerie";
     }
 
     #prezentare,

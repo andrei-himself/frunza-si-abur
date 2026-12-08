@@ -1,0 +1,31 @@
+<%#
+    Galeria statică (cerința „galerie-statica”), inclusă în prima pagină și în pagina /galerie.
+    Primește de la server obiectul galerie: ziua și imaginile din acea zi (deja trunchiate la un număr par).
+-%>
+<section id="galerie-statica">
+                <h2>Galeria zilei</h2>
+                <p>
+                    Fotografiile din galerie se schimbă în funcție de ziua săptămânii. Astăzi, <%= galerie.numeZi %>,
+                    vă arătăm <%= galerie.imagini.length %> imagini. Duceți cursorul pe o fotografie ca să-i vedeți culorile.
+                </p>
+<% if (galerie.imagini.length === 0) { -%>
+                <p>Astăzi galeria se odihnește. Reveniți mâine pentru alte fotografii.</p>
+<% } else { -%>
+                <div class="grila-galerie">
+<% for (const imagine of galerie.imagini) { -%>
+                    <figure>
+                        <picture>
+                            <source media="(max-width: 700px)" srcset="<%= imagine.cale_mic %>" width="360" height="270">
+                            <source media="(max-width: 1000px)" srcset="<%= imagine.cale_mediu %>" width="400" height="300">
+                            <img src="<%= imagine.cale_mare %>" width="480" height="360" loading="lazy"
+                                alt="<%= imagine.alt %>" title="<%= imagine.descriere_poza %>">
+                        </picture>
+                        <figcaption>
+                            <%= imagine.nume_poza %>
+                            <small>Foto: <a href="<%= imagine.sursa %>"><%= imagine.autor %></a>, <a href="<%= imagine.url_licenta %>"><%= imagine.licenta %></a></small>
+                        </figcaption>
+                    </figure>
+<% } -%>
+                </div>
+<% } -%>
+            </section>
