@@ -48,8 +48,8 @@ Linkurile deschid fișierul la linia respectivă. Starea codului la finalul fiec
 | 0.05 | Repository local și proiectul pe GitHub | [README.md:33](../README.md#L33) |
 | 0.05 | Schema cromatică (cerință individuală): variabile pe body, folosite doar prin var() | [resurse/css/general.css:6](../resurse/css/general.css#L6)<br>[documentul proiectului, secțiunea Schema cromatică](https://docs.google.com/document/d/1ppwrSuNuxZuzvQNXFyFg3eOrG-FSE32tCJB2ZW2Y_-U/edit?usp=sharing) |
 | 0.15 | Layout responsive (cerință individuală): grid-template-areas, 3 dimensiuni de ecran | [resurse/css/layout.css:33](../resurse/css/layout.css#L33)<br>[resurse/css/layout.css:89](../resurse/css/layout.css#L89)<br>[resurse/css/layout.css:113](../resurse/css/layout.css#L113) |
-| 0.15 | Layout: textul scade cu ecranul, prin tranziție; animații oprite pe ecran mic | [resurse/css/layout.css:20](../resurse/css/layout.css#L20)<br>[resurse/css/layout.css:148](../resurse/css/layout.css#L148) |
-| 0.25 | Design rudimentar: spațiere laterală și gap din variabile, zone izolate, padding egal, media în % | [resurse/css/layout.css:10](../resurse/css/layout.css#L10)<br>[resurse/css/general.css:171](../resurse/css/general.css#L171)<br>[resurse/css/general.css:200](../resurse/css/general.css#L200) |
+| 0.15 | Layout: textul scade cu ecranul, prin tranziție; animații oprite pe ecran mic | [resurse/css/layout.css:20](../resurse/css/layout.css#L20)<br>[resurse/css/layout.css:147](../resurse/css/layout.css#L147) |
+| 0.25 | Design rudimentar: spațiere laterală și gap din variabile, zone izolate, padding egal, media în % | [resurse/css/layout.css:10](../resurse/css/layout.css#L10)<br>[resurse/css/general.css:171](../resurse/css/general.css#L171)<br>[resurse/css/general.css:199](../resurse/css/general.css#L199) |
 | 0.05 | Font extern Google și iconuri Font Awesome (unul static, unul animat) | [index.html:21](../index.html#L21)<br>[index.html:266](../index.html#L266)<br>[index.html:291](../index.html#L291) |
 | 0.05 | Stilizare tabel (cerință individuală) | [resurse/css/tabel.css:23](../resurse/css/tabel.css#L23)<br>[resurse/css/tabel.css:48](../resurse/css/tabel.css#L48)<br>[resurse/css/tabel.css:79](../resurse/css/tabel.css#L79) |
 | 0.05 | Stilizare taburi (cerință individuală) | [resurse/css/taburi.css:13](../resurse/css/taburi.css#L13)<br>[resurse/css/taburi.css:32](../resurse/css/taburi.css#L32) |
@@ -61,8 +61,8 @@ Linkurile deschid fișierul la linia respectivă. Starea codului la finalul fiec
 
 | Punctaj | Cerință | Implementare |
 | --- | --- | --- |
-| 0.25 | Meniul (cerință individuală), scris în SASS | [resurse/scss/nav.scss:70](../resurse/scss/nav.scss#L70)<br>[resurse/scss/nav.scss:179](../resurse/scss/nav.scss#L179)<br>[resurse/scss/nav.scss:199](../resurse/scss/nav.scss#L199) |
+| 0.25 | Meniul (cerință individuală), scris în SASS | [resurse/scss/nav.scss:70](../resurse/scss/nav.scss#L70)<br>[resurse/scss/nav.scss:182](../resurse/scss/nav.scss#L182)<br>[resurse/scss/nav.scss:200](../resurse/scss/nav.scss#L200) |
 | 0.15 | Stilul pentru printare (cerință individuală) | [resurse/css/print.css:40](../resurse/css/print.css#L40)<br>[resurse/css/print.css:28](../resurse/css/print.css#L28)<br>[resurse/css/print.css:187](../resurse/css/print.css#L187) |
-| 0.05 (bonus) | Hamburger din 3 span-uri poziționate absolut | [index.html:45](../index.html#L45)<br>[resurse/scss/nav.scss:241](../resurse/scss/nav.scss#L241) |
-| 0.05 (bonus) | Animație la apariția hamburgerului (culoare, transformare, opacitate, 3 cadre) | [resurse/scss/nav.scss:200](../resurse/scss/nav.scss#L200) |
-| 0.05 (bonus) | Animații decalate pe bare, generate cu @for în SASS | [resurse/scss/nav.scss:253](../resurse/scss/nav.scss#L253) |
+| 0.05 (bonus) | Hamburger din 3 span-uri poziționate absolut | [index.html:45](../index.html#L45)<br>[resurse/scss/nav.scss:246](../resurse/scss/nav.scss#L246) |
+| 0.05 (bonus) | Animație la apariția hamburgerului (culoare, transformare, opacitate, 3 cadre) | [resurse/scss/nav.scss:201](../resurse/scss/nav.scss#L201) |
+| 0.05 (bonus) | Animații decalate pe bare, generate cu @for în SASS | [resurse/scss/nav.scss:258](../resurse/scss/nav.scss#L258) |

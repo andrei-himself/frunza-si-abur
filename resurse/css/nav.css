@@ -41,7 +41,8 @@ header nav #ch-meniu {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-header nav #hamburger {
+header nav #hamburger,
+header nav #ch-meniu {
   display: none;
 }
 header nav ul {
@@ -98,7 +99,6 @@ header nav .meniu > li:hover > ul, header nav .meniu > li:focus-within > ul {
   visibility: visible;
 }
 header nav .meniu .acasa .text-optiune {
-  display: inline-block;
   max-width: 0;
   opacity: 0;
   overflow: hidden;
@@ -106,15 +106,12 @@ header nav .meniu .acasa .text-optiune {
   transition: max-width 0.4s ease, opacity 0.4s ease;
 }
 header nav .meniu .acasa:hover .text-optiune,
-header nav .meniu .acasa:focus-visible .text-optiune {
+header nav .meniu .acasa:focus-within .text-optiune {
   max-width: 6em;
   opacity: 1;
 }
 
 @media screen and (max-width: 1000px) {
-  header nav .meniu {
-    font-size: 0.9rem;
-  }
   header nav .meniu > li > a {
     padding: 0 0.8rem;
     font-size: 1.15rem;
@@ -162,6 +159,9 @@ header nav .meniu .acasa:focus-visible .text-optiune {
     width: 2rem;
     height: 1.55rem;
     cursor: pointer;
+  }
+  header nav #ch-meniu {
+    display: block;
   }
   header nav .bara {
     position: absolute;
@@ -217,9 +217,7 @@ header nav .meniu .acasa:focus-visible .text-optiune {
     overflow: visible;
     clip-path: none;
   }
-  header nav .meniu .acasa .text-optiune,
-  header nav .meniu .acasa:hover .text-optiune,
-  header nav .meniu .acasa:focus-visible .text-optiune {
+  header nav .meniu .acasa .text-optiune {
     position: absolute;
     width: 0.0625rem;
     height: 0.0625rem;
@@ -235,7 +233,7 @@ header nav .meniu .acasa:focus-visible .text-optiune {
     border-radius: 0;
     box-shadow: none;
     transform: none;
-    visibility: visible;
+    visibility: inherit;
     max-height: 0;
     overflow: hidden;
     mask-image: linear-gradient(to bottom, var(--masca-opac) 40%, transparent 60%);

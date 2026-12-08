@@ -173,7 +173,6 @@ footer address p {
  * Padding-ul e același pentru toate zonele (variabila --padding-zona).
  */
 main > section {
-    min-width: 0;
     padding: var(--padding-zona);
     border: var(--grosime-linie) solid var(--culoare-border);
     border-radius: var(--raza-zona);

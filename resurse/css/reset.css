@@ -17,7 +17,6 @@ body {
     /* Spațieri de bază: celelalte valori derivă din ele, deci se schimbă împreună. */
     --spatiu: 1rem;
     --spatiu-mic: calc(var(--spatiu) / 2);
-    --spatiu-mare: calc(var(--spatiu) * 2);
     --grosime-linie: 0.0625rem;
 
     margin: 0;
@@ -116,13 +115,9 @@ iframe {
     border: 0;
 }
 
-/* Legături și citate: culorile vin din schema cromatică. */
+/* Legături: culoarea vine din schema cromatică. */
 a {
     color: var(--culoare-link);
-}
-
-blockquote {
-    margin-inline: 0;
 }
 
 abbr[title] {

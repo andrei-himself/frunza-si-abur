@@ -87,7 +87,9 @@ header nav {
         @include ascuns-vizual;
     }
 
-    #hamburger {
+    // Pe ecran mare și mediu, checkbox-ul nu are rost: fără display: none ar fi un pas de Tab invizibil.
+    #hamburger,
+    #ch-meniu {
         display: none;
     }
 
@@ -159,8 +161,9 @@ header nav {
         }
 
         // Prima opțiune: inițial doar căsuța; textul „Acasă” apare treptat la hover.
+        // Clasa e pe li, ca textul să rămână afișat cât cursorul sau focusul e și în submeniu
+        // (altfel butonul s-ar îngusta și submeniul ar aluneca de sub cursor).
         .acasa .text-optiune {
-            display: inline-block;
             max-width: 0;
             opacity: 0;
             overflow: hidden;
@@ -169,7 +172,7 @@ header nav {
         }
 
         .acasa:hover .text-optiune,
-        .acasa:focus-visible .text-optiune {
+        .acasa:focus-within .text-optiune {
             max-width: 6em;
             opacity: 1;
         }
@@ -179,8 +182,6 @@ header nav {
 // ---------- Ecran mediu: text mai mic și doar iconurile la opțiunile principale ----------
 @media screen and (max-width: $ecran-mediu) {
     header nav .meniu {
-        font-size: 0.9rem;
-
         > li > a {
             padding: 0 0.8rem;
             font-size: 1.15rem;   // iconurile rămân ușor de apăsat
@@ -237,6 +238,10 @@ header nav {
             cursor: pointer;
         }
 
+        #ch-meniu {
+            display: block;
+        }
+
         // Bonus: iconul e făcut din 3 span-uri poziționate absolut în container.
         .bara {
             position: absolute;
@@ -290,10 +295,9 @@ header nav {
                 }
             }
 
-            // Pe ecran mic opțiunea pentru prima pagină rămâne doar căsuța.
-            .acasa .text-optiune,
-            .acasa:hover .text-optiune,
-            .acasa:focus-visible .text-optiune {
+            // Pe ecran mic opțiunea pentru prima pagină rămâne doar căsuța
+            // (regula de hover de pe ecran mare schimbă doar max-width și opacity, iar mixinul tot taie textul).
+            .acasa .text-optiune {
                 @include ascuns-vizual;
             }
 
@@ -306,7 +310,8 @@ header nav {
                 border-radius: 0;
                 box-shadow: none;
                 transform: none;
-                visibility: visible;
+                // inherit: cu meniul închis submeniul rămâne ascuns ca părintele, deci nici Tab-ul nu intră în el.
+                visibility: inherit;
                 max-height: 0;
                 overflow: hidden;
                 mask-image: linear-gradient(to bottom, var(--masca-opac) 40%, transparent 60%);

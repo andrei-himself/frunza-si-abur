@@ -139,7 +139,6 @@ html {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    #prezentare > :not(hgroup, figure),
     #prezentare > figure {
         grid-column: 1;
         grid-row: auto;
