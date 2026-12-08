@@ -1,0 +1,80 @@
+/*
+ * Etapa 4: stilizarea linkurilor (cerința individuală „stilizare-linkuri”).
+ * Culorile vin din schema cromatică, prin variabile declarate pe body.
+ */
+body {
+    --link-vizitat: var(--c-lut);
+    --link-vizitat-footer: var(--c-salvie);
+    --link-extern-simbol: var(--c-verde);
+    --link-extern-simbol-hover: var(--c-lut);
+    --link-extern-simbol-footer: var(--c-salvie);
+    --link-extern-simbol-footer-hover: var(--c-piersica);
+    --link-pata: var(--c-piersica);     /* culoarea c1 a petei din gradient */
+    --link-border-activ: var(--c-indigo);
+    --durata-pata: 0.5s;
+}
+
+/* Linkurile vizitate au altă culoare decât cea implicită. */
+a:visited {
+    color: var(--link-vizitat);
+}
+
+/* Pe fundalul închis din footer, culoarea pentru vizitate e una deschisă din schemă. */
+footer a:visited {
+    color: var(--link-vizitat-footer);
+}
+
+/*
+ * Linkurile externe (href începe cu „http”) au în față simbolul ⮳, cu 50% mai mare decât textul linkului (1.5em).
+ * Fontul Noto Sans Symbols 2 e încărcat de la Google Fonts doar pentru caracterele folosite (parametrul text=).
+ */
+a[href^="http"]::before {
+    content: "⮳";
+    /* inline-block: sublinierea linkului nu se mai aplică și simbolului. */
+    display: inline-block;
+    font-family: "Noto Sans Symbols 2", sans-serif;
+    font-size: 1.5em;
+    line-height: 1;
+    margin-inline-end: 0.15em;
+    vertical-align: -0.1em;
+    color: var(--link-extern-simbol);
+    transition: color 0.3s ease;
+}
+
+a[href^="http"]:hover::before {
+    color: var(--link-extern-simbol-hover);
+}
+
+footer a[href^="http"]::before {
+    color: var(--link-extern-simbol-footer);
+}
+
+footer a[href^="http"]:hover::before {
+    color: var(--link-extern-simbol-footer-hover);
+}
+
+/*
+ * Linkurile din conținutul paginii (din main, nu din meniu): la hover, o pată de culoare crește din centru.
+ * Pata e un gradient radial (c1 la 0% și 40%, transparent la 80% și 100%), centrat, cu dimensiunea 0;
+ * la hover crește la 100% printr-o tranziție pe background-size și se micșorează la loc la ieșire.
+ * :where() nu adaugă specificitate, deci regulile mai precise (taburile) își păstrează borderul;
+ * butoanele Bootstrap și linkurile-imagine sunt excluse, pentru că au fundalul și conturul lor.
+ */
+main a:where(:not(.btn, :has(img))) {
+    background-image: radial-gradient(var(--link-pata) 0%, var(--link-pata) 40%, transparent 80%, transparent 100%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    /* Borderul există mereu, transparent, ca linkul să nu se miște când apare la click. */
+    border: var(--grosime-linie) solid transparent;
+    transition: background-size var(--durata-pata) ease, color 0.3s ease;
+}
+
+main a:where(:not(.btn, :has(img))):hover {
+    background-size: 100% 100%;
+}
+
+/* La click (cât timp butonul mouse-ului e apăsat) apare un border în jurul linkului. */
+main a:where(:not(.btn, :has(img))):active {
+    border-color: var(--link-border-activ);
+}

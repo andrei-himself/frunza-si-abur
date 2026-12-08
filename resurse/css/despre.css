@@ -1,0 +1,23 @@
+/*
+ * Pagina „Despre noi”: videoclipul cu subtitrări (cerința individuală „video-vtt”).
+ */
+body {
+    --video-subtitrare-fundal: var(--c-verde-inchis);
+    --video-subtitrare-text: var(--c-alb);
+}
+
+/* Lățimea în procente, cu minim și maxim: pe ecranul mic nu devine prea mic, pe cel mare nu devine uriaș. */
+#plantatia video {
+    width: 100%;
+    min-width: 16rem;
+    max-width: 48rem;
+    height: auto;
+    border-radius: var(--raza-zona);
+    background-color: var(--c-verde-inchis);
+}
+
+/* Textul subtitrărilor: alb pe fundal închis din schemă. Alinierea jos-stânga e în fișierele VTT. */
+#plantatia video::cue {
+    color: var(--video-subtitrare-text);
+    background-color: var(--video-subtitrare-fundal);
+}

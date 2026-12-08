@@ -1,0 +1,31 @@
+{
+    "cale_baza": "/resurse/imagini/erori",
+    "eroare_default": {
+        "titlu": "Ceva n-a mers bine",
+        "text": "Pagina nu a putut fi afișată. Încercați din nou peste câteva momente sau întoarceți-vă la prima pagină.",
+        "imagine": "eroare.svg"
+    },
+    "info_erori": [
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "Cerere greșită",
+            "text": "Serverul nu poate răspunde la această cerere: fișierele-șablon ale site-ului nu se trimit către browser.",
+            "imagine": "400.svg"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "Acces interzis",
+            "text": "Conținutul acestui folder nu este public. Din folderul de resurse se pot cere doar fișiere, nu liste de fișiere.",
+            "imagine": "403.svg"
+        },
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "Pagina nu există",
+            "text": "Ceașca e goală: pagina căutată nu există sau a fost mutată. Încercați una dintre paginile din meniu.",
+            "imagine": "404.svg"
+        }
+    ]
+}

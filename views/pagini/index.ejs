@@ -1,83 +1,15 @@
 <!DOCTYPE html>
 <html lang="ro">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <%- include("../fragmente/head", { cssPagina: ["tabel.css", "taburi.css", "mathml.css"] }) %>
         <title>Frunză și Abur — ceainărie în București și ceai de specialitate</title>
-        <meta name="author" content="Andrei Marius Coșniță">
         <meta name="description" content="Frunză și Abur este o ceainărie din București cu ceai de specialitate vrac: ceai verde, matcha, oolong, ceai negru și ceai alb. Organizăm degustare de ceai, ateliere despre ceremonia ceaiului și oferim un ghid de preparare.">
         <meta name="keywords" content="ceainărie în București, ceai de specialitate, ceai vrac, ceai verde, matcha, oolong, ceai negru, ceai alb, degustare de ceai, ceremonia ceaiului, ghid de preparare">
-
-        <link rel="icon" type="image/png" href="resurse/ico/favicon-96x96.png" sizes="96x96">
-        <link rel="icon" type="image/svg+xml" href="resurse/ico/favicon.svg">
-        <link rel="shortcut icon" href="resurse/ico/favicon.ico">
-        <link rel="apple-touch-icon" sizes="180x180" href="resurse/ico/apple-touch-icon.png">
-        <meta name="apple-mobile-web-app-title" content="Frunză și Abur">
-        <link rel="manifest" href="resurse/ico/site.webmanifest">
-        <meta name="msapplication-TileColor" content="#5B7F3A">
-
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&amp;family=Noto+Serif+JP:wght@500&amp;display=swap">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&amp;text=%F0%9F%A0%B9&amp;display=swap">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-            integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-            crossorigin="anonymous" referrerpolicy="no-referrer">
-
-        <link rel="stylesheet" href="resurse/css/reset.css">
-        <link rel="stylesheet" href="resurse/css/general.css">
-        <link rel="stylesheet" href="resurse/css/layout.css">
-        <link rel="stylesheet" href="resurse/css/nav.css">
-        <link rel="stylesheet" href="resurse/css/tabel.css">
-        <link rel="stylesheet" href="resurse/css/taburi.css">
-        <link rel="stylesheet" href="resurse/css/link-top.css">
-        <link rel="stylesheet" href="resurse/css/mathml.css">
-        <link rel="stylesheet" href="resurse/css/print.css" media="print">
     </head>
     <body id="inceput">
-        <header>
-            <a href="#continut">Sari la conținut</a>
-            <hgroup>
-                <h1>Frunză și Abur</h1>
-                <p>Ceainărie în București, cu ceai de specialitate</p>
-            </hgroup>
-            <nav aria-label="Meniul principal">
-                <label id="hamburger" for="ch-meniu">
-                    <span class="bara"></span>
-                    <span class="bara"></span>
-                    <span class="bara"></span>
-                    <span class="text-ascuns">Deschide meniul</span>
-                </label>
-                <input type="checkbox" id="ch-meniu">
-                <ul class="meniu">
-                    <li class="acasa">
-                        <a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="text-optiune">Acasă</span></a>
-                        <ul>
-                            <li><a href="#prezentare">Prezentare</a></li>
-                            <li><a href="#ghid-preparare">Ghid de preparare</a></li>
-                            <li><a href="#evenimente">Evenimente</a></li>
-                            <li><a href="#descopera">Descoperă ceaiul</a></li>
-                            <li><a href="#intrebari">Întrebări frecvente</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/produse"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span class="text-optiune">Ceaiuri</span></a>
-                    </li>
-                    <li>
-                        <a href="/galerie"><i class="fa-solid fa-images" aria-hidden="true"></i><span class="text-optiune">Galerii</span></a>
-                        <ul>
-                            <li><a href="/galerie">Galerie statică</a></li>
-                            <li><a href="/galerie-animata">Galerie animată</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="/despre"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="text-optiune">Despre noi</span></a>
-                    </li>
-                </ul>
-            </nav>
-        </header>
+        <%- include("../fragmente/header") %>
 
-        <main id="continut">
+        <main id="continut" class="grila-zone">
             <section id="prezentare">
                 <hgroup>
                     <h2>Ceai de specialitate, preparat fără grabă</h2>
@@ -95,9 +27,9 @@
                 </p>
                 <figure>
                     <picture>
-                        <source media="(max-width: 700px)" srcset="resurse/imagini/prezentare/ceai-mic.jpg" width="480" height="480">
-                        <source media="(max-width: 1000px)" srcset="resurse/imagini/prezentare/ceai-mediu.jpg" width="800" height="450">
-                        <img src="resurse/imagini/prezentare/ceai-mare.jpg" width="1200" height="675"
+                        <source media="(max-width: 700px)" srcset="/resurse/imagini/prezentare/ceai-mic.jpg" width="480" height="480">
+                        <source media="(max-width: 1000px)" srcset="/resurse/imagini/prezentare/ceai-mediu.jpg" width="800" height="450">
+                        <img src="/resurse/imagini/prezentare/ceai-mare.jpg" width="1200" height="675"
                             alt="Ceainic de sticlă cu ceai verde și două cești albe pe o masă de lemn, în fața unor frunze aurii"
                             title="Ceai verde servit pentru doi">
                     </picture>
@@ -105,9 +37,9 @@
                 </figure>
                 <p>Ascultați o scurtă prezentare a ceainăriei:</p>
                 <audio controls preload="metadata">
-                    <source src="resurse/audio/prezentare.ogg" type="audio/ogg">
-                    <source src="resurse/audio/prezentare.mp3" type="audio/mpeg">
-                    Browserul nu poate reda fișierul audio. <a href="resurse/audio/prezentare.mp3">Descărcați prezentarea</a>.
+                    <source src="/resurse/audio/prezentare.ogg" type="audio/ogg">
+                    <source src="/resurse/audio/prezentare.mp3" type="audio/mpeg">
+                    Browserul nu poate reda fișierul audio. <a href="/resurse/audio/prezentare.mp3">Descărcați prezentarea</a>.
                 </audio>
             </section>
 
@@ -322,13 +254,13 @@
                         <dd>Plante fără cofeină, ca rooibos sau mușețelul; tehnic nu sunt ceai, ci <i lang="fr">tisane</i>.</dd>
                     </dl>
                     <figure>
-                        <a href="resurse/imagini/ceainic/ceainic-mare.jpg">
-                            <img src="resurse/imagini/ceainic/ceainic-mic.jpg" width="400" height="300" alt="Ceainic din lut Yixing cu frunze de ceai negru, lângă o ceașcă verde-pal cu ceai">
+                        <a href="/resurse/imagini/ceainic/ceainic-mare.jpg">
+                            <img src="/resurse/imagini/ceainic/ceainic-mic.jpg" width="400" height="300" alt="Ceainic din lut Yixing cu frunze de ceai negru, lângă o ceașcă verde-pal cu ceai">
                         </a>
                         <figcaption>Ceainic din lut Yixing, potrivit pentru ceai negru și oolong. Apăsați pe imagine pentru varianta mare.</figcaption>
                     </figure>
                     <figure>
-                        <img src="resurse/imagini/matcha.jpg" width="800" height="600"
+                        <img src="/resurse/imagini/matcha.jpg" width="800" height="600"
                             alt="Două boluri cu matcha bătut, servite pe tăvi de lemn alături de dulciuri japoneze">
                         <figcaption>Matcha bătut, servit cu dulciuri japoneze <i lang="ja">wagashi</i>.</figcaption>
                     </figure>
@@ -377,7 +309,7 @@
                 <section id="plan">
                     <h3>Planul ceainăriei</h3>
                     <p>Apăsați pe o zonă din plan pentru a afla ce se întâmplă acolo.</p>
-                    <img src="resurse/imagini/plan-ceainarie.png" width="480" height="300" usemap="#harta-ceainarie"
+                    <img src="/resurse/imagini/plan-ceainarie.png" width="480" height="300" usemap="#harta-ceainarie"
                         alt="Planul ceainăriei: sala de degustare cu masa rotundă, atelierul pentru ceremonia ceaiului, raftul cu ceaiuri vrac și colțul de lectură">
                     <map name="harta-ceainarie">
                         <area shape="circle" coords="132,150,54" href="#ghid-preparare" alt="Masa de degustare: ghidul de preparare">
@@ -390,10 +322,10 @@
                 <section id="meniu">
                     <h3>Meniul de ceaiuri</h3>
                     <p>Prețurile pentru ceai vrac și pentru ceaiul servit la masă sunt în meniul de mai jos.</p>
-                    <object data="resurse/pdf/meniu-ceaiuri.pdf" type="application/pdf" width="600" height="800">
-                        <p>Browserul nu poate afișa PDF-ul. <a href="resurse/pdf/meniu-ceaiuri.pdf">Deschideți meniul</a>.</p>
+                    <object data="/resurse/pdf/meniu-ceaiuri.pdf" type="application/pdf" width="600" height="800">
+                        <p>Browserul nu poate afișa PDF-ul. <a href="/resurse/pdf/meniu-ceaiuri.pdf">Deschideți meniul</a>.</p>
                     </object>
-                    <p><a href="resurse/pdf/meniu-ceaiuri.pdf" download="meniu-frunza-si-abur.pdf">Descărcați meniul în format PDF</a></p>
+                    <p><a href="/resurse/pdf/meniu-ceaiuri.pdf" download="meniu-frunza-si-abur.pdf">Descărcați meniul în format PDF</a></p>
                 </section>
 
                 <section id="intrebari">
@@ -441,27 +373,16 @@
 
             <section id="date-utilizator">
                 <h2>Datele tale și statistici</h2>
-                <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo.</p>
+                <p>Adresa ta IP, văzută de server: <b class="adresa-ip"><%= ip %></b></p>
             </section>
 
             <section id="date-site">
                 <h2>Despre site și server</h2>
                 <p lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum.</p>
             </section>
+
         </main>
 
-        <footer>
-            <address>
-                <p>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea%20de%20Matematic%C4%83%20%C8%99i%20Informatic%C4%83%20Universitatea%20din%20Bucure%C8%99ti">Strada Ceaiului nr. 7,<br>Sector 1,<br>București</a>
-                </p>
-                <p>Telefon: <a href="tel:+40712345678">+40 712 345 678</a></p>
-                <p>E-mail: <a href="mailto:salut@frunzasiabur.ro">salut@frunzasiabur.ro</a></p>
-                <p><a href="https://wa.me/40712345678">Scrieți-ne pe WhatsApp</a></p>
-            </address>
-            <p id="banner">Acesta este un proiect școlar!</p>
-            <p><small>&copy; 2026 Frunză și Abur. Toate drepturile rezervate. Pagină creată pe <time datetime="2026-12-03">3 decembrie 2026</time>.</small></p>
-            <a id="link-top" href="#inceput" title="Înapoi la începutul paginii" aria-label="Înapoi la începutul paginii"><span id="sageata">&#129081;</span></a>
-        </footer>
+        <%- include("../fragmente/footer") %>
     </body>
 </html>

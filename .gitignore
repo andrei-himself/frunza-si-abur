@@ -1,1 +1,7 @@
 node_modules/
+
+# Foldere create de aplicație (vect_foldere din index.js)
+temp/
+logs/
+backup/
+fisiere_uploadate/

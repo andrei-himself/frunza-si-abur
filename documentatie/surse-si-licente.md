@@ -12,6 +12,14 @@ Toate fotografiile provin de pe Wikimedia Commons și au licența CC0 (domeniu p
 
 Cele trei variante ale imaginii de prezentare au decupaje diferite (art direction): pe ecran mare se vede scena largă, pe ecran mediu o încadrare mai strânsă, iar pe ecran mic un pătrat centrat pe ceainic. Dimensiunea lor în octeți scade de la mare la mic: 101 KB, 53 KB, 35 KB.
 
+## Videoclip
+
+| Fișier | Conținut | Autor | Licență | Sursă |
+| --- | --- | --- | --- | --- |
+| `resurse/video/ceai.webm`, `ceai.mp4`, `ceai-poster.jpg` | plimbare printr-o plantație de ceai din vestul Ugandei | B722N | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_closeup_on_the_tea_plantation_in_Western_Uganda.webm) |
+
+Videoclipul a fost convertit în WebM (VP9) și MP4 (H.264), la 1280×720 px, fără sunet; posterul e un cadru din el. Fișierele video rămân sub licența CC BY-SA 4.0. Subtitrările (`subtitrari-ro.vtt`, `subtitrari-en.vtt`) sunt scrise pentru site.
+
 ## Resurse realizate pentru proiect
 
 | Fișier | Descriere |
@@ -20,6 +28,7 @@ Cele trei variante ale imaginii de prezentare au decupaje diferite (art directio
 | `resurse/imagini/plan-ceainarie.png` | planul ceainăriei, desenat vectorial; fișierul are 960×600 px pentru ecrane dense și se afișează la 480×300 px |
 | `resurse/pdf/meniu-ceaiuri.pdf` | meniul de ceaiuri cu prețuri |
 | `resurse/audio/prezentare.mp3`, `.ogg` | prezentarea ceainăriei, înregistrată de autor |
+| `resurse/imagini/erori/*.svg` | ilustrațiile paginilor de eroare (ceașca goală, cutia încuiată, ceașca răsturnată, ceainicul cu abur în zig-zag), desenate vectorial în culorile site-ului |
 
 ## Videoclipuri YouTube
 
@@ -38,8 +47,13 @@ Videoclipurile sunt incluse prin iframe și permit includerea în alte site-uri.
 
 - **[Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond):** fontul titlurilor. Google Fonts, SIL Open Font License. Conține toate diacriticele românești.
 - **[Noto Serif JP](https://fonts.google.com/noto/specimen/Noto+Serif+JP):** folosit doar pentru caracterele japoneze din `<ruby>`. Google Fonts, SIL Open Font License.
-- **[Noto Sans Symbols 2](https://fonts.google.com/noto/specimen/Noto+Sans+Symbols+2):** doar caracterul 🠹 al butonului „înapoi sus”, încărcat cu parametrul `text=`.
+- **[Noto Sans Symbols 2](https://fonts.google.com/noto/specimen/Noto+Sans+Symbols+2):** doar caracterele 🠹 (butonul „înapoi sus”) și ⮳ (linkurile externe), încărcate cu parametrul `text=`.
 - **[Font Awesome Free 6.7.2](https://fontawesome.com/):** prin CDN cdnjs, cu verificare de integritate (SRI). Iconurile au licența CC BY 4.0, codul licența MIT.
+
+## Biblioteci
+
+- **[Express](https://expressjs.com/)** (licența MIT) și **[EJS](https://ejs.co/)** (Apache 2.0): serverul și șabloanele paginilor.
+- **[Sass](https://sass-lang.com/dart-sass/)** (MIT): compilarea fișierelor SCSS.
 
 ## Texte și linkuri externe
 

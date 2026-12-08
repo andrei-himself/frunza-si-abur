@@ -1,15 +1,33 @@
 {
   "name": "frunza-si-abur",
   "version": "1.0.0",
-  "description": "Site-ul ceainăriei Frunză și Abur — proiect Tehnici Web",
-  "private": true,
-  "scripts": {
-    "css": "sass resurse/scss:resurse/css",
-    "css:watch": "sass --watch resurse/scss:resurse/css"
-  },
+  "description": "Site-ul ceainăriei Frunză și Abur: ceai de specialitate, degustări, ateliere și ghid de preparare",
+  "keywords": [
+    "ceainărie",
+    "ceai de specialitate",
+    "ceai vrac",
+    "matcha",
+    "oolong",
+    "degustare de ceai",
+    "ceremonia ceaiului",
+    "București"
+  ],
   "author": "Andrei Marius Coșniță",
   "license": "UNLICENSED",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon",
+    "css": "sass --no-source-map resurse/scss:resurse/css",
+    "css:watch": "sass --no-source-map --watch resurse/scss:resurse/css"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
   "devDependencies": {
+    "nodemon": "^3.1.14",
     "sass": "^1.108.2"
   }
 }

@@ -46,6 +46,7 @@ body {
     --fundal-z6: var(--c-salvie-deschis);
     --fundal-z7: var(--c-indigo-deschis);
     --fundal-z8: var(--c-alb);
+    --fundal-pagina: var(--c-alb);
 
     /* Tabel (cerința „stilizare-tabel”) */
     --tabel-coloana-impara: var(--c-alb);
@@ -187,6 +188,7 @@ main > section {
 #date-utilizator { background-color: var(--fundal-z6); }
 #date-site { background-color: var(--fundal-z7); }
 #descopera { background-color: var(--fundal-z8); }
+.pagina > section { background-color: var(--fundal-pagina); }
 
 /* Subsecțiunile din zone sunt despărțite de conținutul de deasupra printr-o linie punctată. */
 #descopera > section + section,

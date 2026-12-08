@@ -17,6 +17,7 @@ body {
     --fundal-z6: transparent;
     --fundal-z7: transparent;
     --fundal-z8: transparent;
+    --fundal-pagina: transparent;
     --culoare-fundal: transparent;
 
     padding: 0;
@@ -53,6 +54,11 @@ body {
    (descrierile imaginilor, taburile videoclipurilor, harta) sunt ascunse; la fel linkul către început. */
 img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
 .container-iframe, #videoclipuri, #plan, #link-top, #hamburger, header > a[href="#continut"] {
+    display: none;
+}
+
+/* Secțiunea cu videoclipul de pe pagina Despre e doar media, deci dispare cu totul. */
+#plantatia {
     display: none;
 }
 

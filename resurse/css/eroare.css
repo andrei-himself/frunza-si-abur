@@ -1,0 +1,17 @@
+/* Pagina de eroare (template-ul eroare.ejs): imaginea erorii lângă titlu și text. */
+.eroare {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spatiere-grid);
+}
+
+.eroare img {
+    width: 20rem;
+    max-width: 100%;
+    border-radius: var(--raza-zona);
+}
+
+.eroare > div {
+    flex: 1 1 18rem;
+}

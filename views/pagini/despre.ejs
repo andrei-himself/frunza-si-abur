@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["despre.css"] }) %>
+        <title>Despre noi — Frunză și Abur, ceainărie în București</title>
+        <meta name="description" content="Povestea ceainăriei Frunză și Abur din București: de unde aducem ceaiul de specialitate, cum îl servim și ce ateliere organizăm.">
+        <meta name="keywords" content="despre ceainărie, ceainărie în București, ceai de specialitate, grădini de ceai, ateliere de ceai, ceremonia ceaiului">
+    </head>
+    <body id="inceput">
+        <%- include("../fragmente/header") %>
+
+        <main id="continut" class="pagina">
+            <section id="povestea">
+                <h2>Povestea noastră</h2>
+                <p>
+                    <b>Frunză și Abur</b> a început în 2019 ca un raft cu cinci borcane de ceai vrac într-o librărie din centrul
+                    Bucureștiului. Oamenii veneau pentru cărți și rămâneau la o ceașcă de oolong, așa că raftul a devenit
+                    o masă, iar masa, după doi ani, o ceainărie întreagă.
+                </p>
+                <p>
+                    Cumpărăm ceaiul direct de la grădini mici din Japonia, China, Taiwan și India, unde frunzele sunt culese
+                    și prelucrate de mână. Gustăm fiecare recoltă înainte s-o aducem și păstrăm doar ceaiurile pe care le-am
+                    bea și noi în fiecare zi.
+                </p>
+                <p>
+                    Credem că un ceai bun nu are nevoie de reguli complicate, ci de puțină atenție: apa la temperatura
+                    potrivită, timpul corect de infuzare și o ceașcă din care să bei fără grabă. De aceea, fiecare
+                    degustare începe cu povestea frunzelor și se termină cu rețeta pe care o puteți repeta acasă.
+                </p>
+                <p>
+                    Astăzi avem peste patruzeci de ceaiuri în colecție, o sală de degustare cu opt locuri și un atelier
+                    în care, de două ori pe lună, învățăm împreună ceremonia ceaiului.
+                </p>
+            </section>
+
+            <section id="plantatia">
+                <h2>Printre tufele de ceai</h2>
+                <p>
+                    O plimbare printr-o plantație de ceai din vestul Ugandei, una dintre grădinile din Africa de Est pe care
+                    le-am vizitat. Subtitrările sunt în română și în engleză; le puteți schimba din meniul playerului.
+                </p>
+                <video controls preload="auto" poster="/resurse/video/ceai-poster.jpg" width="1280" height="720">
+                    <source src="/resurse/video/ceai.webm" type="video/webm">
+                    <source src="/resurse/video/ceai.mp4" type="video/mp4">
+                    <track src="/resurse/video/subtitrari-ro.vtt" kind="subtitles" srclang="ro" label="Română" default>
+                    <track src="/resurse/video/subtitrari-en.vtt" kind="subtitles" srclang="en" label="English">
+                    Browserul nu poate reda videoclipul. <a href="/resurse/video/ceai.mp4">Descărcați videoclipul</a>.
+                </video>
+            </section>
+
+            <section id="gradini">
+                <h2>Grădinile de ceai</h2>
+                <p>
+                    Cele mai multe ceaiuri ale noastre vin de pe terase de munte, unde ceața și diferențele de
+                    temperatură dintre zi și noapte cresc frunze mici și aromate.
+                </p>
+                <p>
+                    Lucrăm cu familii care cultivă ceai de generații. Le vizităm o dată la doi ani și aducem de acolo
+                    nu doar ceaiul, ci și obiceiurile cu care îl servesc.
+                </p>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

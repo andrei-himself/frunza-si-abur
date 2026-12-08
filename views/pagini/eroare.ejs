@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["eroare.css"] }) %>
+        <title><%= locals.titlu %> — Frunză și Abur</title>
+        <meta name="description" content="Pagina cerută nu poate fi afișată.">
+    </head>
+    <body id="inceput">
+        <%- include("../fragmente/header") %>
+
+        <main id="continut" class="pagina">
+            <section class="eroare">
+                <img src="<%= locals.imagine %>" width="320" height="240" alt="">
+                <div>
+                    <h2><%= locals.titlu %></h2>
+                    <p><%= locals.text %></p>
+                    <p><a href="/">Înapoi la prima pagină</a></p>
+                </div>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

@@ -6,17 +6,30 @@ Proiect pentru disciplina Tehnici Web, FMI, Universitatea din București, 2026�
 
 ![Prima pagină](documentatie/imagini/prima-pagina.jpg)
 
-Tehnologii: HTML5, CSS3, Sass, MathML.
+Tehnologii: Node.js, Express, EJS, HTML5, CSS3, Sass, MathML.
 
 ## Rulare
 
+Necesită Node.js 20 sau mai nou.
+
 ```
-python3 -m http.server 8080
+npm install
+npm start
 ```
 
-Apoi deschide <http://localhost:8080>. Pagina trebuie servită prin HTTP, nu deschisă direct din fișier, pentru ca videoclipurile YouTube să meargă.
+Apoi deschide <http://localhost:8080>. Alt port: `PORT=8081 npm start`. În timpul dezvoltării, `npm run dev` repornește serverul la modificarea lui `index.js` sau a fișierelor JSON.
 
-Stilurile meniului sunt scrise în Sass și se compilează cu `npm install`, apoi `npm run css`.
+Stilurile meniului sunt scrise în Sass; după o modificare, `npm run css` le compilează în `resurse/css/`.
+
+## Structură
+
+| Cale | Conținut |
+| --- | --- |
+| `index.js` | serverul Express: rutele și paginile de eroare |
+| `views/pagini/` | paginile EJS (prima pagină, Despre noi, pagina de eroare) |
+| `views/fragmente/` | părțile comune: `head`, `header`, `footer` |
+| `resurse/` | fișierele statice: CSS, SCSS, imagini, video, audio, PDF, JSON |
+| `resurse/json/` | datele erorilor (`erori.json`) |
 
 ## Etape
 
@@ -26,6 +39,7 @@ Stilurile meniului sunt scrise în Sass și se compilează cu `npm install`, apo
 | 1 | tag [`etapa-1`](https://github.com/andrei-himself/frunza-si-abur/tree/etapa-1): prima pagină în HTML |
 | 2 | tag [`etapa-2`](https://github.com/andrei-himself/frunza-si-abur/tree/etapa-2): stilizare și layout responsive |
 | 3 | tag [`etapa-3`](https://github.com/andrei-himself/frunza-si-abur/tree/etapa-3): meniul în Sass și stilul de printare |
+| 4 | tag [`etapa-4`](https://github.com/andrei-himself/frunza-si-abur/tree/etapa-4): site-ul pe Node.js, Express și EJS |
 
 Fiecare cerință, cu linia la care e rezolvată: [documentatie/etape.md](documentatie/etape.md).
 Surse și licențe: [documentatie/surse-si-licente.md](documentatie/surse-si-licente.md).

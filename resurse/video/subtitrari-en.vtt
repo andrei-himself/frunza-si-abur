@@ -1,0 +1,25 @@
+WEBVTT
+
+NOTE
+Cues sit at the bottom (line:-1), aligned to the left (position:2% align:left).
+Colours (white text on a dark background from the site's colour scheme) are in resurse/css/despre.css, under video::cue.
+
+1
+00:00.500 --> 00:05.000 line:-1 position:2% align:left
+The young, light-green shoots are what fine tea is made from.
+
+2
+00:05.000 --> 00:10.000 line:-1 position:2% align:left
+The bushes are pruned to the same height, so the leaves are easy to pick.
+
+3
+00:10.000 --> 00:14.000 line:-1 position:2% align:left
+Only the bud and the first <b>two</b> leaves of each shoot are picked.
+
+4
+00:14.000 --> 00:18.000 line:-1 position:2% align:left
+A tea bush can keep producing leaves for decades.
+
+5
+00:18.000 --> 00:22.300 line:-1 position:2% align:left
+Pasture begins at the edge of the plantation. Filmed in western Uganda.
