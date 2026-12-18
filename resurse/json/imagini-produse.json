@@ -1,0 +1,390 @@
+{
+    "descriere": "Fotografiile ceaiurilor (resurse/imagini/produse): textul alternativ și atribuirea fiecăreia. Toate sunt de pe Wikimedia Commons; detaliile sunt în documentatie/surse-si-licente.md.",
+    "imagini": {
+        "assam/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de Assam, mărunțite, brun-negricioase, într-un bol de sticlă",
+            "autor": "Gogerr",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Assam_tea_(1).jpg"
+        },
+        "assam/2-infuzie.jpg": {
+            "alt": "Ceașcă și ceainic de sticlă cu infuzie de Assam brun-închisă, pe fundal alb",
+            "autor": "© soultea.de, fotograf André Helbig",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Assam-Tee_aufgebr%C3%BCht,_Kanne_Jenaer_Glas,_Tasse_Wagenfeld.jpg"
+        },
+        "assam/3-plantatie.jpg": {
+            "alt": "Grădină de ceai din Dibrugarh, Assam, cu tufe tunse sub arbori de umbră",
+            "autor": "Nilotpal Hazarika123",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Beautiful_Tea_Garden_of_Dibrugarh,Assam.jpg"
+        },
+        "bai-hao-yinzhen/1-frunze-uscate.jpg": {
+            "alt": "Muguri uscați de Bai Hao Yinzhen, lungi și acoperiți cu puf argintiu",
+            "autor": "Kaminix",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:2010_FirstFlush_Yunnan_Baihao_Yinzhen.jpg"
+        },
+        "bai-hao-yinzhen/2-infuzie.jpg": {
+            "alt": "Ceașcă de ceai alb Bai Hao Yinzhen, de culoare galben pal",
+            "autor": "LDFrancis",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Bai_Hao_Yinzhen_or_Silver_needle_White_Tea.JPG"
+        },
+        "bai-mu-dan/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de Bai Mu Dan, verzi, argintii și brune, amestecate cu muguri pufoși",
+            "autor": "chaidrakon.ru",
+            "licenta": "CC BY 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Bai_Mudan.jpg"
+        },
+        "bai-mu-dan/2-infuzie.jpg": {
+            "alt": "Ceai alb Bai Mu Dan proaspăt infuzat, auriu, într-un ceainic și o ceașcă de sticlă",
+            "autor": "© soultea.de, fotograf André Helbig",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Frisch_aufgebr%C3%BChter_wei%C3%9Fer_Tee_Pai_Mu_Tan.jpg"
+        },
+        "da-hong-pao/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de Da Hong Pao, lungi, răsucite și brun-negricioase, pe o farfurie albă",
+            "autor": "Shizuha",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Daikouhou_1.jpg"
+        },
+        "da-hong-pao/2-plantatie.jpg": {
+            "alt": "Stânca din munții Wuyi unde cresc tufele-mamă de Da Hong Pao, cu terase și rânduri de ceai la poale",
+            "autor": "江上清风1961",
+            "licenta": "CC BY 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%BA%A2%E8%A2%8D%E6%99%AF%E5%8C%BA%E7%9A%84%E5%87%A0%E6%A3%B5%E5%A4%A7%E7%BA%A2%E8%A2%8D%E6%AF%8D%E6%A0%91_-_panoramio.jpg"
+        },
+        "da-hong-pao/3-infuzie.jpg": {
+            "alt": "Ceașcă galbenă cu infuzie de Da Hong Pao, de culoarea chihlimbarului, lângă un bol alb cu frunze lungi și răsucite",
+            "autor": "Shizuha",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Daikouhou_03.jpg"
+        },
+        "darjeeling/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de Darjeeling, verzi și brune, întregi și răsucite, pe fundal alb",
+            "autor": "yoppy",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:GOOMTEE_Muscatel_DJ-1_FTGFOP1.jpg"
+        },
+        "darjeeling/2-infuzie.jpg": {
+            "alt": "Ceașcă albă cu infuzie aurie de Darjeeling din prima recoltă",
+            "autor": "David J. Fred",
+            "licenta": "CC BY-SA 2.5",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/2.5/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Darjeeling-tea-first-flush-in-cup.jpg"
+        },
+        "darjeeling/3-plantatie.jpg": {
+            "alt": "Pantă din Darjeeling acoperită cu rânduri dese de tufe de ceai",
+            "autor": "Marc Shandro",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Darjeeling_Tea_Plantation,_India.jpg"
+        },
+        "dong-ding/1-frunze-uscate.jpg": {
+            "alt": "Frunze de Dong Ding rulate în perle verde-închis, într-un capac rotund de metal",
+            "autor": "Waliy sherpa",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Dong_Ding_tea.jpg"
+        },
+        "dong-ding/2-infuzie.jpg": {
+            "alt": "Ceainic alb, farfurioară cu frunze de Dong Ding înainte și după infuzie și o ceașcă cu infuzie galben-verzuie, pe o tavă de bambus",
+            "autor": "Pancrat",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Dongding_feuilles_liqueur.jpg"
+        },
+        "dong-ding/3-plantatie.jpg": {
+            "alt": "Tufe de ceai pe un deal din Yuchi, județul Nantou, cu munți în ceață în fundal",
+            "autor": "Dquai",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Landscape_of_Yuchi.jpg"
+        },
+        "earl-grey/1-frunze-uscate.jpg": {
+            "alt": "Grămadă de frunze uscate de ceai negru Earl Grey, cu bucățele galben-portocalii printre ele, pe fundal alb",
+            "autor": "Sebastian Stabinger",
+            "licenta": "CC BY 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea.jpg"
+        },
+        "earl-grey/2-infuzie.jpg": {
+            "alt": "Ceașcă de sticlă cu ceai Earl Grey proaspăt infuzat, brun-roșcat, în fața unui ceainic de sticlă, pe fundal alb",
+            "autor": "© soultea.de, fotograf André Helbig",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Frisch_aufgebr%C3%BChter_EarlGrey_Tee.jpg"
+        },
+        "gunpowder/1-frunze-uscate.jpg": {
+            "alt": "Frunze de ceai verde gunpowder, rulate în bile mici și lucioase",
+            "autor": "Zantastik",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Th%C3%A9_vert_gunpowder_entass%C3%A9_01.jpg"
+        },
+        "gunpowder/2-infuzie.jpg": {
+            "alt": "Ceainic roșu în care fierbe ceai gunpowder, pe o vatră cu jar, în Gambia",
+            "autor": "Ikiwaner",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Gunpowder_tea_construction_site.jpg"
+        },
+        "gyokuro/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de gyokuro, fine și verde închis",
+            "autor": "Rama",
+            "licenta": "CC BY-SA 2.0 FR",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/2.0/fr/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Gyokuro_img_0067.jpg"
+        },
+        "gyokuro/2-infuzie.jpg": {
+            "alt": "Cană albă cu gyokuro infuzat, de culoare verde pal",
+            "autor": "Washing Machine",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Steeped-gyokuro.jpg"
+        },
+        "gyokuro/3-plantatie.jpg": {
+            "alt": "Tufe de ceai sub cadrele plaselor de umbrire, într-o grădină de ceai din Ide, Kyoto",
+            "autor": "おいでやす千年の都",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:%E5%A4%9A%E8%B3%80_%E6%A3%AE%E3%81%AE%E8%8C%B6%E5%9C%92_02.jpg"
+        },
+        "hibiscus/1-frunze-uscate.jpg": {
+            "alt": "Calicii uscate de hibiscus (Hibiscus sabdariffa), roșu-vișinii, văzute de aproape",
+            "autor": "Fumikas Sagisavas",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Dried_roselles.jpg"
+        },
+        "hibiscus/2-infuzie.jpg": {
+            "alt": "Pahar de sticlă cu ceai de hibiscus roșu-rubiniu, pe o față de masă cu flori, lângă o farfurie alb-albastră",
+            "autor": "claralieu (Flickr)",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_03.jpg"
+        },
+        "hibiscus/3-plantatie.jpg": {
+            "alt": "Tulpină roșie de Hibiscus sabdariffa cu un caliciu cărnos, roz-roșu, pe fondul unei pajiști uscate",
+            "autor": "Vijayanrajapuram",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Hibiscus_sabdariffa_fruits.jpg"
+        },
+        "keemun/1-frunze-uscate.jpg": {
+            "alt": "Frunze de Keemun fine, răsucite și negre, pe o farfurie albă",
+            "autor": "Keemunjapan",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:%E3%82%AD%E3%83%BC%E3%83%A0%E3%83%B3%E7%B4%85%E8%8C%B6.JPG"
+        },
+        "keemun/2-infuzie.jpg": {
+            "alt": "Ceașcă albă cu infuzie de Keemun portocaliu-roșcată și, deasupra, un bol cu frunze brun-roșcate, pe o tavă de bambus",
+            "autor": "Laubrau",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Qimen_Hao_Ya.jpg"
+        },
+        "lapsang-souchong/1-frunze-uscate.jpg": {
+            "alt": "Grămadă de frunze uscate de Lapsang Souchong din Fujian, negre, lungi și răsucite, pe fundal alb",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Lapsang_Souchong.jpg"
+        },
+        "lapsang-souchong/2-infuzie.jpg": {
+            "alt": "Două ceșcuțe de degustare din ceramică celadon cu glazură crăpată, cu infuzie aurie de Lapsang Souchong, pe o masă de lemn",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Two_small_tasting_cups_of_Lapsang_Souchong.jpg"
+        },
+        "lapsang-souchong/3-plantatie.jpg": {
+            "alt": "Rânduri de tufe de ceai între pereți înalți de stâncă în munții Wuyi (Fujian, China), regiunea din care vine Lapsang Souchong",
+            "autor": "Lennartbj",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:China_Wuyishan_Tea_Plantation.jpg"
+        },
+        "longjing/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de Longjing, plate și alungite, verde deschis",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Longjing_tea.jpg"
+        },
+        "longjing/2-infuzie.jpg": {
+            "alt": "Frunze de Longjing care se desfac în apă, într-un pahar înalt de sticlă",
+            "autor": "Kaminix",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Longjing-steeping-tallglass.jpg"
+        },
+        "longjing/3-plantatie.jpg": {
+            "alt": "Rânduri de tufe de ceai pe plantația Longjing (Dragon Well) de lângă Hangzhou",
+            "autor": "David Stanley from Nanaimo, Canada",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Dragon_Well_Tea_Plantation_(25876276577).jpg"
+        },
+        "matcha/1-frunze-uscate.jpg": {
+            "alt": "Pudră de matcha într-un bol de lemn, cu un tel de bambus, linguri cu pudră și boluri cu matcha preparat",
+            "autor": "dungthuyvunguyen",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Matcha-powder-2356768_1280.jpg"
+        },
+        "matcha/2-infuzie.jpg": {
+            "alt": "Matcha bătut până la spumă, într-un bol negru",
+            "autor": "rumpleteaser from Nagoya, Japan",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Matcha_(5026245674).jpg"
+        },
+        "matcha/3-preparare.jpg": {
+            "alt": "Mâini care bat matcha într-un bol cu telul de bambus",
+            "autor": "T.Tseng",
+            "licenta": "CC BY 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Bamboo_chasen_to_whisk_koicha_(15455038443).jpg"
+        },
+        "menta/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate și mărunțite de mentă (Mentha × piperita), risipite pe un fundal gri deschis",
+            "autor": "Rillke",
+            "licenta": "CC BY-SA 3.0 de",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Menthae_piperitae_folium_008182.jpg"
+        },
+        "menta/2-infuzie.jpg": {
+            "alt": "Ceașcă de porțelan cu flori pictate, cu ceai de mentă și frunze verzi în ea, văzută de sus, lângă o crenguță de mentă",
+            "autor": "congerdesign (Pixabay)",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Peppermint_tea_2.jpg"
+        },
+        "menta/3-plantatie.jpg": {
+            "alt": "Plantă de mentă (Mentha × piperita) cu frunze verzi, zimțate, într-un ghiveci",
+            "autor": "Joshua T Polito",
+            "licenta": "CC0",
+            "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Peppermint_Plant.jpg"
+        },
+        "milk-oolong/1-frunze-uscate.jpg": {
+            "alt": "Frunze de oolong Jin Xuan rulate în bile mici, verde-măsliniu, pe fundal alb",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Jin_Xuan_oolong_tea.jpg"
+        },
+        "milk-oolong/2-infuzie.jpg": {
+            "alt": "Frunze de Jin Xuan desfăcute în apă, într-un gaiwan alb pe o masă de lemn",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Jin_Xuan_oolong_tea_steeping_in_gaiwan.jpg"
+        },
+        "milk-oolong/3-plantatie.jpg": {
+            "alt": "Rânduri de tufe de ceai pe o pantă din Alishan, sub cerul senin",
+            "autor": "Lenaakong",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Picture_of_Alishan_High_Mountain_Tea_.jpg"
+        },
+        "musetel/1-frunze-uscate.jpg": {
+            "alt": "Flori uscate de mușețel (Matricaria chamomilla), galbene, cu codițe, risipite pe fundal alb",
+            "autor": "Danny Steven S.",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Flores_Matricariae_by_Danny_S._-_002.JPG"
+        },
+        "musetel/2-infuzie.jpg": {
+            "alt": "Cană de sticlă cu infuzie de mușețel, cu florile întregi plutind în ceai",
+            "autor": "Greg (Flickr)",
+            "licenta": "CC BY-SA 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Glass_of_chamomile_tea.jpg"
+        },
+        "musetel/3-plantatie.jpg": {
+            "alt": "Flori de mușețel (Matricaria chamomilla) cu petale albe și centru galben, la marginea unui lan de orz din Germania",
+            "autor": "W. Pfahler",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Kamillenbl%C3%BCten_(Matricaria_chamomilla)_am_Rand_eines_Gerstenfeldes_in_Oberschwaben.jpg"
+        },
+        "rooibos/1-frunze-uscate.jpg": {
+            "alt": "Grămadă de rooibos uscat și tăiat mărunt, cu bucăți subțiri roșu-maronii, pe fundal alb",
+            "autor": "© soultea.de, fotograf André Helbig",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Rooibos_geschnitten.jpg"
+        },
+        "rooibos/2-infuzie.jpg": {
+            "alt": "Pahar cu infuzie de rooibos roșu-arămie și o linguriță, lângă o grămăjoară de rooibos uscat, pe fundal alb",
+            "autor": "Żółwiciel",
+            "licenta": "CC BY 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Rooibos_tea_in_a_glass_with_dry_rooibos.jpg"
+        },
+        "rooibos/3-plantatie.jpg": {
+            "alt": "Rânduri de tufe tinere de rooibos (Aspalathus linearis) pe un câmp cultivat din Africa de Sud",
+            "autor": "Amada44",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Aspalathus_linearis_0221.jpg"
+        },
+        "sencha/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de sencha, subțiri și răsucite ca niște ace, verde închis",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:2018_Uji_lightly_steamed_sencha.jpg"
+        },
+        "sencha/2-infuzie.jpg": {
+            "alt": "Infuzie de sencha, verde-gălbuie, într-un bol alb de ceramică",
+            "autor": "Difference engine",
+            "licenta": "CC BY-SA 4.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:2018_Uji_lightly_steamed_sencha_-_first_infusion.jpg"
+        },
+        "sencha/3-plantatie.jpg": {
+            "alt": "Rânduri de tufe de ceai în fața muntelui Fuji, în prefectura Shizuoka",
+            "autor": "Batholith",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_20120909_b.jpg"
+        },
+        "tieguanyin/1-frunze-uscate.jpg": {
+            "alt": "Frunze uscate de Tieguanyin, rulate strâns, într-o farfurioară albă, cu o ceașcă de ceai în colț",
+            "autor": "Quelcrime",
+            "licenta": "Domeniu public",
+            "url_licenta": "https://commons.wikimedia.org/wiki/Template:PD-self",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Tieguanyin2.jpg"
+        },
+        "tieguanyin/2-infuzie.jpg": {
+            "alt": "Infuzie aurie de Tieguanyin într-un bol alb, cu frunzele desfăcute în apă",
+            "autor": "Maximilian Wimmer",
+            "licenta": "CC BY-SA 3.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Maxim-3-TinKuanYinInfusion.JPG"
+        },
+        "tieguanyin/3-plantatie.jpg": {
+            "alt": "Floare albă de ceai pe o ramură a soiului Tieguanyin, între frunze verzi",
+            "autor": "阿橋 HQ",
+            "licenta": "CC BY-SA 2.0",
+            "url_licenta": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:%E9%90%B5%E8%A7%80%E9%9F%B3%E8%8C%B6_Camellia_sinensis_%27Tieguanyin%27_-%E9%A6%99%E6%B8%AF%E5%85%AC%E5%9C%92_Hong_Kong_Park-_(24667153627).jpg"
+        }
+    }
+}

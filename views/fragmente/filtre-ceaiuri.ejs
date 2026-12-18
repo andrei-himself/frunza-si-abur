@@ -1,0 +1,126 @@
+<%#
+    Inputurile de filtrare și cheile de sortare, așezate cu gridul Bootstrap (row, col-*).
+    Etichetele, limitele și valorile posibile vin din baza de date (bonusul 1), prin obiectul filtre.
+    Parametri: filtre, chei (cheile de sortare), valori (valorile din adresă, pentru căutarea pe server),
+    cuCategorie (căutarea pe server filtrează și familia; pagina de produse o primește din meniu).
+    Valorile implicite se potrivesc cu toate ceaiurile.
+-%>
+<%
+    const valori = locals.valori || {};
+    const lista = (nume) => [].concat(valori[nume] ?? []);
+    const text = (nume) => lista(nume)[0] ?? "";
+-%>
+<div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="filtru-nume" class="form-label"><%= filtre.etichete.nume %></label>
+        <input type="text" class="form-control form-control-lg" id="filtru-nume" name="nume" value="<%= text('nume') %>"
+            maxlength="<%= filtre.lungime_nume + 2 %>" placeholder="ex. <%= filtre.exemplu_nume %>" autocomplete="off"
+            aria-describedby="ajutor-nume">
+        <div id="ajutor-nume" class="form-text">Merge și cu cel mult două litere greșite.</div>
+        <div class="invalid-feedback">Numele are doar litere, spații și cratime.</div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="filtru-pret" class="form-label"><%= filtre.etichete.pret %>, cel mult</label>
+        <div class="interval-pret">
+            <span><%= filtre.pret_min %></span>
+            <input type="range" class="form-range" id="filtru-pret" name="pret" min="<%= filtre.pret_min %>" max="<%= filtre.pret_max %>"
+                step="1" value="<%= text('pret') || filtre.pret_max %>">
+            <span><%= filtre.pret_max %></span>
+            <output for="filtru-pret" id="valoare-pret">(<%= text('pret') || filtre.pret_max %>)</output>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="filtru-forma" class="form-label"><%= filtre.etichete.forma %></label>
+        <input type="text" class="form-control" id="filtru-forma" name="forma" list="forme-ceai" value="<%= text('forma') %>"
+            placeholder="oricare" autocomplete="off">
+        <datalist id="forme-ceai">
+<% for (const forma of filtre.forme) { -%>
+            <option value="<%= forma %>"></option>
+<% } -%>
+        </datalist>
+        <div class="invalid-feedback">Alegeți o formă din listă sau lăsați câmpul gol.</div>
+    </div>
+
+<% if (locals.cuCategorie) { -%>
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="filtru-categorie" class="form-label"><%= filtre.etichete.categorie %></label>
+        <select class="form-select" id="filtru-categorie" name="categorie">
+            <option value="">oricare</option>
+<% for (const categorie of filtre.categorii) { -%>
+            <option value="<%= categorie %>"<%= text('categorie') === categorie ? ' selected' : '' %>><%= categorie %></option>
+<% } -%>
+        </select>
+    </div>
+<% } -%>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="filtru-bio" class="form-label"><%= filtre.etichete.bio %></label>
+        <select class="form-select" id="filtru-bio" name="bio">
+            <option value="oricare">oricare</option>
+<% for (const bio of filtre.valoriBio) { const v = bio ? "da" : "nu"; -%>
+            <option value="<%= v %>"<%= text('bio') === v ? ' selected' : '' %>><%= v %></option>
+<% } -%>
+        </select>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="filtru-origine" class="form-label"><%= filtre.etichete.origine %></label>
+        <select class="form-select" id="filtru-origine" name="origine" multiple size="4" aria-describedby="ajutor-origine">
+<% for (const origine of filtre.origini) { -%>
+            <option value="<%= origine %>"<%= lista('origine').includes(origine) ? ' selected' : '' %>><%= origine %></option>
+<% } -%>
+        </select>
+        <div id="ajutor-origine" class="form-text">Fără nicio țară aleasă apar toate. Ctrl + clic alege mai multe.</div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <div class="form-floating">
+            <textarea class="form-control" id="filtru-descriere" name="descriere" placeholder="umami, flori"
+                maxlength="<%= filtre.lungime_descriere %>" aria-describedby="ajutor-descriere"><%= text('descriere') %></textarea>
+            <label for="filtru-descriere"><%= filtre.etichete.descriere %></label>
+            <div class="invalid-feedback">Scrieți doar cuvinte (litere), despărțite prin spații sau virgule.</div>
+        </div>
+        <div id="ajutor-descriere" class="form-text">Ceaiul trebuie să conțină în descriere toate cuvintele.</div>
+    </div>
+
+    <fieldset class="col-12 arome">
+        <legend class="form-label"><%= filtre.etichete.arome %></legend>
+        <p class="form-text">Bifați o aromă, apoi alegeți dacă ceaiul trebuie să o aibă sau nu. Aromele nebifate nu contează.</p>
+        <div class="row g-2">
+<% for (const aroma of filtre.arome) { const ales = lista('arome').includes(aroma); const nuAre = text(`aroma-${aroma}`) === "nu-are"; -%>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="aroma">
+                    <input type="checkbox" class="btn-check" id="aroma-<%= aroma %>" name="arome" value="<%= aroma %>"<%= ales ? ' checked' : '' %>>
+                    <label class="btn btn-outline-primary btn-sm" for="aroma-<%= aroma %>"><%= aroma %></label>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="<%= aroma %>: are sau nu are">
+                        <input type="radio" class="btn-check" name="aroma-<%= aroma %>" id="aroma-<%= aroma %>-are" value="are"<%= nuAre ? '' : ' checked' %>>
+                        <label class="btn btn-outline-secondary" for="aroma-<%= aroma %>-are">are</label>
+                        <input type="radio" class="btn-check" name="aroma-<%= aroma %>" id="aroma-<%= aroma %>-nu-are" value="nu-are"<%= nuAre ? ' checked' : '' %>>
+                        <label class="btn btn-outline-secondary" for="aroma-<%= aroma %>-nu-are">nu are</label>
+                    </div>
+                </div>
+            </div>
+<% } -%>
+        </div>
+    </fieldset>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="cheie-1" class="form-label">Sortare: întâi după</label>
+        <select class="form-select form-select-sm" id="cheie-1" name="cheie1">
+<% for (const [cheie, { eticheta }] of Object.entries(chei)) { -%>
+            <option value="<%= cheie %>"<%= (text('cheie1') || 'raport') === cheie ? ' selected' : '' %>><%= eticheta %></option>
+<% } -%>
+        </select>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <label for="cheie-2" class="form-label">apoi, la valori egale, după</label>
+        <select class="form-select form-select-sm" id="cheie-2" name="cheie2">
+<% for (const [cheie, { eticheta }] of Object.entries(chei)) { -%>
+            <option value="<%= cheie %>"<%= (text('cheie2') || 'forma') === cheie ? ' selected' : '' %>><%= eticheta %></option>
+<% } -%>
+        </select>
+        <div class="invalid-feedback">Alegeți două chei de sortare diferite.</div>
+    </div>
+</div>

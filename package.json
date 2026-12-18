@@ -18,12 +18,18 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon"
+    "dev": "nodemon",
+    "bd:pornire": "docker compose up -d",
+    "bd:oprire": "docker compose stop",
+    "bd:psql": "docker compose exec bd psql -U postgres -d frunza_si_abur",
+    "bd:reinitializare": "docker compose down --volumes && docker compose up -d"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
+    "pg": "^8.23.1",
     "sass": "^1.108.2",
     "sharp": "^0.35.6"
   },

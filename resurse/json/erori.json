@@ -26,6 +26,13 @@
             "titlu": "Pagina nu există",
             "text": "Ceașca e goală: pagina căutată nu există sau a fost mutată. Încercați una dintre paginile din meniu.",
             "imagine": "404.svg"
+        },
+        {
+            "identificator": 503,
+            "status": true,
+            "titlu": "Catalogul nu e disponibil",
+            "text": "Baza de date cu ceaiurile nu răspunde acum. Încercați din nou peste câteva momente; celelalte pagini ale site-ului funcționează.",
+            "imagine": "eroare.svg"
         }
     ]
 }

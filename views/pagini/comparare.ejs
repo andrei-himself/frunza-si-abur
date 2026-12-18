@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["produse.css"] }) %>
+        <title>Comparație: <%= ceaiuri[0].nume %> și <%= ceaiuri[1].nume %> — Frunză și Abur</title>
+        <meta name="description" content="Comparația caracteristicilor a două ceaiuri de la Frunză și Abur.">
+    </head>
+    <%# Fereastra deschisă de butonul „afișează” (bonusul 20): un rând pentru fiecare caracteristică, o coloană pentru fiecare ceai. -%>
+    <body id="inceput" class="fereastra-comparare">
+        <main id="continut" class="pagina">
+            <section id="comparare">
+                <h1>Comparație între ceaiuri</h1>
+                <div class="tabel-comparare">
+                    <table class="table table-striped table-bordered align-middle">
+                        <caption>Caracteristicile celor două ceaiuri, unul lângă altul.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Caracteristica</th>
+<% for (const ceai of ceaiuri) { -%>
+                                <th scope="col"><a href="/produs/<%= ceai.id %>" target="_blank"><%= ceai.nume %></a></th>
+<% } -%>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Imagine</th>
+<% for (const ceai of ceaiuri) { -%>
+                                <td><img src="<%= ceai.cale_imagine %>" width="600" height="600" alt="<%= ceai.alt_imagine %>"></td>
+<% } -%>
+                            </tr>
+<%
+    const randuri = [
+        [etichete.categorie, (c) => c.categorie],
+        [etichete.forma, (c) => c.forma],
+        [etichete.pret, (c) => formatPret(c.pret)],
+        [etichete.gramaj, (c) => `${c.gramaj} g`],
+        [etichete.origine, (c) => c.origine],
+        [etichete.regiune, (c) => c.regiune],
+        [etichete.arome, (c) => c.arome.join(", ")],
+        [etichete.bio, (c) => (c.bio ? "da" : "nu")],
+        [etichete.temperatura_apa, (c) => `${c.temperatura_apa} °C`],
+        ["Prima infuzare", (c) => formatTimp(c.timp_infuzare)],
+        [etichete.nr_infuzari, (c) => c.nr_infuzari],
+        [etichete.data_adaugare, (c) => dataRomana(c.data_adaugare)],
+    ];
+-%>
+<% for (const [eticheta, valoare] of randuri) { -%>
+                            <tr>
+                                <th scope="row"><%= eticheta %></th>
+<% for (const ceai of ceaiuri) { -%>
+                                <td><%= valoare(ceai) %></td>
+<% } -%>
+                            </tr>
+<% } -%>
+                        </tbody>
+                    </table>
+                </div>
+                <p><button type="button" class="btn btn-secondary" onclick="window.close()">Închide fereastra</button></p>
+            </section>
+        </main>
+    </body>
+</html>

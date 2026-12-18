@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["produse.css"] }) %>
+        <title>Seturi de ceaiuri — Frunză și Abur, ceainărie în București</title>
+        <meta name="description" content="Seturi de ceaiuri de la Frunză și Abur: ceaiuri verzi japoneze, ceaiuri albe, oolong, ceaiuri negre și infuzii, cu reducere pentru fiecare set.">
+        <meta name="keywords" content="seturi de ceai, cadou ceai, ceai vrac, oolong, ceai verde, infuzii, ceainărie în București">
+    </head>
+    <body id="inceput">
+        <%- include("../fragmente/header") %>
+
+        <main id="continut" class="pagina">
+            <section id="seturi">
+                <h2>Seturi de ceaiuri</h2>
+                <p>Fiecare set adună ceaiuri care se potrivesc la o degustare. Cu cât setul are mai multe ceaiuri, cu atât reducerea e mai mare: 5% pentru fiecare ceai, până la 25%.</p>
+                <div class="lista-seturi">
+<% for (const set of seturi) { -%>
+                    <%- include("../fragmente/set-ceaiuri", { set, nivel: 3 }) %>
+<% } -%>
+                </div>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

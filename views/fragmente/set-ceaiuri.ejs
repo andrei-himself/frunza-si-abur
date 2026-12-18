@@ -1,0 +1,24 @@
+<%#
+    Un set de ceaiuri (bonusul 17): numele, descrierea, ceaiurile din el (cu link spre pagina fiecăruia) și prețul.
+    Prețul e suma prețurilor, cu reducerea de min(5, n) × 5% calculată în index.js (pretSet).
+    Parametri: set, nivel (nivelul titlului: h2 pe pagina seturilor, h3 pe pagina unui ceai).
+-%>
+<article class="set-ceaiuri">
+    <h<%= nivel %>><%= set.nume_set %></h<%= nivel %>>
+    <p><%= set.descriere_set %></p>
+    <ul>
+<% for (const ceai of set.ceaiuri) { -%>
+        <li>
+            <a href="/produs/<%= ceai.id %>">
+                <img src="/resurse/imagini/produse/<%= ceai.imagine %>" width="600" height="600" loading="lazy" alt="">
+                <span><%= ceai.nume %></span>
+            </a>
+        </li>
+<% } -%>
+    </ul>
+    <p class="pret-set">
+        <del><%= formatPret(set.suma) %></del>
+        <ins><%= formatPret(set.pret) %></ins>
+        (<%= numarCeaiuri(set.ceaiuri.length) %>, reducere de <%= set.reducere %>%)
+    </p>
+</article>

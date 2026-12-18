@@ -1,0 +1,25 @@
+<%# Orarul (bonusul 19): se deschide de pe orice pagină cu butonul din footer. Datele vin din resurse/json/orar.json,
+    iar ziua de azi și starea „deschis/închis” le marchează resurse/js/orar.js, după ora calculatorului. -%>
+<section id="orar" hidden aria-labelledby="titlu-orar">
+                <div class="antet-orar">
+                    <h2 id="titlu-orar">Programul ceainăriei</h2>
+                    <button type="button" class="btn-close" aria-label="Închide programul"></button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Ziua</th>
+                            <th scope="col">Program</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<% (locals.orar?.zile || []).forEach((zi, index) => { -%>
+                        <tr data-zi="<%= index %>" data-deschidere="<%= zi.deschidere || '' %>" data-inchidere="<%= zi.inchidere || '' %>">
+                            <th scope="row"><%= zi.zi %></th>
+                            <td><%= zi.deschidere ? `${zi.deschidere}–${zi.inchidere}` : "închis" %></td>
+                        </tr>
+<% }) -%>
+                    </tbody>
+                </table>
+                <p class="stare-orar" aria-live="polite"></p>
+            </section>

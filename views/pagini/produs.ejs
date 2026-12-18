@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["produse.css"], jsPagina: ["comparare.js"] }) %>
+        <title><%= ceai.nume %> — ceai <%= ceai.categorie %> la Frunză și Abur</title>
+        <meta name="description" content="<%= ceai.descriere %>">
+        <meta name="keywords" content="<%= ceai.nume %>, ceai <%= ceai.categorie %>, ceai vrac, ceai din <%= ceai.origine %>, <%= ceai.arome.join(', ') %>">
+    </head>
+    <body id="inceput">
+        <%- include("../fragmente/header") %>
+
+        <%# Pagina proprie a unui ceai: toate detaliile, inclusiv cele care nu apar în lista de produse. -%>
+        <main id="continut" class="pagina">
+            <article id="ceai" class="ceai-detaliat <%= ceai.categorie %>">
+                <h2>
+                    <%= ceai.nume %>
+<% if (ceai.nou) { -%>
+                    <span class="badge eticheta-nou">Nou</span>
+<% } -%>
+                </h2>
+                <p class="categorie-ceai"><i class="bi bi-tag" aria-hidden="true"></i>
+                    <a href="/produse?categorie=<%= ceai.categorie %>"><%= ceai.categorie %></a> (<%= ceai.forma %>)</p>
+
+                <div class="detalii-ceai">
+                    <%# Bonusul 9: toate imaginile din folderul ceaiului, într-un carusel Bootstrap. -%>
+                    <div id="imagini-ceai" class="carousel slide" role="region" aria-label="Imaginile ceaiului <%= ceai.nume %>">
+                        <div class="carousel-indicators">
+<% imagini.forEach((imagine, index) => { -%>
+                            <button type="button" data-bs-target="#imagini-ceai" data-bs-slide-to="<%= index %>"<%- index === 0 ? ' class="active" aria-current="true"' : '' %>
+                                aria-label="Imaginea <%= index + 1 %>: <%= tipuriImagini[imagine.tip] || imagine.tip %>"></button>
+<% }) -%>
+                        </div>
+                        <div class="carousel-inner">
+<% imagini.forEach((imagine, index) => { -%>
+<%# Atribuirea cerută de licențe (CC BY, CC BY-SA) stă sub fiecare fotografie. -%>
+                            <figure class="carousel-item<%= index === 0 ? ' active' : '' %>">
+                                <img src="<%= imagine.cale %>" width="600" height="600" class="d-block w-100"
+                                    alt="<%= imagine.alt || `${ceai.nume}: ${tipuriImagini[imagine.tip] || imagine.tip}` %>">
+<% if (imagine.autor) { -%>
+                                <figcaption class="credit-imagine">
+                                    Foto: <%= imagine.autor %>, <a href="<%= imagine.url_licenta %>"><%= imagine.licenta %></a>,
+                                    <a href="<%= imagine.sursa %>">Wikimedia Commons</a>
+                                </figcaption>
+<% } -%>
+                            </figure>
+<% }) -%>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#imagini-ceai" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Imaginea anterioară</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#imagini-ceai" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Imaginea următoare</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <p class="descriere-ceai"><%= ceai.descriere %></p>
+                        <dl class="toate-caracteristicile">
+                            <dt>Preț</dt>
+                            <dd>
+<% if (ceai.pret_redus !== null) { -%>
+                                <del><%= formatPret(ceai.pret) %></del> <ins><%= formatPret(ceai.pret_redus) %></ins>
+                                (ofertă: -<%= oferta.reducere %>%)
+<% } else { -%>
+                                <%= formatPret(ceai.pret) %>
+<% } -%>
+                            </dd>
+                            <dt>Gramaj</dt>
+                            <dd><%= ceai.gramaj %> g (<%= (ceai.gramaj / ceai.pret).toLocaleString("ro-RO", { maximumFractionDigits: 2 }) %> g pentru un leu)</dd>
+                            <dt>Țara de origine</dt>
+                            <dd><%= ceai.origine %>, <%= ceai.regiune %></dd>
+                            <dt>Arome</dt>
+                            <dd><%= ceai.arome.join(", ") %></dd>
+                            <dt>În ofertă din</dt>
+                            <dd><time datetime="<%= ceai.data_adaugare %>"><%= dataRomana(ceai.data_adaugare) %></time></dd>
+                            <dt>Certificat ecologic</dt>
+                            <dd><%= ceai.bio ? "da" : "nu" %></dd>
+                            <dt>Temperatura apei</dt>
+                            <dd><%= ceai.temperatura_apa %> °C</dd>
+                            <dt>Prima infuzare</dt>
+                            <dd><%= formatTimp(ceai.timp_infuzare) %></dd>
+                            <dt>Infuzări</dt>
+                            <dd><%= ceai.nr_infuzari === 1 ? "o singură infuzare" : `până la ${ceai.nr_infuzari} infuzări` %></dd>
+                        </dl>
+                        <span class="invelis-comparare">
+                            <button type="button" class="btn btn-outline-primary buton-compara" data-id="<%= ceai.id %>" data-nume="<%= ceai.nume %>">
+                                <i class="bi bi-layout-split" aria-hidden="true"></i> compară
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <%# Bonusul 17: seturile din care face parte ceaiul, cu prețul lor. -%>
+            <section id="seturi-ceai">
+                <h2>Seturi cu <%= ceai.nume %></h2>
+<% if (seturi.length === 0) { -%>
+                <p>Ceaiul nu face parte din niciun set.</p>
+<% } -%>
+<% for (const set of seturi) { -%>
+                <%- include("../fragmente/set-ceaiuri", { set, nivel: 3 }) %>
+<% } -%>
+            </section>
+
+            <%# Bonusul 16: ceaiuri similare, din aceeași categorie, întâi cele cu cele mai multe arome comune. -%>
+            <section id="ceaiuri-similare">
+                <h2>Ceaiuri similare</h2>
+                <ul class="lista-similare">
+<% for (const similar of similare) { -%>
+                    <li>
+                        <a href="/produs/<%= similar.id %>">
+                            <img src="<%= similar.cale_imagine %>" width="600" height="600" loading="lazy" alt="">
+                            <span><%= similar.nume %></span>
+                        </a>
+                        <span><%= formatPret(similar.pret) %> pentru <%= similar.gramaj %> g · <%= similar.arome.join(", ") %></span>
+                    </li>
+<% } -%>
+                </ul>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

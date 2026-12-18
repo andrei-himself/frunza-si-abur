@@ -52,9 +52,11 @@ body {
 }
 
 /* Imaginile, videoclipurile, iframe-urile, celelalte elemente media și ce depinde de ele
-   (descrierile imaginilor, taburile videoclipurilor, harta) sunt ascunse; la fel linkul către început. */
+   (descrierile imaginilor, taburile videoclipurilor, harta) sunt ascunse; la fel linkul către început
+   și controalele care nu au sens pe hârtie (tema, orarul, filtrele, paginarea, butoanele ceaiurilor). */
 img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
-.container-iframe, #videoclipuri, #plan, #link-top, #hamburger, header > a[href="#continut"] {
+.container-iframe, #videoclipuri, #plan, #link-top, #hamburger, header > a[href="#continut"],
+.alegere-tema, #buton-orar, #container-comparare, .actiuni-ceai, .invelis-comparare, #filtre, #paginare, #imagini-ceai {
     display: none;
 }
 
@@ -64,8 +66,10 @@ img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
     display: none;
 }
 
-/* Pe pagina Despre, fără imaginea în duotone, textul despre grădini ocupă toată lățimea. */
-.gradini-continut {
+/* Pe pagina Despre, fără imaginea în duotone, textul despre grădini ocupă toată lățimea;
+   la fel detaliile unui ceai, fără caruselul cu imagini. */
+.gradini-continut,
+.detalii-ceai {
     display: block;
 }
 

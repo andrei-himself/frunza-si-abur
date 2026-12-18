@@ -1,0 +1,26 @@
+# Baza de date PostgreSQL a site-ului, într-un container Docker.
+# Pornire: npm run bd:pornire   Oprire: npm run bd:oprire   (datele rămân în volumul date-bd)
+# Parolele și numele bazei vin din fișierul .env (model: .env.exemplu).
+services:
+  bd:
+    image: postgres:18
+    container_name: frunza-si-abur-bd
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${BD_PAROLA_ADMIN:?lipsește BD_PAROLA_ADMIN din .env}
+      POSTGRES_DB: ${BD_NUME:-frunza_si_abur}
+      # Sortarea textelor după regulile limbii române (ICU): „Ș” după „S”, „Ț” după „T”.
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale-provider=icu --icu-locale=ro-RO --locale=C.UTF-8
+      # Folosite de bd/02-utilizator.sh, la prima pornire, pentru utilizatorul aplicației.
+      BD_UTILIZATOR: ${BD_UTILIZATOR:-frunza_web}
+      BD_PAROLA: ${BD_PAROLA:?lipsește BD_PAROLA din .env}
+    ports:
+      # Doar pe calculatorul local, nu în rețea.
+      - "127.0.0.1:${BD_PORT:-5432}:5432"
+    volumes:
+      - date-bd:/var/lib/postgresql
+      # Scripturile din bd/ rulează o singură dată, la crearea bazei (volum gol), în ordinea numelor.
+      - ./bd:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  date-bd:

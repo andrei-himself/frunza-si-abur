@@ -1,0 +1,66 @@
+<%#
+    Un ceai din lista de produse, în formatul cerut (format-entitati): titlul cu numele, apoi două coloane.
+    Coloana 1: imaginea și lista cu câte o caracteristică pe rând (numerică, un singur text, mai multe texte, dată, booleană).
+    Coloana 2: categoria și descrierea. Atributele data-* țin valorile pentru filtrarea și sortarea din browser.
+    Parametri: ceai, actiuni (butoanele de pe pagina de produse: păstrare, ascundere, comparare).
+-%>
+<article id="artc-<%= ceai.id %>" class="ceai <%= ceai.categorie %><%= ceai.cel_mai_ieftin ? ' cel-mai-ieftin' : '' %>"
+    data-id="<%= ceai.id %>" data-nume="<%= ceai.nume %>" data-descriere="<%= ceai.descriere %>"
+    data-categorie="<%= ceai.categorie %>" data-forma="<%= ceai.forma %>" data-pret="<%= ceai.pret %>"
+    data-gramaj="<%= ceai.gramaj %>" data-data="<%= ceai.data_adaugare %>" data-origine="<%= ceai.origine %>"
+    data-arome="<%= ceai.arome.join(',') %>" data-bio="<%= ceai.bio ? 'da' : 'nu' %>">
+    <h3>
+        <a href="/produs/<%= ceai.id %>"><%= ceai.nume %></a>
+<% if (ceai.nou) { -%>
+        <span class="badge eticheta-nou">Nou</span>
+<% } -%>
+    </h3>
+<% if (ceai.cel_mai_ieftin) { -%>
+    <p class="marcaj-ieftin"><i class="bi bi-piggy-bank-fill" aria-hidden="true"></i> Cel mai ieftin din categoria <%= ceai.categorie %></p>
+<% } -%>
+    <div class="coloane-ceai">
+        <div>
+            <img src="<%= ceai.cale_imagine %>" width="600" height="600" loading="lazy" alt="<%= ceai.alt_imagine %>">
+            <ul class="caracteristici">
+                <li><b>Preț:</b>
+<% if (ceai.pret_redus !== null) { -%>
+                    <del><%= formatPret(ceai.pret) %></del> <ins><%= formatPret(ceai.pret_redus) %></ins>
+<% } else { -%>
+                    <%= formatPret(ceai.pret) %>
+<% } -%>
+                    pentru <%= ceai.gramaj %> g
+                </li>
+                <li><b>Țara de origine:</b> <%= ceai.origine %></li>
+                <li><b>Arome:</b> <%= ceai.arome.join(", ") %></li>
+                <li><b>În ofertă din:</b> <time datetime="<%= ceai.data_adaugare %>"><%= dataRomana(ceai.data_adaugare) %></time></li>
+                <li><b>Certificat ecologic:</b> <%= ceai.bio ? "da" : "nu" %></li>
+            </ul>
+        </div>
+        <div>
+            <p class="categorie-ceai"><i class="bi bi-tag" aria-hidden="true"></i> <%= ceai.categorie %> <span>(<%= ceai.forma %>)</span></p>
+            <p class="descriere-ceai"><%= ceai.descriere %></p>
+        </div>
+    </div>
+<% if (locals.actiuni) { -%>
+    <%# Bonusul 6: păstrează la filtrare, ascunde până la următoarea operație, ascunde în această filă. Bonusul 20: compară. -%>
+    <div class="actiuni-ceai">
+        <button type="button" class="btn btn-sm btn-outline-primary buton-pastreaza" aria-pressed="false"
+            title="Păstrează ceaiul pe ecran, chiar dacă filtrele l-ar ascunde" aria-label="Păstrează <%= ceai.nume %> pe ecran la filtrare">
+            <i class="bi bi-pin-angle" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary buton-ascunde"
+            title="Ascunde ceaiul până la următoarea filtrare, sortare sau resetare" aria-label="Ascunde <%= ceai.nume %> până la următoarea filtrare">
+            <i class="bi bi-eye-slash" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary buton-sterge"
+            title="Ascunde ceaiul cât timp e deschisă această filă a browserului" aria-label="Ascunde <%= ceai.nume %> în această filă">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
+        </button>
+        <span class="invelis-comparare">
+            <button type="button" class="btn btn-sm btn-outline-primary buton-compara" data-id="<%= ceai.id %>" data-nume="<%= ceai.nume %>">
+                <i class="bi bi-layout-split" aria-hidden="true"></i> compară
+            </button>
+        </span>
+    </div>
+<% } -%>
+</article>

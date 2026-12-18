@@ -1,0 +1,435 @@
+/*
+ * Etapa 6: pagina de produse (cerința „format-entitati”), pagina unui ceai, seturile, căutarea pe server
+ * și compararea. Inputurile și butoanele sunt stilizate de Bootstrap (resurse/scss/custom.scss); aici e doar așezarea.
+ */
+
+/* ---------- Filtrele ---------- */
+#filtre {
+    margin-block-end: var(--spatiu);
+    padding: var(--spatiu);
+    background-color: var(--fundal-z1);
+    border-radius: var(--raza-zona);
+}
+
+/* Range-ul are valoarea minimă în stânga, maximă în dreapta și valoarea aleasă, în paranteză, după maxim. */
+.interval-pret {
+    display: flex;
+    align-items: center;
+    gap: var(--spatiu-mic);
+}
+
+.interval-pret input {
+    flex: 1;
+}
+
+.interval-pret output {
+    min-width: 3.5ch;
+    font-weight: 700;
+}
+
+#filtru-descriere {
+    height: 6.5rem;
+}
+
+/* Titlul grupului de arome are mărimea celorlalte etichete (Bootstrap mărește legend). */
+.arome legend {
+    font-size: 1rem;
+}
+
+/* Aroma: checkbox-ul ca buton, cu perechea de radio „are/nu are” lângă el. */
+.aroma {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.aroma > label {
+    min-width: 6rem;
+}
+
+.butoane-filtre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--spatiu-mic);
+    margin-block-start: var(--spatiu);
+}
+
+/* ---------- Lista de ceaiuri: grid cu atâtea coloane câte încap ---------- */
+.lista-ceaiuri {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--spatiere-grid);
+    margin-block: var(--spatiu);
+}
+
+article.ceai {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spatiu);
+    background-color: var(--fundal-z8);
+    border: var(--grosime-linie) solid var(--culoare-border);
+    border-radius: var(--raza-zona);
+    box-shadow: 0 0.2rem 0.6rem var(--c-umbra);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+article.ceai:hover {
+    box-shadow: 0 0.4rem 1.1rem var(--c-umbra);
+}
+
+article.ceai h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spatiu-mic);
+}
+
+/* Restul articolului: două coloane, imaginea cu caracteristicile, apoi categoria cu descrierea. */
+.coloane-ceai {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spatiu);
+}
+
+/* Imaginile au aceeași mărime și sunt mici, ca să încapă în format. */
+.coloane-ceai img {
+    width: 100%;
+    max-width: 10rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--raza-zona);
+    margin-block-end: var(--spatiu-mic);
+}
+
+.caracteristici {
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.caracteristici li {
+    margin-block-end: 0.3rem;
+}
+
+/* Numele caracteristicii: bold, cu alt fundal și altă culoare decât valoarea. */
+.caracteristici b {
+    padding: 0 0.3em;
+    color: var(--culoare-accent);
+    background-color: var(--fundal-z1);
+    border-radius: 0.3em;
+}
+
+.categorie-ceai {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--culoare-accent);
+}
+
+.categorie-ceai span {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+/* Prețul vechi tăiat și prețul redus, când ceaiul e în ofertă (bonusul 12). */
+.ceai del,
+.ceai-detaliat del,
+.set-ceaiuri del {
+    color: var(--culoare-text);
+    opacity: 0.7;
+}
+
+.ceai ins,
+.ceai-detaliat ins,
+.set-ceaiuri ins {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--culoare-accent);
+}
+
+/* Bonusul 14: cel mai ieftin ceai din categorie. */
+.ceai.cel-mai-ieftin {
+    border-inline-start: 0.4rem solid var(--culoare-accent);
+}
+
+.marcaj-ieftin {
+    align-self: flex-start;
+    padding: 0.15em 0.6em;
+    font-weight: 700;
+    color: var(--culoare-accent);
+    background-color: var(--culoare-highlight);
+    border-radius: 2rem;
+}
+
+/* Bonusul 6: butoanele de la baza fiecărui ceai; ceaiul păstrat la filtrare are chenar și fundal diferite. */
+.actiuni-ceai {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-start: auto;
+    padding-block-start: var(--spatiu-mic);
+}
+
+.invelis-comparare {
+    display: inline-block;
+    margin-inline-start: auto;
+}
+
+article.ceai.pastrat {
+    border: 0.2rem solid var(--culoare-titlu);
+    background-color: var(--fundal-z1);
+}
+
+/* Rezultatul calculului: div cu poziție fixă, creat din JavaScript și șters după 2 secunde. */
+#rezultat-calcul {
+    position: fixed;
+    inset-block-start: 1.5rem;
+    inset-inline: 1rem;
+    z-index: 1100;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: var(--spatiu);
+    color: var(--culoare-text-inversat);
+    background-color: var(--culoare-fundal-header);
+    border: 0.2rem solid var(--c-salvie);
+    border-radius: var(--raza-zona);
+    box-shadow: 0 0.6rem 1.4rem var(--c-umbra);
+    text-align: center;
+    font-weight: 700;
+}
+
+/* ---------- Bonusul 11: modalul, în culorile site-ului ---------- */
+#modal-ceai .modal-content {
+    color: var(--culoare-text);
+    background-color: var(--fundal-pagina);
+    border: 0.2rem solid var(--culoare-accent);
+}
+
+#modal-ceai .modal-header {
+    color: var(--culoare-text-inversat);
+    background-color: var(--culoare-fundal-header);
+}
+
+#modal-ceai .modal-title {
+    color: var(--c-piersica);
+}
+
+#modal-ceai .coloane-ceai img {
+    max-width: 16rem;
+}
+
+/* ---------- Bonusul 20: lista de comparat, fixă în stânga jos ---------- */
+#container-comparare {
+    position: fixed;
+    inset-block-end: 1.5rem;
+    inset-inline-start: 1rem;
+    z-index: 1050;
+    width: min(18rem, calc(100% - 6rem));
+    padding: var(--spatiu);
+    color: var(--culoare-text);
+    background-color: var(--fundal-pagina);
+    border: 0.2rem solid var(--culoare-titlu);
+    border-radius: var(--raza-zona);
+    box-shadow: 0 0.5rem 1.2rem var(--c-umbra);
+}
+
+#container-comparare h2 {
+    font-size: 1.2rem;
+    margin-block-end: var(--spatiu-mic);
+}
+
+#container-comparare ul {
+    padding: 0;
+    list-style: none;
+}
+
+#container-comparare li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spatiu-mic);
+    margin-block-end: 0.3rem;
+    font-weight: 700;
+}
+
+/* ---------- Pagina unui ceai ---------- */
+/* Ceaiul e un article, nu o secțiune: primește aceeași formă de zonă ca secțiunile paginii. */
+.pagina > article {
+    padding: var(--padding-zona);
+    background-color: var(--fundal-pagina);
+    border: var(--grosime-linie) solid var(--culoare-border);
+    border-radius: var(--raza-zona);
+    box-shadow: 0 0.3rem 0.9rem var(--c-umbra);
+}
+
+.detalii-ceai {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--spatiu) calc(2 * var(--spatiu));
+    align-items: start;
+}
+
+#imagini-ceai {
+    max-width: 30rem;
+    border-radius: var(--raza-zona);
+    overflow: hidden;
+}
+
+/* Săgețile și indicatorii caruselului sunt albi: pe un cerc închis se văd și pe fotografiile cu fundal alb. */
+#imagini-ceai .carousel-control-prev-icon,
+#imagini-ceai .carousel-control-next-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: rgb(0 0 0 / 0.55);
+    background-size: 55%;
+    border-radius: 50%;
+}
+
+/* Indicatorii stau deasupra rândului cu atribuirea, nu peste el. */
+#imagini-ceai .carousel-indicators {
+    margin-block-end: 2.6rem;
+}
+
+#imagini-ceai .carousel-indicators [data-bs-target] {
+    box-shadow: 0 0 0 0.0625rem rgb(0 0 0 / 0.6);
+}
+
+.toate-caracteristicile {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.35rem var(--spatiu);
+}
+
+.toate-caracteristicile dt {
+    color: var(--culoare-titlu);
+}
+
+.toate-caracteristicile dd {
+    margin: 0;
+}
+
+.lista-similare {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: var(--spatiu);
+    padding: 0;
+    list-style: none;
+}
+
+/* În liste afișate pe grid sau flex, spațiul îl dă gap-ul, nu marginea dintre elemente din reset.css. */
+.lista-similare li,
+.set-ceaiuri li {
+    margin: 0;
+}
+
+.lista-similare a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-weight: 700;
+}
+
+.lista-similare img,
+.set-ceaiuri img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--raza-zona);
+}
+
+.lista-similare img {
+    max-width: 10rem;
+}
+
+/* ---------- Seturile (bonusul 17) ---------- */
+.lista-seturi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: var(--spatiere-grid);
+}
+
+.set-ceaiuri {
+    padding: var(--spatiu);
+    background-color: var(--fundal-z1);
+    border-radius: var(--raza-zona);
+}
+
+#seturi-ceai .set-ceaiuri + .set-ceaiuri {
+    margin-block-start: var(--spatiu);
+}
+
+.set-ceaiuri ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spatiu);
+    padding: 0;
+    list-style: none;
+}
+
+.set-ceaiuri li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 6rem;
+    gap: 0.2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pret-set {
+    font-size: 1.1rem;
+}
+
+/* ---------- Fereastra de comparare (bonusul 20) ---------- */
+.fereastra-comparare {
+    padding-inline: var(--spatiu);
+}
+
+/* Coloana gridului poate fi mai îngustă decât tabelul: pe ecran îngust se derulează doar tabelul, nu toată pagina. */
+.fereastra-comparare .pagina {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.tabel-comparare {
+    overflow-x: auto;
+}
+
+.tabel-comparare img {
+    width: min(8rem, 25vw);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--raza-zona);
+}
+
+.tabel-comparare caption {
+    caption-side: bottom;
+}
+
+/* ---------- Ecran mic ---------- */
+@media screen and (max-width: 700px) {
+    .detalii-ceai {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #imagini-ceai {
+        max-width: none;
+    }
+}
+
+/* Atribuirea fotografiei, sub imaginea din carusel. */
+.carousel-item {
+    margin: 0;
+}
+
+.credit-imagine {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+    font-style: normal;
+    background-color: var(--fundal-z1);
+}

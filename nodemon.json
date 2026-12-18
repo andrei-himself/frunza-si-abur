@@ -1,4 +1,5 @@
 {
     "watch": ["index.js", "resurse/json"],
+    "ignore": ["resurse/json/oferte.json"],
     "ext": "js,json"
 }

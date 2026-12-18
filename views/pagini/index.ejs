@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro">
     <head>
-        <%- include("../fragmente/head", { cssPagina: ["tabel.css", "taburi.css", "mathml.css", "galerie-statica.css"] }) %>
+        <%- include("../fragmente/head", { cssPagina: ["tabel.css", "taburi.css", "mathml.css", "galerie-statica.css", "acasa.css"], jsPagina: ["oferta.js", "harta.js"] }) %>
         <title>Frunză și Abur — ceainărie în București și ceai de specialitate</title>
         <meta name="description" content="Frunză și Abur este o ceainărie din București cu ceai de specialitate vrac: ceai verde, matcha, oolong, ceai negru și ceai alb. Organizăm degustare de ceai, ateliere despre ceremonia ceaiului și oferim un ghid de preparare.">
         <meta name="keywords" content="ceainărie în București, ceai de specialitate, ceai vrac, ceai verde, matcha, oolong, ceai negru, ceai alb, degustare de ceai, ceremonia ceaiului, ghid de preparare">
@@ -363,15 +363,39 @@
 
             <section id="anunturi">
                 <h2>Anunțuri</h2>
+                <%# Bonusul 12: oferta curentă din resurse/json/oferte.json; resurse/js/oferta.js arată cât mai durează. -%>
+                <div id="oferta" data-incepere="<%= oferta?.['data-incepere'] ?? '' %>" data-finalizare="<%= oferta?.['data-finalizare'] ?? '' %>"<%= oferta ? '' : ' hidden' %>>
+                    <p>
+                        <b>Ofertă:</b> <b class="reducere-oferta">-<%= oferta?.reducere %>%</b> la ceaiurile din categoria
+                        <a class="categorie-oferta" href="/produse?categorie=<%= oferta?.categorie %>"><%= oferta?.categorie %></a>.
+                    </p>
+                    <p>
+                        Oferta mai durează
+                        <time class="temporizator" datetime="<%= oferta?.['data-finalizare'] ?? '' %>">până la <%= oferta ? new Date(oferta['data-finalizare']).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }) : "" %></time>.
+                    </p>
+                    <hr>
+                </div>
                 <p>
                     <b>Programul de sărbători:</b> între 24 și 26 decembrie ceainăria este închisă, iar pe 31 decembrie
                     închidem la ora 16:00.
                 </p>
                 <hr>
-                <p>
-                    <b>Ceai nou în colecție:</b> a sosit recolta de iarnă de oolong Dong Ding din Taiwan; îl puteți gusta
-                    la orice degustare.
-                </p>
+                <%# Bonusul 18: ceaiurile intrate în ofertă în ultimele zile, cele mai noi primele. -%>
+                <h3>Ceaiuri noi</h3>
+<% if (ceaiuriNoi === null) { -%>
+                <p>Lista ceaiurilor noi nu e disponibilă acum.</p>
+<% } else if (ceaiuriNoi.length === 0) { -%>
+                <p>Nu am adus ceaiuri noi în ultimele <%= zileProdusNou %> de zile.</p>
+<% } else { -%>
+                <ul class="ceaiuri-noi">
+<% for (const ceai of ceaiuriNoi) { -%>
+                    <li>
+                        <a href="/produs/<%= ceai.id %>"><%= ceai.nume %></a> <span class="badge eticheta-nou">Nou</span>,
+                        din <time datetime="<%= ceai.data_adaugare %>"><%= dataRomana(ceai.data_adaugare) %></time>
+                    </li>
+<% } -%>
+                </ul>
+<% } -%>
             </section>
 
             <section id="utilizatori-online">

@@ -1,0 +1,205 @@
+/*
+ * Etapa 6: temele site-ului (luminoasă, întunecată și, ca bonus, sepia), alese din header și păstrate în localStorage
+ * (resurse/js/tema.js). Tema luminoasă e cea din general.css. Celelalte schimbă doar variabilele CSS: rolurile culorilor
+ * și culorile componentelor, deci regulile din restul fișierelor rămân aceleași.
+ * La printare se folosește mereu tema luminoasă (de aceea totul e în @media screen).
+ */
+@media screen {
+    /* ---------- Butoanele pentru temă, în header ----------
+     * Titlul rămâne în stânga, iar meniul și butoanele se așază în dreapta. */
+    header hgroup {
+        margin-inline-end: auto;
+    }
+
+    /* Pe ecran mic, butoanele trec pe un rând propriu, aliniate la dreapta, ca titlul să aibă loc lângă hamburger. */
+    @media (max-width: 700px) {
+        header {
+            flex-wrap: wrap;
+        }
+
+        /* Baza 0: titlul se poate îngusta lângă hamburger, în loc să treacă el pe rândul următor. */
+        header hgroup {
+            flex: 1 1 0;
+        }
+
+        .alegere-tema {
+            flex-basis: 100%;
+            justify-content: flex-end;
+        }
+
+        /* În btn-group, Bootstrap lasă butoanele să crească; aici rămân cât iconul lor. */
+        .alegere-tema > .btn {
+            flex: 0 0 auto;
+        }
+    }
+
+    /* ---------- Tema întunecată ---------- */
+    html[data-tema="intunecata"] body {
+        --c-umbra: rgb(0 0 0 / 0.45);
+
+        --culoare-fundal: #161A13;
+        --culoare-text: #E6EEDD;
+        --culoare-titlu: #BED4A9;
+        --culoare-link: #B9C3F2;
+        --culoare-link-hover: #F2BCA8;
+        --culoare-border: #4D5E3F;
+        --culoare-highlight: #4A3530;
+        --culoare-accent: #F2BCA8;
+        --culoare-fundal-header: #0F120D;
+        --culoare-fundal-footer: #0F120D;
+
+        --fundal-z1: #222B1C;
+        --fundal-z2: #1E231A;
+        --fundal-z3: #33231E;
+        --fundal-z4: #22263B;
+        --fundal-z5: #2E221D;
+        --fundal-z6: #222B1C;
+        --fundal-z7: #22263B;
+        --fundal-z8: #1E231A;
+        --fundal-galerie: #222B1C;
+        --fundal-pagina: #1E231A;
+
+        --tabel-coloana-impara: #1E231A;
+        --tabel-coloana-para: #252E1F;
+        --tabel-rand-hover: #3A4A2E;
+        --tabel-celula-hover: #4A3530;
+        --tabel-border: #4D5E3F;
+
+        --tab-border: #7FA35A;
+        --tab-fundal: #1E231A;
+        --tab-stralucire: #2F3B27;
+        --tab-text: #BED4A9;
+        --tab-text-hover: #F2BCA8;
+
+        --linktop-fundal: #1E231A;
+        --linktop-fundal-hover: #2F3B27;
+        --linktop-umbra: #7FA35A;
+        --linktop-border: #7FA35A;
+        --linktop-sageata: #BED4A9;
+        --linktop-sageata-hover: #FFF7F3;
+
+        --hr-linie: #4D5E3F;
+        --hr-linie-mijloc: #7FA35A;
+        --selectie-fundal: #BED4A9;
+        --selectie-text: #161A13;
+        --coloane-linie: #4D5E3F;
+
+        --link-vizitat: #E8A48D;
+        --link-extern-simbol: #BED4A9;
+        --link-extern-simbol-hover: #F2BCA8;
+        --link-pata: #4A3530;
+        --link-border-activ: #B9C3F2;
+    }
+
+    html[data-tema="intunecata"] #galerie-statica {
+        --galerie-text-hover: #F2BCA8;
+        --galerie-fundal: #1E231A;
+        --galerie-index: #BED4A9;
+    }
+
+    /* Formula MathML folosește direct culorile paletei, prea închise pe fundalul întunecat. */
+    html[data-tema="intunecata"] #gongfu math mi {
+        color: #B9C3F2;
+    }
+
+    html[data-tema="intunecata"] #gongfu math mn {
+        color: #F2BCA8;
+    }
+
+    html[data-tema="intunecata"] #gongfu math munderover > :not(:first-child),
+    html[data-tema="intunecata"] #gongfu math munderover > :not(:first-child) *,
+    html[data-tema="intunecata"] #gongfu math munderover > mo:first-child {
+        color: #BED4A9;
+    }
+
+    /* Butoanele outline au textul în culoarea temei Bootstrap, prea închisă pe fundal întunecat. */
+    html[data-tema="intunecata"] .btn-outline-primary {
+        --bs-btn-color: #BED4A9;
+        --bs-btn-border-color: #7FA35A;
+        --bs-btn-hover-color: #FFFFFF;
+        --bs-btn-hover-bg: #5B7F3A;
+        --bs-btn-hover-border-color: #7FA35A;
+        --bs-btn-active-color: #FFFFFF;
+        --bs-btn-active-bg: #5B7F3A;
+        --bs-btn-active-border-color: #BED4A9;
+        --bs-btn-disabled-color: #8FA47C;
+        --bs-btn-disabled-border-color: #4D5E3F;
+    }
+
+    html[data-tema="intunecata"] .btn-outline-secondary {
+        --bs-btn-color: #F2BCA8;
+        --bs-btn-border-color: #B0705C;
+        --bs-btn-hover-color: #FFFFFF;
+        --bs-btn-hover-bg: #804B3B;
+        --bs-btn-hover-border-color: #B0705C;
+        --bs-btn-active-color: #FFFFFF;
+        --bs-btn-active-bg: #804B3B;
+        --bs-btn-active-border-color: #F2BCA8;
+    }
+
+    /* ---------- Tema sepia (bonusul 2): hârtie caldă, titluri în culoarea lutului ---------- */
+    html[data-tema="sepia"] body {
+        --culoare-fundal: #F3EADB;
+        --culoare-text: #3F2E24;
+        --culoare-titlu: #804B3B;
+        --culoare-link: #3B4880;
+        --culoare-link-hover: #4A6B2E;
+        --culoare-border: #D8C2A3;
+        --culoare-highlight: #F6D8C4;
+        --culoare-accent: #804B3B;
+        --culoare-fundal-header: #3F2E24;
+        --culoare-fundal-footer: #3F2E24;
+
+        --fundal-z1: #EFE3CE;
+        --fundal-z2: #FBF6EC;
+        --fundal-z3: #F6E0D0;
+        --fundal-z4: #EEE4D6;
+        --fundal-z5: #F3DDD1;
+        --fundal-z6: #EFE3CE;
+        --fundal-z7: #EEE4D6;
+        --fundal-z8: #FBF6EC;
+        --fundal-galerie: #EFE3CE;
+        --fundal-pagina: #FBF6EC;
+
+        --tabel-coloana-impara: #FBF6EC;
+        --tabel-coloana-para: #F1E6D3;
+        --tabel-antet: #804B3B;
+        --tabel-rand-hover: #E6D3B8;
+        --tabel-celula-hover: #F6D8C4;
+        --tabel-border: #D8C2A3;
+
+        --tab-border: #804B3B;
+        --tab-fundal: #FBF6EC;
+        --tab-stralucire: #E6D3B8;
+        --tab-text: #804B3B;
+        --tab-text-hover: #3B4880;
+
+        --linktop-fundal: #FBF6EC;
+        --linktop-fundal-hover: #E6D3B8;
+        --linktop-umbra: #804B3B;
+        --linktop-border: #804B3B;
+        --linktop-sageata: #804B3B;
+        --linktop-sageata-hover: #3F2E24;
+
+        --hr-linie: #D8C2A3;
+        --hr-linie-mijloc: #804B3B;
+        --selectie-fundal: #804B3B;
+        --selectie-text: #FBF6EC;
+        --coloane-linie: #D8C2A3;
+
+        --link-vizitat: #804B3B;
+        --link-extern-simbol: #804B3B;
+        --link-pata: #F6D8C4;
+
+        /* Meniul în culoarea header-ului sepia. */
+        --meniu-fundal: #3F2E24;
+        --meniu-fundal-hover: #804B3B;
+        --submeniu-fundal: #3F2E24;
+        --submeniu-border: #D8C2A3;
+    }
+
+    html[data-tema="sepia"] #galerie-statica {
+        --galerie-fundal: #FBF6EC;
+        --galerie-index: #804B3B;
+    }
+}

@@ -64,4 +64,34 @@ $btn-font-weight: 700;
 $card-border-color: $salvie;
 $badge-border-radius: 2rem;      // insigne rotunde, ca pastilele
 
+// Etapa 6: butoanele și inputurile din pagina de produse.
+// Grosimea și raza borderului, date prin variabile (cerința etapei).
+$btn-border-width: 0.125rem;
+$btn-border-radius: 0.6rem;
+$btn-border-radius-sm: 0.4rem;
+$btn-border-radius-lg: 0.8rem;
+$input-border-width: 0.125rem;
+$input-border-radius: 0.6rem;
+$input-border-radius-sm: 0.4rem;
+$input-border-radius-lg: 0.8rem;
+$input-border-color: $salvie;
+$input-focus-border-color: $verde;
+$form-select-border-width: $input-border-width;
+// Range-ul: bulina e cu 50% mai mare decât font-size-ul lui html (1.5rem), în culoarea lutului; pista e salvie.
+$form-range-thumb-width: 1.5rem;
+$form-range-thumb-height: 1.5rem;
+$form-range-thumb-bg: $lut;
+$form-range-thumb-active-bg: $piersica;
+$form-range-track-bg: $salvie;
+
+// Tema întunecată a componentelor Bootstrap (activă cu data-bs-theme="dark", din resurse/js/tema.js).
+// Aceleași culori ca tema întunecată a site-ului, din resurse/css/teme.css.
+$body-bg-dark: #1C2118;
+$body-color-dark: #E6EEDD;
+$body-secondary-bg-dark: #262E21;
+$body-tertiary-bg-dark: #20271C;
+$border-color-dark: #4D5E3F;
+$link-color-dark: #B9C3F2;
+$link-hover-color-dark: #F2BCA8;
+
 @import "bootstrap/scss/bootstrap";

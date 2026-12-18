@@ -1,0 +1,56 @@
+/* Etapa 6, bonusul 19: orarul, deschis din footer pe orice pagină, ca un panou fix în mijlocul ecranului. */
+#orar {
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: 1060;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: var(--spatiu);
+    color: var(--culoare-text);
+    background-color: var(--fundal-pagina);
+    border: 0.2rem solid var(--culoare-titlu);
+    border-radius: var(--raza-zona);
+    box-shadow: 0 0.8rem 2rem var(--c-umbra);
+    transform: translate(-50%, -50%);
+}
+
+.antet-orar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spatiu);
+    margin-block-end: var(--spatiu-mic);
+}
+
+#orar h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#orar table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#orar th,
+#orar td {
+    padding: 0.3em 0.6em;
+    text-align: start;
+    border-block-end: var(--grosime-linie) solid var(--culoare-border);
+}
+
+/* Ziua de azi are alt fundal. */
+#orar tr.azi {
+    font-weight: 700;
+    background-color: var(--culoare-highlight);
+}
+
+.stare-orar {
+    margin-block: var(--spatiu-mic) 0;
+    font-weight: 700;
+    color: var(--culoare-accent);
+}
+
+.stare-orar.deschis {
+    color: var(--culoare-titlu);
+}

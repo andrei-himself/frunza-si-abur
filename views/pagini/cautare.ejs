@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["produse.css"], jsPagina: ["cautare.js"] }) %>
+        <title>Căutare pe server — Frunză și Abur, ceainărie în București</title>
+        <meta name="description" content="Căutați ceaiuri la Frunză și Abur după nume, preț, formă, origine, arome și descriere; filtrarea și sortarea se fac pe server.">
+        <meta name="keywords" content="căutare ceai, ceai vrac, ceai de specialitate, ceainărie în București">
+    </head>
+    <body id="inceput">
+        <%- include("../fragmente/header") %>
+
+        <%#
+            Bonusul 10: filtrele sunt într-un formular trimis la server (GET /cautare), care filtrează și sortează în SQL.
+            Cu JavaScript, resurse/js/cautare.js trimite aceleași date cu fetch() la /api/ceaiuri și înlocuiește doar rezultatele.
+        -%>
+        <main id="continut" class="pagina">
+            <section id="cautare">
+                <h2>Căutare pe server</h2>
+                <p>Aici filtrarea și sortarea le face serverul, în baza de date. Pe <a href="/produse">pagina de produse</a> le face browserul.</p>
+                <form id="formular-cautare" action="/cautare" method="get" novalidate>
+                    <%- include("../fragmente/filtre-ceaiuri", { filtre, chei, valori: cerere, cuCategorie: true }) %>
+                    <div class="butoane-filtre">
+                        <div>
+                            <label for="ordine" class="form-label">Ordinea</label>
+                            <select class="form-select" id="ordine" name="ordine">
+                                <option value="asc">crescătoare</option>
+                                <option value="desc"<%= cerere.ordine === "desc" ? " selected" : "" %>>descrescătoare</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg" title="Caută pe server">
+                            <i class="bi bi-search" aria-hidden="true"></i> <span class="d-none d-md-inline">Caută pe server</span>
+                        </button>
+                        <a href="/cautare" class="btn btn-outline-secondary btn-lg" title="Golește filtrele">
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span class="d-none d-md-inline">Golește filtrele</span>
+                        </a>
+                    </div>
+                </form>
+                <div id="rezultate-cautare">
+<% if (cautare) { -%>
+                    <%- include("../fragmente/rezultate-cautare", { cautare, chei }) %>
+<% } else { -%>
+                    <p>Alegeți filtrele, apoi apăsați „Caută pe server”. Fără niciun filtru, serverul întoarce toate ceaiurile.</p>
+<% } -%>
+                </div>
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>

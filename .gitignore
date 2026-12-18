@@ -11,5 +11,9 @@ resurse/css/custom.css
 resurse/css/nav.css
 resurse/css/galerie-statica.css
 resurse/css/generat/
+resurse/json/oferte.json
 resurse/imagini/galerie/mediu/
 resurse/imagini/galerie/mic/
+
+# Configurarea locală (parolele bazei de date)
+.env

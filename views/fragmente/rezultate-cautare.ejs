@@ -1,0 +1,11 @@
+<%# Rezultatele căutării pe server (bonusul 10): aceleași articole ca pe pagina de produse, fără butoanele de acolo. -%>
+<p id="numar-rezultate" aria-live="polite">Am găsit <%= numarCeaiuri(cautare.ceaiuri.length) %>.
+    Ordinea: <%= cautare.ordine === "desc" ? "descrescătoare" : "crescătoare" %>, după <%= chei[cautare.cheie1].eticheta %>, apoi după <%= chei[cautare.cheie2].eticheta %>.</p>
+<% if (cautare.ceaiuri.length === 0) { -%>
+<p class="alert alert-secondary">Nu există ceaiuri conform filtrării curente.</p>
+<% } -%>
+<div class="lista-ceaiuri">
+<% for (const ceai of cautare.ceaiuri) { -%>
+    <%- include("articol-ceai", { ceai, actiuni: false }) %>
+<% } -%>
+</div>

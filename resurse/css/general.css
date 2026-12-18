@@ -241,16 +241,12 @@ object {
 }
 
 /*
- * Excepție intenționată: imaginea cu harta (map/area) își păstrează lățimea în pixeli,
- * fiindcă atributele coords ale zonelor sunt în pixeli. Dacă imaginea s-ar micșora,
- * zonele nu ar mai corespunde desenului; pe ecran îngust apare scroll doar în containerul ei.
+ * Imaginea cu harta (map/area) ocupă lățimea zonei, ca orice imagine. Atributele coords sunt în pixelii
+ * imaginii originale (480 px), deci resurse/js/harta.js le recalculează la fiecare redimensionare (etapa 6, bonusul 15).
  */
-#plan {
-    overflow-x: auto;
-}
-
 #plan img {
-    max-width: none;
+    width: 100%;
+    max-width: 40rem;
     border-radius: var(--raza-zona);
 }
 
@@ -258,6 +254,16 @@ figcaption {
     font-size: 0.9rem;
     font-style: italic;
     margin-block-start: var(--spatiu-mic);
+}
+
+/* Etapa 6, bonusul 18: marcajul „Nou” al ceaiurilor noi (prima pagină, lista de produse, pagina ceaiului). */
+.eticheta-nou {
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-crem);
+    background-color: var(--c-lut);
 }
 
 /* ---------- Conținut ---------- */

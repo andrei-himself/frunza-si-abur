@@ -1,0 +1,22 @@
+/* Etapa 6 pe prima pagină: oferta cu temporizator (bonusul 12) și lista ceaiurilor noi (bonusul 18). */
+#oferta .temporizator {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+}
+
+/* Ultimele 10 secunde: temporizatorul devine lut și pulsează. */
+#oferta.ultimele-secunde .temporizator {
+    color: var(--culoare-accent);
+    animation: puls-temporizator 1s ease-in-out infinite;
+}
+
+@keyframes puls-temporizator {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.ceaiuri-noi li {
+    margin-block-end: 0.3rem;
+}

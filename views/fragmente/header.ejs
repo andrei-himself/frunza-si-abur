@@ -24,7 +24,16 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="/produse"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span class="text-optiune">Ceaiuri</span></a>
+                        <a href="/produse"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span class="text-optiune">Produse</span></a>
+                        <ul>
+                            <li><a href="/produse">Toate ceaiurile</a></li>
+                            <%# Categoriile vin din enumerația categorie_ceai din baza de date (res.locals.categoriiMeniu). -%>
+<% for (const categorie of locals.categoriiMeniu || []) { -%>
+                            <li><a href="/produse?categorie=<%= categorie %>"><%= categorie[0].toUpperCase() + categorie.slice(1) %></a></li>
+<% } -%>
+                            <li><a href="/seturi">Seturi</a></li>
+                            <li><a href="/cautare">Căutare pe server</a></li>
+                        </ul>
                     </li>
                     <li>
                         <a href="/galerie"><i class="fa-solid fa-images" aria-hidden="true"></i><span class="text-optiune">Galerii</span></a>
@@ -38,4 +47,13 @@
                     </li>
                 </ul>
             </nav>
+            <%# Tema site-ului (etapa 6): butoane radio Bootstrap; alegerea se păstrează în localStorage (resurse/js/tema.js). -%>
+            <div class="alegere-tema btn-group btn-group-sm" role="group" aria-label="Tema site-ului">
+                <input type="radio" class="btn-check" name="tema" id="tema-luminoasa" value="luminoasa" checked>
+                <label class="btn btn-outline-light" for="tema-luminoasa" title="Temă luminoasă"><i class="bi bi-sun-fill" aria-hidden="true"></i><span class="visually-hidden">Temă luminoasă</span></label>
+                <input type="radio" class="btn-check" name="tema" id="tema-intunecata" value="intunecata">
+                <label class="btn btn-outline-light" for="tema-intunecata" title="Temă întunecată"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="visually-hidden">Temă întunecată</span></label>
+                <input type="radio" class="btn-check" name="tema" id="tema-sepia" value="sepia">
+                <label class="btn btn-outline-light" for="tema-sepia" title="Temă sepia"><i class="bi bi-cup-hot-fill" aria-hidden="true"></i><span class="visually-hidden">Temă sepia</span></label>
+            </div>
         </header>

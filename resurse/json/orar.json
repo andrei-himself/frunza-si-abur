@@ -1,0 +1,12 @@
+{
+    "descriere": "Programul ceainăriei, de luni până duminică. O zi fără deschidere și închidere e zi liberă.",
+    "zile": [
+        { "zi": "Luni" },
+        { "zi": "Marți", "deschidere": "10:00", "inchidere": "21:00" },
+        { "zi": "Miercuri", "deschidere": "10:00", "inchidere": "21:00" },
+        { "zi": "Joi", "deschidere": "10:00", "inchidere": "21:00" },
+        { "zi": "Vineri", "deschidere": "10:00", "inchidere": "22:00" },
+        { "zi": "Sâmbătă", "deschidere": "11:00", "inchidere": "22:00" },
+        { "zi": "Duminică", "deschidere": "12:00", "inchidere": "20:00" }
+    ]
+}

@@ -3,6 +3,15 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const pg = require("pg");
+
+// Configurarea locală (numele bazei, utilizatorul, parola) stă în .env, care nu se publică; modelul e .env.exemplu.
+// process.loadEnvFile pune variabilele din fișier în process.env.
+try {
+    process.loadEnvFile(path.join(__dirname, ".env"));
+} catch {
+    console.warn("Lipsește fișierul .env: copiați .env.exemplu în .env (vezi README), altfel baza de date nu e accesibilă.");
+}
 
 const app = express();
 // Portul implicit e 8080; altul se poate da din linia de comandă: PORT=8081 npm start
@@ -18,6 +27,10 @@ console.log("Folderul curent de lucru (process.cwd()):", process.cwd());
 const obGlobal = {
     obErori: null,
     obGalerie: null,
+    categorii: null,
+    oferte: null,
+    orar: null,
+    imaginiProduse: null,
     folderScss: path.join(__dirname, "resurse", "scss"),
     folderCss: path.join(__dirname, "resurse", "css"),
     folderBackup: path.join(__dirname, "backup"),
@@ -249,18 +262,413 @@ function galerieAnimata() {
     };
 }
 
+// ---------- Baza de date (PostgreSQL) ----------
+// NUMERIC (1700) vine implicit ca text, ca să nu piardă zecimale; prețurile au două zecimale, deci le citim ca numere.
+pg.types.setTypeParser(1700, parseFloat);
+// DATE (1082) rămâne textul „AAAA-LL-ZZ”: convertit în Date ar primi ora și fusul orar al serverului.
+pg.types.setTypeParser(1082, (valoare) => valoare);
+
+// Pool-ul deschide conexiunile la nevoie: serverul pornește și când baza e oprită,
+// iar paginile de produse merg imediat ce baza pornește (npm run bd:pornire).
+const pool = new pg.Pool({
+    host: "localhost",
+    port: Number(process.env.BD_PORT) || 5432,
+    database: process.env.BD_NUME || "frunza_si_abur",
+    user: process.env.BD_UTILIZATOR || "frunza_web",
+    password: process.env.BD_PAROLA,
+    connectionTimeoutMillis: 3000,
+});
+// O conexiune nefolosită se poate închide (de exemplu, la oprirea bazei): fără acest handler, procesul s-ar opri.
+pool.on("error", (eroare) => console.error("Baza de date:", mesajEroare(eroare)));
+
+// Când baza e oprită, eroarea de conexiune are doar codul (ECONNREFUSED), fără mesaj.
+function mesajEroare(eroare) {
+    return eroare.message || eroare.code || String(eroare);
+}
+
+/** Valorile unei enumerații din baza de date, în ordinea din CREATE TYPE. */
+async function valoriEnum(tip) {
+    // Numele tipului nu poate fi parametru ($1); vine doar din lista de mai jos, nu de la utilizator.
+    if (!["categorie_ceai", "forma_ceai", "tara_origine"].includes(tip)) {
+        throw new Error(`Enumerație necunoscută: ${tip}`);
+    }
+    const rezultat = await pool.query(`SELECT unnest(enum_range(NULL::${tip}))::text AS valoare`);
+    return rezultat.rows.map((rand) => rand.valoare);
+}
+
+/**
+ * Categoriile mari (enumerația categorie_ceai), pentru meniu și pentru oferte. Se citesc o singură dată;
+ * dacă baza nu răspunde, întoarce un vector gol și reîncearcă la următoarea cerere.
+ */
+async function categoriiCeai() {
+    if (!obGlobal.categorii) {
+        try {
+            obGlobal.categorii = await valoriEnum("categorie_ceai");
+        } catch (eroare) {
+            console.error("Nu am putut citi categoriile din baza de date:", mesajEroare(eroare),
+                "\nPorniți baza de date cu: npm run bd:pornire");
+            return [];
+        }
+    }
+    return obGlobal.categorii;
+}
+
+// Etichetele coloanelor (COMMENT ON COLUMN din bd/01-ceaiuri.sql), folosite pentru label-urile filtrelor.
+async function eticheteColoane() {
+    const rezultat = await pool.query(`
+        SELECT attname AS coloana, col_description(attrelid, attnum) AS eticheta
+        FROM pg_attribute
+        WHERE attrelid = 'ceaiuri'::regclass AND attnum > 0 AND NOT attisdropped`);
+    return Object.fromEntries(rezultat.rows.map((rand) => [rand.coloana, rand.eticheta]));
+}
+
+/**
+ * Datele pentru inputurile de filtrare, toate din baza de date (bonusul 1):
+ * etichetele, limitele prețului, lungimea maximă a textelor și valorile posibile ale fiecărui filtru.
+ */
+async function dateFiltre() {
+    const [etichete, limite, forme, origini, arome, bio] = await Promise.all([
+        eticheteColoane(),
+        pool.query(`SELECT floor(min(pret))::int AS pret_min, ceil(max(pret))::int AS pret_max,
+                           max(char_length(nume)) AS lungime_nume, max(char_length(descriere)) AS lungime_descriere,
+                           (array_agg(nume ORDER BY id))[1] AS exemplu_nume
+                    FROM ceaiuri`),
+        valoriEnum("forma_ceai"),
+        valoriEnum("tara_origine"),
+        pool.query("SELECT DISTINCT unnest(arome) AS aroma FROM ceaiuri ORDER BY aroma"),
+        pool.query("SELECT DISTINCT bio FROM ceaiuri ORDER BY bio DESC"),
+    ]);
+    return {
+        etichete,
+        ...limite.rows[0],
+        forme,
+        origini,
+        arome: arome.rows.map((rand) => rand.aroma),
+        valoriBio: bio.rows.map((rand) => rand.bio),
+    };
+}
+
+const COLOANE_LISTA = `id, nume, descriere, imagine, categorie::text, forma::text, pret, gramaj, data_adaugare,
+    origine::text, arome, bio`;
+
+// ---------- Formatarea datelor pentru pagini ----------
+const LUNI = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
+const ZILE = ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"];
+
+/** „2025-03-12” → „12 Martie 2025 [Miercuri]”, formatul cerut pentru tagul time. */
+function dataRomana(sirData) {
+    const [an, luna, zi] = sirData.split("-").map(Number);
+    const data = new Date(an, luna - 1, zi);
+    return `${zi} ${LUNI[luna - 1]} ${an} [${ZILE[data.getDay()]}]`;
+}
+
+function formatPret(pret) {
+    return pret.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " lei";
+}
+
+/** Secundele de infuzare, ca text: 90 → „1 min 30 s”. */
+function formatTimp(secunde) {
+    const minute = Math.floor(secunde / 60);
+    const rest = secunde % 60;
+    return [minute && `${minute} min`, rest && `${rest} s`].filter(Boolean).join(" ");
+}
+
+// Funcțiile sunt disponibile în toate template-urile EJS.
+Object.assign(app.locals, { dataRomana, formatPret, formatTimp });
+
+/** „un ceai”, „5 ceaiuri”, „20 de ceaiuri”: în română se pune „de” când ultimele două cifre fac cel puțin 20 (sau 00). */
+function numarCeaiuri(numar) {
+    if (numar === 1) {
+        return "un ceai";
+    }
+    const rest = numar % 100;
+    return rest >= 20 || (rest === 0 && numar > 0) ? `${numar} de ceaiuri` : `${numar} ceaiuri`;
+}
+app.locals.numarCeaiuri = numarCeaiuri;
+
+/** Textul fără diacritice (bonusul 7): „Mușețel” → „Musetel”. */
+function faraDiacritice(text) {
+    return text.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
+// ---------- Produse noi (bonusul 18) ----------
+// Un ceai e nou dacă a intrat în ofertă în ultimele ZILE_PRODUS_NOU zile (pentru prezentare se poate micșora).
+const ZILE_PRODUS_NOU = 90;
+function esteNou(sirData) {
+    const [an, luna, zi] = sirData.split("-").map(Number);
+    const vechime = (Date.now() - new Date(an, luna - 1, zi).getTime()) / (24 * 60 * 60 * 1000);
+    return vechime <= ZILE_PRODUS_NOU;
+}
+
+// ---------- Ofertele (bonusul 12, resurse/json/oferte.json) ----------
+// T: la fiecare INTERVAL_OFERTA_MIN minute se generează o ofertă nouă. Pentru prezentare e 2 minute; pe un site real, o zi (24 * 60).
+const INTERVAL_OFERTA_MIN = 2;
+// T2: ofertele expirate de mai mult de PASTRARE_OFERTE_MIN minute se șterg din JSON.
+const PASTRARE_OFERTE_MIN = 10;
+const REDUCERI = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+const CALE_OFERTE = path.join(__dirname, "resurse", "json", "oferte.json");
+
+function citesteOferte() {
+    if (!fs.existsSync(CALE_OFERTE)) {
+        fs.writeFileSync(CALE_OFERTE, JSON.stringify({ oferte: [] }, null, 4) + "\n");
+    }
+    obGlobal.oferte = JSON.parse(fs.readFileSync(CALE_OFERTE, "utf-8"));
+}
+
+/** Prima ofertă din vector, dacă n-a expirat încă; altfel null. */
+function ofertaCurenta() {
+    const oferta = obGlobal.oferte.oferte[0];
+    return oferta && new Date(oferta["data-finalizare"]) > new Date() ? oferta : null;
+}
+
+/** Prețul unui ceai cu reducerea ofertei curente, sau null dacă ceaiul nu e în ofertă. */
+function pretRedus(ceai) {
+    const oferta = ofertaCurenta();
+    if (!oferta || oferta.categorie !== ceai.categorie) {
+        return null;
+    }
+    return Math.round(ceai.pret * (100 - oferta.reducere)) / 100;
+}
+
+async function genereazaOferta() {
+    const categorii = await categoriiCeai();
+    if (categorii.length === 0) {
+        return false; // baza nu răspunde: reîncercăm mai târziu
+    }
+    const anterioara = obGlobal.oferte.oferte[0];
+    // Două oferte consecutive nu au aceeași categorie.
+    const posibile = categorii.filter((categorie) => categorie !== anterioara?.categorie);
+    const acum = new Date();
+    const oferta = {
+        categorie: posibile[Math.floor(Math.random() * posibile.length)],
+        "data-incepere": acum.toISOString(),
+        "data-finalizare": new Date(acum.getTime() + INTERVAL_OFERTA_MIN * 60 * 1000).toISOString(),
+        reducere: REDUCERI[Math.floor(Math.random() * REDUCERI.length)],
+    };
+    const limita = acum.getTime() - PASTRARE_OFERTE_MIN * 60 * 1000;
+    obGlobal.oferte.oferte = [oferta, ...obGlobal.oferte.oferte]
+        .filter((o) => new Date(o["data-finalizare"]).getTime() >= limita);
+    fs.writeFileSync(CALE_OFERTE, JSON.stringify(obGlobal.oferte, null, 4) + "\n");
+    console.log(`Ofertă nouă: -${oferta.reducere}% la categoria ${oferta.categorie}, până la ${oferta["data-finalizare"]}`);
+    return true;
+}
+
+// Generează o ofertă când cea curentă expiră (și la pornire, dacă nu există una valabilă), apoi se reprogramează.
+async function actualizeazaOferta() {
+    if (!ofertaCurenta()) {
+        await genereazaOferta();
+    }
+    const curenta = ofertaCurenta();
+    const pauza = curenta ? new Date(curenta["data-finalizare"]) - Date.now() + 50 : 10 * 1000;
+    setTimeout(actualizeazaOferta, pauza);
+}
+
+// ---------- Ștergerea backup-urilor vechi (bonusul 13) ----------
+// T: fișierele din backup mai vechi de PASTRARE_BACKUP_MIN minute se șterg; verificarea se repetă la INTERVAL_BACKUP_MIN minute.
+const PASTRARE_BACKUP_MIN = 60;
+const INTERVAL_BACKUP_MIN = 10;
+
+function stergeBackupVechi(folder = obGlobal.folderBackup) {
+    if (!fs.existsSync(folder)) {
+        return;
+    }
+    const limita = Date.now() - PASTRARE_BACKUP_MIN * 60 * 1000;
+    for (const intrare of fs.readdirSync(folder, { withFileTypes: true })) {
+        const cale = path.join(folder, intrare.name);
+        if (intrare.isDirectory()) {
+            stergeBackupVechi(cale);
+        } else if (fs.statSync(cale).mtimeMs < limita) {
+            fs.unlinkSync(cale);
+            console.log("Backup vechi șters:", path.relative(__dirname, cale));
+        }
+    }
+}
+
+// ---------- Orarul (bonusul 19, resurse/json/orar.json) ----------
+function initOrar() {
+    obGlobal.orar = JSON.parse(fs.readFileSync(path.join(__dirname, "resurse", "json", "orar.json"), "utf-8"));
+}
+
+// ---------- Imaginile produselor ----------
+const FOLDER_PRODUSE = path.join(__dirname, "resurse", "imagini", "produse");
+
+// Textul alternativ și atribuirea (autorul, licența, sursa) fiecărei fotografii, din resurse/json/imagini-produse.json.
+function initImaginiProduse() {
+    const continut = fs.readFileSync(path.join(__dirname, "resurse", "json", "imagini-produse.json"), "utf-8");
+    obGlobal.imaginiProduse = JSON.parse(continut).imagini;
+}
+
+/** Toate imaginile unui ceai (bonusul 9): fișierele din folderul imaginii lui principale, în ordinea numelor. */
+function imaginiCeai(imaginePrincipala) {
+    const folder = path.dirname(imaginePrincipala);
+    const caleFolder = path.join(FOLDER_PRODUSE, folder);
+    if (!fs.existsSync(caleFolder)) {
+        return [];
+    }
+    return fs.readdirSync(caleFolder)
+        .filter((fisier) => [".jpg", ".jpeg", ".png", ".webp"].includes(path.extname(fisier).toLowerCase()))
+        .sort()
+        .map((fisier) => ({
+            cale: `/resurse/imagini/produse/${folder}/${fisier}`,
+            // „2-infuzie.jpg” → „infuzie”: tipul imaginii, pentru butoanele caruselului.
+            tip: path.parse(fisier).name.replace(/^\d+-/, ""),
+            // Alt-ul și atribuirea; o imagine fără date în JSON primește în pagină un alt generic.
+            ...obGlobal.imaginiProduse[`${folder}/${fisier}`],
+        }));
+}
+
+// Descrierea fiecărui tip de imagine, pentru textul alternativ.
+const TIPURI_IMAGINI = {
+    "frunze-uscate": "frunzele uscate",
+    "infuzie": "ceaiul preparat",
+    "frunze-umede": "frunzele după infuzare",
+    "plantatie": "planta sau grădina de ceai",
+    "preparare": "prepararea",
+};
+
+/** Adaugă la fiecare ceai datele calculate pentru afișare: oferta, marcajul „nou” și calea imaginii. */
+function pregatesteCeai(ceai) {
+    return {
+        ...ceai,
+        pret_redus: pretRedus(ceai),
+        nou: esteNou(ceai.data_adaugare),
+        cale_imagine: `/resurse/imagini/produse/${ceai.imagine}`,
+        alt_imagine: obGlobal.imaginiProduse[ceai.imagine]?.alt ?? `${ceai.nume}: ceaiul uscat, înainte de preparare`,
+    };
+}
+
+// ---------- Seturile de ceaiuri (bonusul 17) ----------
+/** Prețul unui set: suma prețurilor, cu reducerea de min(5, n) × 5%, unde n e numărul de ceaiuri din set. */
+function pretSet(ceaiuri) {
+    const suma = ceaiuri.reduce((total, ceai) => total + ceai.pret, 0);
+    const reducere = Math.min(5, ceaiuri.length) * 5;
+    return { suma, reducere, pret: Math.round(suma * (100 - reducere)) / 100 };
+}
+
+/** Seturile (toate sau doar cele care conțin ceaiul idCeai), fiecare cu ceaiurile și prețul lui. */
+async function seturiCeai(idCeai = null) {
+    const rezultat = await pool.query(`
+        SELECT s.id, s.nume_set, s.descriere_set,
+               json_agg(json_build_object('id', c.id, 'nume', c.nume, 'imagine', c.imagine, 'pret', c.pret) ORDER BY c.nume) AS ceaiuri
+        FROM seturi s
+        JOIN asociere_set a ON a.id_set = s.id
+        JOIN ceaiuri c ON c.id = a.id_produs
+        WHERE $1::int IS NULL OR s.id IN (SELECT id_set FROM asociere_set WHERE id_produs = $1)
+        GROUP BY s.id
+        ORDER BY s.id`, [idCeai]);
+    // json_agg întoarce prețul ca număr JSON, deci nu mai trece prin parserul pentru NUMERIC.
+    return rezultat.rows.map((set) => ({ ...set, ...pretSet(set.ceaiuri) }));
+}
+
+// ---------- Căutarea pe server (bonusul 10) ----------
+// Cheile de sortare permise: numele vine de la utilizator, expresia SQL doar din această listă.
+const CHEI_SORTARE = {
+    raport: { eticheta: "raportul gramaj / preț", sql: "gramaj / pret" },
+    forma: { eticheta: "formă", sql: "forma::text" },
+    pret: { eticheta: "preț", sql: "pret" },
+    nume: { eticheta: "nume", sql: "nume" },
+    data: { eticheta: "data intrării în ofertă", sql: "data_adaugare" },
+    gramaj: { eticheta: "gramaj", sql: "gramaj" },
+};
+
+/** Primul element dacă parametrul e repetat (?nume=a&nume=b), ca să nu ajungă un vector unde așteptăm text. */
+function parametruText(valoare) {
+    return (Array.isArray(valoare) ? valoare[0] : valoare ?? "").toString().trim();
+}
+
+function parametruLista(valoare) {
+    return (Array.isArray(valoare) ? valoare : valoare ? [valoare] : []).map(String);
+}
+
+/**
+ * Filtrează și sortează ceaiurile în SQL, după aceleași reguli ca filtrele din pagina de produse.
+ * Toate valorile primite de la utilizator ajung în interogare doar ca parametri ($1, $2...).
+ */
+async function cautaCeaiuri(cerere, filtre) {
+    const conditii = [];
+    const valori = [];
+    const parametru = (valoare) => {
+        valori.push(valoare);
+        return `$${valori.length}`;
+    };
+
+    // Numele și descrierea se compară fără majuscule și fără diacritice (unaccent în SQL, faraDiacritice aici).
+    const nume = faraDiacritice(parametruText(cerere.nume).toLowerCase());
+    if (nume) {
+        // În LIKE, % și _ sunt caractere speciale: cele scrise de utilizator se caută ca text, cu \ în față.
+        const tipar = parametru(`%${nume.replace(/[\\%_]/g, "\\$&")}%`);
+        // Acceptă și numele cu cel mult 2 litere greșite (distanța levenshtein).
+        conditii.push(`(unaccent(lower(nume)) LIKE ${tipar} OR levenshtein(unaccent(lower(nume)), ${parametru(nume)}) <= 2)`);
+    }
+    // Din descriere contează doar cuvintele (literele). Fiecare trebuie să fie începutul unui cuvânt din descriere:
+    // în expresia regulată, \m marchează începutul unui cuvânt („fum” găsește „fumul”, nu „parfum”).
+    const cuvinte = faraDiacritice(parametruText(cerere.descriere).toLowerCase()).split(/[^\p{L}]+/u).filter(Boolean);
+    if (cuvinte.length) {
+        conditii.push(`unaccent(lower(descriere)) ~ ALL (${parametru(cuvinte.map((c) => `\\m${c}`))}::text[])`);
+    }
+    const categorie = parametruText(cerere.categorie);
+    if (categorie && filtre.categorii.includes(categorie)) {
+        conditii.push(`categorie = ${parametru(categorie)}::categorie_ceai`);
+    }
+    const pretMaxim = Number(parametruText(cerere.pret));
+    if (parametruText(cerere.pret) && Number.isFinite(pretMaxim)) {
+        conditii.push(`pret <= ${parametru(pretMaxim)}`);
+    }
+    const forma = parametruText(cerere.forma);
+    if (forma && filtre.forme.includes(forma)) {
+        conditii.push(`forma = ${parametru(forma)}::forma_ceai`);
+    }
+    const bio = parametruText(cerere.bio);
+    if (bio === "da" || bio === "nu") {
+        conditii.push(`bio = ${parametru(bio === "da")}`);
+    }
+    const origini = parametruLista(cerere.origine).filter((o) => filtre.origini.includes(o));
+    if (origini.length) {
+        conditii.push(`origine = ANY (${parametru(origini)}::tara_origine[])`);
+    }
+    // Aromele bifate: fiecare are lângă ea „are” sau „nu are” (parametrul aroma-<nume>).
+    const aromeBifate = parametruLista(cerere.arome).filter((a) => filtre.arome.includes(a));
+    const are = aromeBifate.filter((a) => parametruText(cerere[`aroma-${a}`]) !== "nu-are");
+    const nuAre = aromeBifate.filter((a) => parametruText(cerere[`aroma-${a}`]) === "nu-are");
+    if (are.length) {
+        conditii.push(`arome @> ${parametru(are)}::varchar[]`);
+    }
+    if (nuAre.length) {
+        conditii.push(`NOT (arome && ${parametru(nuAre)}::varchar[])`);
+    }
+
+    const cheie1 = CHEI_SORTARE[parametruText(cerere.cheie1)] ? parametruText(cerere.cheie1) : "raport";
+    const cheie2 = CHEI_SORTARE[parametruText(cerere.cheie2)] ? parametruText(cerere.cheie2) : "forma";
+    const directie = parametruText(cerere.ordine) === "desc" ? "DESC" : "ASC";
+
+    const rezultat = await pool.query(`
+        SELECT ${COLOANE_LISTA} FROM ceaiuri
+        ${conditii.length ? "WHERE " + conditii.join(" AND ") : ""}
+        ORDER BY ${CHEI_SORTARE[cheie1].sql} ${directie}, ${CHEI_SORTARE[cheie2].sql} ${directie}, id`, valori);
+    return { ceaiuri: rezultat.rows.map(pregatesteCeai), cheie1, cheie2, ordine: directie.toLowerCase() };
+}
+
 // ---------- Pornirea ----------
 initErori();
 initGalerie();
+initOrar();
+initImaginiProduse();
+citesteOferte();
 compileazaToateScss();
 urmaresteScss();
+actualizeazaOferta();
+stergeBackupVechi();
+setInterval(stergeBackupVechi, INTERVAL_BACKUP_MIN * 60 * 1000);
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// IP-ul vizitatorului e disponibil în toate paginile (zona „Datele tale”).
-app.use((req, res, next) => {
+// Date disponibile în toate paginile: IP-ul vizitatorului (zona „Datele tale”), categoriile de ceai
+// pentru meniul „Produse” (generate din enumerația din baza de date) și orarul (bonusul 19).
+app.use(async (req, res, next) => {
     res.locals.ip = req.ip;
+    res.locals.categoriiMeniu = await categoriiCeai();
+    res.locals.orar = obGlobal.orar;
     next();
 });
 
@@ -278,6 +686,10 @@ app.get(/^\/resurse(\/[\w-]+)*\/?$/, (req, res) => {
     afisareEroare(res, 403);
 });
 
+// JavaScript-ul componentelor Bootstrap și fonturile Bootstrap Icons, direct din pachetele instalate cu npm.
+app.use("/resurse/biblioteci/bootstrap", express.static(path.join(__dirname, "node_modules", "bootstrap", "dist", "js")));
+app.use("/resurse/biblioteci/bootstrap-icons", express.static(path.join(__dirname, "node_modules", "bootstrap-icons", "font")));
+
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
 // Un fișier cerut din /resurse care nu există: 404 (altfel ar ajunge la ruta generală a paginilor).
@@ -285,8 +697,165 @@ app.use("/resurse", (req, res) => {
     afisareEroare(res, 404);
 });
 
+// Pagina de eroare pentru cererile care au nevoie de baza de date, când aceasta nu răspunde.
+function eroareBd(res, eroare) {
+    console.error("Eroare la baza de date:", mesajEroare(eroare), "\nVerificați că baza e pornită: npm run bd:pornire");
+    afisareEroare(res, 503);
+}
+
+// Prima pagină: galeria, oferta curentă și ceaiurile noi. Fără baza de date, pagina se afișează fără ceaiurile noi.
+async function ceaiuriNoi() {
+    try {
+        const rezultat = await pool.query(`SELECT ${COLOANE_LISTA} FROM ceaiuri ORDER BY data_adaugare DESC, nume`);
+        return rezultat.rows.filter((ceai) => esteNou(ceai.data_adaugare)).map(pregatesteCeai);
+    } catch (eroare) {
+        console.error("Ceaiurile noi nu au putut fi citite:", mesajEroare(eroare));
+        return null;
+    }
+}
+
 app.get(["/", "/index", "/home"], async (req, res) => {
-    res.render("pagini/index", { galerie: await galerieStatica(req) });
+    res.render("pagini/index", {
+        galerie: await galerieStatica(req),
+        oferta: ofertaCurenta(),
+        ceaiuriNoi: await ceaiuriNoi(),
+        zileProdusNou: ZILE_PRODUS_NOU,
+    });
+});
+
+// Pagina de produse. Categoria din meniu (?categorie=verde) se filtrează aici, pe server; restul filtrelor, în browser.
+app.get("/produse", async (req, res) => {
+    const categorii = await categoriiCeai();
+    const categorie = req.query.categorie;
+    if (categorie !== undefined && !categorii.includes(categorie)) {
+        afisareEroare(res, 404);
+        return;
+    }
+    try {
+        const [rezultat, filtre, minime] = await Promise.all([
+            pool.query(`SELECT ${COLOANE_LISTA} FROM ceaiuri WHERE $1::categorie_ceai IS NULL OR categorie = $1 ORDER BY id`,
+                [categorie ?? null]),
+            dateFiltre(),
+            // Cel mai mic preț din fiecare categorie (bonusul 14).
+            pool.query("SELECT categorie, min(pret) AS pret_minim FROM ceaiuri GROUP BY categorie"),
+        ]);
+        const pretMinim = Object.fromEntries(minime.rows.map((rand) => [rand.categorie, rand.pret_minim]));
+        res.render("pagini/produse", {
+            ceaiuri: rezultat.rows.map((ceai) => ({ ...pregatesteCeai(ceai), cel_mai_ieftin: ceai.pret === pretMinim[ceai.categorie] })),
+            categorie,
+            filtre,
+            chei: CHEI_SORTARE,
+            oferta: ofertaCurenta(),
+        });
+    } catch (eroare) {
+        eroareBd(res, eroare);
+    }
+});
+
+// Pagina proprie a unui ceai, cu toate detaliile, imaginile, ceaiurile similare și seturile din care face parte.
+app.get("/produs/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    // Doar numere întregi pozitive care încap în tipul INT al coloanei id.
+    if (!/^\d+$/.test(req.params.id) || id > 2147483647) {
+        afisareEroare(res, 404);
+        return;
+    }
+    try {
+        const rezultat = await pool.query("SELECT * FROM ceaiuri WHERE id = $1", [id]);
+        if (rezultat.rows.length === 0) {
+            afisareEroare(res, 404);
+            return;
+        }
+        const ceai = pregatesteCeai(rezultat.rows[0]);
+        // Ceaiurile similare (bonusul 16): aceeași categorie, întâi cele cu cele mai multe arome comune.
+        const similare = await pool.query(`
+            SELECT ${COLOANE_LISTA},
+                   cardinality(ARRAY(SELECT unnest(arome) INTERSECT SELECT unnest($2::varchar[]))) AS arome_comune
+            FROM ceaiuri
+            WHERE categorie = $1 AND id <> $3
+            ORDER BY arome_comune DESC, nume
+            LIMIT 4`, [ceai.categorie, ceai.arome, ceai.id]);
+        res.render("pagini/produs", {
+            ceai,
+            // Fără folderul cu imagini, caruselul are măcar imaginea principală.
+            imagini: imaginiCeai(ceai.imagine).length ? imaginiCeai(ceai.imagine) : [{ cale: ceai.cale_imagine, tip: "frunze-uscate" }],
+            tipuriImagini: TIPURI_IMAGINI,
+            similare: similare.rows.map(pregatesteCeai),
+            seturi: await seturiCeai(ceai.id),
+            oferta: ofertaCurenta(),
+        });
+    } catch (eroare) {
+        eroareBd(res, eroare);
+    }
+});
+
+// Seturile de ceaiuri (bonusul 17).
+app.get("/seturi", async (req, res) => {
+    try {
+        res.render("pagini/seturi", { seturi: await seturiCeai() });
+    } catch (eroare) {
+        eroareBd(res, eroare);
+    }
+});
+
+// Compararea a două ceaiuri (bonusul 20): /comparare?id=3&id=8, deschisă într-o fereastră nouă.
+app.get("/comparare", async (req, res) => {
+    const iduri = parametruLista(req.query.id);
+    if (iduri.length !== 2 || !iduri.every((id) => /^\d{1,9}$/.test(id))) {
+        afisareEroare(res, 404);
+        return;
+    }
+    try {
+        const rezultat = await pool.query("SELECT * FROM ceaiuri WHERE id = ANY ($1::int[])", [iduri.map(Number)]);
+        // Ordinea din adresă, nu cea din baza de date.
+        const ceaiuri = iduri.map((id) => rezultat.rows.find((ceai) => ceai.id === Number(id)));
+        if (ceaiuri.some((ceai) => !ceai)) {
+            afisareEroare(res, 404);
+            return;
+        }
+        res.render("pagini/comparare", { ceaiuri: ceaiuri.map(pregatesteCeai), etichete: await eticheteColoane() });
+    } catch (eroare) {
+        eroareBd(res, eroare);
+    }
+});
+
+// Căutarea pe server (bonusul 10): formularul trimite filtrele la server, care întoarce ceaiurile potrivite.
+async function filtreCautare() {
+    return { ...(await dateFiltre()), categorii: await categoriiCeai() };
+}
+
+app.get("/cautare", async (req, res) => {
+    try {
+        const filtre = await filtreCautare();
+        const cautare = Object.keys(req.query).length ? await cautaCeaiuri(req.query, filtre) : null;
+        res.render("pagini/cautare", { filtre, chei: CHEI_SORTARE, cerere: req.query, cautare });
+    } catch (eroare) {
+        eroareBd(res, eroare);
+    }
+});
+
+// Aceeași căutare, pentru fetch(): răspunsul e JSON cu numărul de ceaiuri și HTML-ul rezultatelor,
+// randat cu același fragment EJS ca pagina /cautare, deci rezultatele arată la fel în ambele cazuri.
+app.get("/api/ceaiuri", async (req, res) => {
+    try {
+        const cautare = await cautaCeaiuri(req.query, await filtreCautare());
+        res.render("fragmente/rezultate-cautare", { cautare, chei: CHEI_SORTARE }, (eroare, html) => {
+            if (eroare) {
+                console.error(eroare);
+                res.status(500).json({ eroare: "Rezultatele nu au putut fi afișate." });
+            } else {
+                res.json({ numar: cautare.ceaiuri.length, html });
+            }
+        });
+    } catch (eroare) {
+        console.error("Eroare la baza de date:", mesajEroare(eroare));
+        res.status(503).json({ eroare: "Baza de date nu răspunde. Încercați din nou peste câteva momente." });
+    }
+});
+
+// Oferta curentă, pentru temporizatorul de pe prima pagină: după expirare, pagina cere oferta nouă.
+app.get("/api/oferta", (req, res) => {
+    res.json({ oferta: ofertaCurenta() });
 });
 
 app.get("/galerie", async (req, res) => {
@@ -299,7 +868,8 @@ app.get("/galerie-animata", (req, res) => {
 
 // Ruta generală: /pagina randează views/pagini/pagina.ejs. Trebuie să fie ultima.
 // În Express 5, caracterul * trebuie să aibă un nume: /*pagina.
-const PAGINI_INTERNE = ["eroare"];
+// Paginile cu rută proprie (produs, comparare) au nevoie de date, deci nici ele nu se cer prin ruta generală.
+const PAGINI_INTERNE = ["eroare", "produs", "comparare"];
 app.get("/*pagina", (req, res) => {
     const caleView = path.join("pagini", ...req.params.pagina);
     // path.join rezolvă „..”: o cale care iese din views/pagini nu e o pagină. Paginile nu au extensie

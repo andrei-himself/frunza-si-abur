@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head", { cssPagina: ["produse.css"], jsPagina: ["produse.js", "comparare.js"] }) %>
+<% const titluCategorie = categorie ? categorie[0].toUpperCase() + categorie.slice(1) : null; -%>
+        <title><%= titluCategorie ? `Ceaiuri: ${titluCategorie}` : "Ceaiurile noastre" %> — Frunză și Abur, ceainărie în București</title>
+        <meta name="description" content="Ceaiurile vrac ale ceainăriei Frunză și Abur: ceai verde, alb, oolong, negru și infuzii, cu prețuri, arome și țara de origine. Filtrați, sortați și comparați ceaiurile.">
+        <meta name="keywords" content="ceai vrac, ceai de specialitate, ceai verde, oolong, ceai negru, ceai alb, infuzii, ceainărie în București">
+    </head>
+    <body id="inceput">
+        <%- include("../fragmente/header") %>
+
+        <main id="continut" class="pagina">
+            <section id="produse">
+                <h2><%= titluCategorie ? `Ceaiuri: ${titluCategorie}` : "Ceaiurile noastre" %></h2>
+<% if (oferta) { -%>
+                <p class="alert alert-primary"><i class="bi bi-stars" aria-hidden="true"></i>
+                    Ofertă: <b>-<%= oferta.reducere %>%</b> la ceaiurile din categoria <b><%= oferta.categorie %></b>. Prețurile reduse apar lângă cele vechi, tăiate.</p>
+<% } -%>
+
+                <%# Secțiunea cu filtrele nu e un formular: filtrarea se face în browser, fără să trimită date la server. -%>
+                <section id="filtre" aria-labelledby="titlu-filtre">
+                    <h3 id="titlu-filtre">Filtre și sortare</h3>
+                    <%- include("../fragmente/filtre-ceaiuri", { filtre, chei }) %>
+                    <%# Pe ecran mic butoanele păstrează doar iconul: textul are d-none d-md-inline (Bootstrap). -%>
+                    <div class="butoane-filtre">
+                        <button type="button" id="filtreaza" class="btn btn-primary btn-lg" title="Filtrează">
+                            <i class="bi bi-funnel-fill" aria-hidden="true"></i> <span class="d-none d-md-inline">Filtrează</span>
+                        </button>
+                        <button type="button" id="sorteaza-crescator" class="btn btn-primary btn-lg" title="Sortează crescător">
+                            <i class="bi bi-sort-up" aria-hidden="true"></i> <span class="d-none d-md-inline">Sortează crescător</span>
+                        </button>
+                        <button type="button" id="sorteaza-descrescator" class="btn btn-primary btn-lg" title="Sortează descrescător">
+                            <i class="bi bi-sort-down" aria-hidden="true"></i> <span class="d-none d-md-inline">Sortează descrescător</span>
+                        </button>
+                        <button type="button" id="calculeaza" class="btn btn-secondary btn-lg" title="Calculează prețul mediu">
+                            <i class="bi bi-calculator-fill" aria-hidden="true"></i> <span class="d-none d-md-inline">Prețul mediu</span>
+                        </button>
+                        <button type="button" id="reseteaza" class="btn btn-outline-secondary btn-lg" title="Resetează filtrele">
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span class="d-none d-md-inline">Resetează</span>
+                        </button>
+                    </div>
+                </section>
+
+                <%# Bonusul 3: numărul ceaiurilor afișate și mesajul pentru o filtrare fără rezultate. -%>
+                <p id="numar-ceaiuri" aria-live="polite">Se afișează <%= numarCeaiuri(ceaiuri.length) %>.</p>
+                <p id="fara-ceaiuri" class="alert alert-secondary" hidden>Nu există ceaiuri conform filtrării curente.</p>
+
+                <div id="lista-ceaiuri" class="lista-ceaiuri">
+<% for (const ceai of ceaiuri) { -%>
+                    <%- include("../fragmente/articol-ceai", { ceai, actiuni: true }) %>
+<% } -%>
+                </div>
+
+                <%# Bonusul 5: paginarea, generată în resurse/js/produse.js după fiecare filtrare sau sortare. -%>
+                <nav aria-label="Paginile listei de ceaiuri">
+                    <ul id="paginare" class="pagination justify-content-center"></ul>
+                </nav>
+            </section>
+        </main>
+
+        <%# Bonusul 11: la click pe un ceai, datele lui apar într-un modal, fără să se schimbe pagina. -%>
+        <div class="modal fade" id="modal-ceai" tabindex="-1" role="dialog" aria-labelledby="titlu-modal-ceai" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="titlu-modal-ceai">Ceai</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Închide"></button>
+                    </div>
+                    <div class="modal-body"></div>
+                    <div class="modal-footer">
+                        <a class="btn btn-primary" id="link-modal-ceai" href="/produse">Pagina ceaiului</a>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Închide</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include("../fragmente/footer") %>
+    </body>
+</html>
