@@ -17,6 +17,13 @@
     }
 }
 
+/* Pe ecran mic animațiile sunt oprite (cerința „layout-responsive”); ultimele secunde rămân marcate prin culoare. */
+@media screen and (max-width: 700px) {
+    #oferta.ultimele-secunde .temporizator {
+        animation: none;
+    }
+}
+
 .ceaiuri-noi li {
     margin-block-end: 0.3rem;
 }

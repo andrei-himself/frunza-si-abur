@@ -286,6 +286,15 @@ function mesajEroare(eroare) {
     return eroare.message || eroare.code || String(eroare);
 }
 
+/** Ce poate face cine pornește serverul: baza e oprită sau datele de conectare din .env sunt greșite. */
+function indiciuEroareBd(eroare) {
+    // 28P01: parolă greșită; 28000: utilizator fără drept de conectare; 3D000: baza nu există.
+    if (["28P01", "28000", "3D000"].includes(eroare.code)) {
+        return "Verificați BD_NUME, BD_UTILIZATOR și BD_PAROLA din fișierul .env.";
+    }
+    return "Verificați că baza e pornită: npm run bd:pornire";
+}
+
 /** Valorile unei enumerații din baza de date, în ordinea din CREATE TYPE. */
 async function valoriEnum(tip) {
     // Numele tipului nu poate fi parametru ($1); vine doar din lista de mai jos, nu de la utilizator.
@@ -305,8 +314,7 @@ async function categoriiCeai() {
         try {
             obGlobal.categorii = await valoriEnum("categorie_ceai");
         } catch (eroare) {
-            console.error("Nu am putut citi categoriile din baza de date:", mesajEroare(eroare),
-                "\nPorniți baza de date cu: npm run bd:pornire");
+            console.error("Nu am putut citi categoriile din baza de date:", mesajEroare(eroare), "\n" + indiciuEroareBd(eroare));
             return [];
         }
     }
@@ -376,15 +384,22 @@ function formatTimp(secunde) {
 // Funcțiile sunt disponibile în toate template-urile EJS.
 Object.assign(app.locals, { dataRomana, formatPret, formatTimp });
 
-/** „un ceai”, „5 ceaiuri”, „20 de ceaiuri”: în română se pune „de” când ultimele două cifre fac cel puțin 20 (sau 00). */
-function numarCeaiuri(numar) {
-    if (numar === 1) {
-        return "un ceai";
-    }
+/** „5 ceaiuri”, „20 de ceaiuri”: în română se pune „de” când ultimele două cifre fac cel puțin 20 (sau 00). */
+function numarSiCuvant(numar, plural) {
     const rest = numar % 100;
-    return rest >= 20 || (rest === 0 && numar > 0) ? `${numar} de ceaiuri` : `${numar} ceaiuri`;
+    return rest >= 20 || (rest === 0 && numar > 0) ? `${numar} de ${plural}` : `${numar} ${plural}`;
 }
-app.locals.numarCeaiuri = numarCeaiuri;
+
+/** „un ceai”, „5 ceaiuri”, „20 de ceaiuri”. */
+function numarCeaiuri(numar) {
+    return numar === 1 ? "un ceai" : numarSiCuvant(numar, "ceaiuri");
+}
+
+/** „o zi”, „7 zile”, „90 de zile”. */
+function numarZile(numar) {
+    return numar === 1 ? "o zi" : numarSiCuvant(numar, "zile");
+}
+Object.assign(app.locals, { numarCeaiuri, numarZile });
 
 /** Textul fără diacritice (bonusul 7): „Mușețel” → „Musetel”. */
 function faraDiacritice(text) {
@@ -667,7 +682,9 @@ app.set("views", path.join(__dirname, "views"));
 // pentru meniul „Produse” (generate din enumerația din baza de date) și orarul (bonusul 19).
 app.use(async (req, res, next) => {
     res.locals.ip = req.ip;
-    res.locals.categoriiMeniu = await categoriiCeai();
+    // Cererile de fișiere (CSS, imagini, fonturi) nu așteaptă baza de date: folosesc categoriile deja citite.
+    // Altfel, cu baza oprită, fiecare fișier al unei pagini ar încerca o conexiune.
+    res.locals.categoriiMeniu = path.extname(req.path) ? obGlobal.categorii ?? [] : await categoriiCeai();
     res.locals.orar = obGlobal.orar;
     next();
 });
@@ -699,7 +716,7 @@ app.use("/resurse", (req, res) => {
 
 // Pagina de eroare pentru cererile care au nevoie de baza de date, când aceasta nu răspunde.
 function eroareBd(res, eroare) {
-    console.error("Eroare la baza de date:", mesajEroare(eroare), "\nVerificați că baza e pornită: npm run bd:pornire");
+    console.error("Eroare la baza de date:", mesajEroare(eroare), "\n" + indiciuEroareBd(eroare));
     afisareEroare(res, 503);
 }
 
@@ -727,13 +744,15 @@ app.get(["/", "/index", "/home"], async (req, res) => {
 app.get("/produse", async (req, res) => {
     const categorii = await categoriiCeai();
     const categorie = req.query.categorie;
-    if (categorie !== undefined && !categorii.includes(categorie)) {
+    // Fără categorii (baza nu răspunde), cererea ajunge la interogare, care dă eroarea 503, nu 404.
+    if (categorie !== undefined && categorii.length > 0 && !categorii.includes(categorie)) {
         afisareEroare(res, 404);
         return;
     }
     try {
         const [rezultat, filtre, minime] = await Promise.all([
-            pool.query(`SELECT ${COLOANE_LISTA} FROM ceaiuri WHERE $1::categorie_ceai IS NULL OR categorie = $1 ORDER BY id`,
+            // Toate coloanele: lista arată doar o parte, restul ajung în modal (bonusul 11).
+            pool.query("SELECT * FROM ceaiuri WHERE $1::categorie_ceai IS NULL OR categorie = $1 ORDER BY id",
                 [categorie ?? null]),
             dateFiltre(),
             // Cel mai mic preț din fiecare categorie (bonusul 14).
@@ -801,7 +820,8 @@ app.get("/seturi", async (req, res) => {
 // Compararea a două ceaiuri (bonusul 20): /comparare?id=3&id=8, deschisă într-o fereastră nouă.
 app.get("/comparare", async (req, res) => {
     const iduri = parametruLista(req.query.id);
-    if (iduri.length !== 2 || !iduri.every((id) => /^\d{1,9}$/.test(id))) {
+    // Două id-uri diferite: un ceai nu se compară cu el însuși.
+    if (iduri.length !== 2 || iduri[0] === iduri[1] || !iduri.every((id) => /^\d{1,9}$/.test(id))) {
         afisareEroare(res, 404);
         return;
     }
@@ -899,6 +919,11 @@ app.use((eroare, req, res, next) => {
     afisareEroare(res);
 });
 
-app.listen(PORT, () => {
+// În Express 5, funcția primește eroarea de pornire: de exemplu, portul e ocupat de un server pornit mai devreme.
+app.listen(PORT, (eroare) => {
+    if (eroare) {
+        console.error(`Serverul nu poate asculta pe portul ${PORT}:`, eroare.message);
+        process.exit(1);
+    }
     console.log(`Serverul ascultă pe http://localhost:${PORT}`);
 });

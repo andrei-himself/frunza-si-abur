@@ -176,6 +176,14 @@ header nav {
             max-width: 6em;
             opacity: 1;
         }
+
+        // Butonul are de la început lățimea cu tot cu text (căsuța, spațiul și „Acasă” au 6.32em), deci textul
+        // apare în interiorul lui și meniul nu se lățește. Altfel, la lățimile la care headerul abia încape,
+        // rândul s-ar rearanja sub cursor, iar hover-ul s-ar pierde și s-ar relua la nesfârșit.
+        .acasa > a {
+            justify-content: center;
+            min-width: 6.4em;
+        }
     }
 }
 
@@ -189,6 +197,11 @@ header nav {
             .text-optiune {
                 @include ascuns-vizual;
             }
+        }
+
+        // Fără text, butonul „Acasă” are lățimea iconului, ca celelalte.
+        > .acasa > a {
+            min-width: 0;
         }
 
         > li > ul a {

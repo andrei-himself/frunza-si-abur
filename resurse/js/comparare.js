@@ -105,4 +105,13 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     deseneaza();
+    // O pagină lăsată deschisă află și ea de expirarea listei (o zi fără click pe „compară”): verificarea se repetă în fiecare minut.
+    // Containerul se redesenează doar dacă lista s-a schimbat, ca să nu piardă focusul tastaturii la fiecare minut.
+    setInterval(() => {
+        const curente = citesteComparare();
+        if (JSON.stringify(curente.ceaiuri) !== JSON.stringify(date.ceaiuri)) {
+            date = curente;
+            deseneaza();
+        }
+    }, 60 * 1000);
 });

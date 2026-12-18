@@ -89,52 +89,50 @@
         --link-extern-simbol-hover: #F2BCA8;
         --link-pata: #4A3530;
         --link-border-activ: #B9C3F2;
+
+        /* Formula MathML: culorile paletei sunt prea închise pe fundalul întunecat. */
+        --formula-variabila: #B9C3F2;
+        --formula-numar: #F2BCA8;
+        --formula-suma: #BED4A9;
+
+        /* Butoanele outline: culorile temelor Bootstrap sunt prea închise pe fundalul întunecat. */
+        --buton-primar-text: #BED4A9;
+        --buton-primar-border: #7FA35A;
+        --buton-primar-dezactivat: #8FA47C;
+        --buton-secundar-text: #F2BCA8;
+        --buton-secundar-border: #B0705C;
     }
 
+    /* Galeria își declară variabilele pe containerul ei; aici primesc culorile de rol ale temei. */
     html[data-tema="intunecata"] #galerie-statica {
-        --galerie-text-hover: #F2BCA8;
-        --galerie-fundal: #1E231A;
-        --galerie-index: #BED4A9;
+        --galerie-text-hover: var(--culoare-accent);
+        --galerie-fundal: var(--fundal-pagina);
+        --galerie-index: var(--culoare-titlu);
     }
 
-    /* Formula MathML folosește direct culorile paletei, prea închise pe fundalul întunecat. */
-    html[data-tema="intunecata"] #gongfu math mi {
-        color: #B9C3F2;
-    }
-
-    html[data-tema="intunecata"] #gongfu math mn {
-        color: #F2BCA8;
-    }
-
-    html[data-tema="intunecata"] #gongfu math munderover > :not(:first-child),
-    html[data-tema="intunecata"] #gongfu math munderover > :not(:first-child) *,
-    html[data-tema="intunecata"] #gongfu math munderover > mo:first-child {
-        color: #BED4A9;
-    }
-
-    /* Butoanele outline au textul în culoarea temei Bootstrap, prea închisă pe fundal întunecat. */
+    /* Bootstrap declară culorile butoanelor pe fiecare clasă .btn-outline-*, deci tot acolo le înlocuim. */
     html[data-tema="intunecata"] .btn-outline-primary {
-        --bs-btn-color: #BED4A9;
-        --bs-btn-border-color: #7FA35A;
-        --bs-btn-hover-color: #FFFFFF;
-        --bs-btn-hover-bg: #5B7F3A;
-        --bs-btn-hover-border-color: #7FA35A;
-        --bs-btn-active-color: #FFFFFF;
-        --bs-btn-active-bg: #5B7F3A;
-        --bs-btn-active-border-color: #BED4A9;
-        --bs-btn-disabled-color: #8FA47C;
-        --bs-btn-disabled-border-color: #4D5E3F;
+        --bs-btn-color: var(--buton-primar-text);
+        --bs-btn-border-color: var(--buton-primar-border);
+        --bs-btn-hover-color: var(--c-alb);
+        --bs-btn-hover-bg: var(--c-verde);
+        --bs-btn-hover-border-color: var(--buton-primar-border);
+        --bs-btn-active-color: var(--c-alb);
+        --bs-btn-active-bg: var(--c-verde);
+        --bs-btn-active-border-color: var(--buton-primar-text);
+        --bs-btn-disabled-color: var(--buton-primar-dezactivat);
+        --bs-btn-disabled-border-color: var(--culoare-border);
     }
 
     html[data-tema="intunecata"] .btn-outline-secondary {
-        --bs-btn-color: #F2BCA8;
-        --bs-btn-border-color: #B0705C;
-        --bs-btn-hover-color: #FFFFFF;
-        --bs-btn-hover-bg: #804B3B;
-        --bs-btn-hover-border-color: #B0705C;
-        --bs-btn-active-color: #FFFFFF;
-        --bs-btn-active-bg: #804B3B;
-        --bs-btn-active-border-color: #F2BCA8;
+        --bs-btn-color: var(--buton-secundar-text);
+        --bs-btn-border-color: var(--buton-secundar-border);
+        --bs-btn-hover-color: var(--c-alb);
+        --bs-btn-hover-bg: var(--c-lut);
+        --bs-btn-hover-border-color: var(--buton-secundar-border);
+        --bs-btn-active-color: var(--c-alb);
+        --bs-btn-active-bg: var(--c-lut);
+        --bs-btn-active-border-color: var(--buton-secundar-text);
     }
 
     /* ---------- Tema sepia (bonusul 2): hârtie caldă, titluri în culoarea lutului ---------- */
@@ -199,7 +197,7 @@
     }
 
     html[data-tema="sepia"] #galerie-statica {
-        --galerie-fundal: #FBF6EC;
-        --galerie-index: #804B3B;
+        --galerie-fundal: var(--fundal-pagina);
+        --galerie-index: var(--culoare-titlu);
     }
 }

@@ -91,7 +91,7 @@ window.addEventListener("DOMContentLoaded", () => {
     // ---------- Validarea (înainte de filtrare, sortare și calcul) ----------
     function marcheaza(input, valid) {
         input.classList.toggle("is-invalid", !valid);
-        // La textarea, eticheta flotantă e în același container (.form-floating) și se colorează și ea.
+        // La textarea, containerul .form-floating primește și el is-invalid: produse.css colorează atunci floating label-ul.
         input.closest(".form-floating")?.classList.toggle("is-invalid", !valid);
         return valid;
     }
@@ -210,7 +210,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
     // ---------- Sortarea după două chei ----------
     function sorteaza(sens) {
-        if (!validari.chei()) {
+        // Sortarea verifică și filtrele (textul și textarea-ul), ca filtrarea și calculul; toate inputurile greșite se marchează.
+        if (![validari.chei(), filtreleSuntValide()].every(Boolean)) {
             return;
         }
         const prima = COMPARATII[selectCheie1.value];
@@ -299,7 +300,9 @@ window.addEventListener("DOMContentLoaded", () => {
         } else if (eveniment.target.closest(".buton-sterge")) {
             stergeInFila(articol.dataset.id);
             actualizeazaAfisarea();
-        } else if (!eveniment.target.closest("a, button")) {
+        } else if (!eveniment.target.closest("a, button, .actiuni-ceai")) {
+            // Modalul se deschide la clic pe ceai, dar nu pe bara cu butoane: acolo, un buton „compară” dezactivat
+            // lasă clicul să treacă la învelișul lui.
             deschideModal(articol);
         }
     });
@@ -308,8 +311,10 @@ window.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("modal-ceai");
     function deschideModal(articol) {
         modal.querySelector(".modal-title").textContent = articol.dataset.nume;
+        // Aceeași așezare ca în listă, dar cu toate caracteristicile (din template-ul ceaiului) în locul listei scurte.
         const continut = articol.querySelector(".coloane-ceai").cloneNode(true);
         continut.querySelector("img").loading = "eager";
+        continut.querySelector(".caracteristici").replaceWith(articol.querySelector("template.detalii-modal").content.cloneNode(true));
         modal.querySelector(".modal-body").replaceChildren(continut);
         modal.querySelector("#link-modal-ceai").href = `/produs/${articol.dataset.id}`;
         bootstrap.Modal.getOrCreateInstance(modal).show();
@@ -331,10 +336,18 @@ window.addEventListener("DOMContentLoaded", () => {
     selectCheie2.addEventListener("change", validari.chei);
 
     // Bonusul 4: filtrarea pornește la fiecare schimbare, fără butonul „Filtrează”.
-    // Textele și range-ul: la fiecare tastă (input); forma: când e aleasă din listă (change); restul: la change.
+    // Textele și range-ul: la fiecare tastă (input); select-urile și aromele: la change.
     for (const input of [inputNume, inputPret, textareaDescriere]) {
         input.addEventListener("input", filtreaza);
     }
+    // Forma (datalist): imediat ce valoarea e goală sau e o formă din listă (aleasă cu mouse-ul sau scrisă complet).
+    // O formă scrisă pe jumătate se verifică abia la change (Enter sau ieșirea din câmp), ca să nu fie marcată greșită la fiecare tastă.
+    inputForma.addEventListener("input", () => {
+        const forma = normalizeaza(inputForma.value);
+        if (forma === "" || formePosibile.includes(forma)) {
+            filtreaza();
+        }
+    });
     for (const input of [inputForma, selectBio, selectOrigine, ...document.querySelectorAll('.arome input')]) {
         input.addEventListener("change", filtreaza);
     }

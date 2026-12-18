@@ -3,6 +3,13 @@
  * Fiecare parte a formulei are alt stil: culoare, dimensiune, italic sau bold.
  */
 
+/* Culorile formulei, din schema cromatică; tema întunecată (teme.css) le înlocuiește cu nuanțe deschise. */
+body {
+    --formula-variabila: var(--c-indigo);
+    --formula-numar: var(--c-lut);
+    --formula-suma: var(--c-verde);
+}
+
 /* Containerul formulei: pe ecran îngust apare scroll doar aici, nu pe toată pagina. */
 #gongfu .formula {
     overflow-x: auto;
@@ -25,13 +32,13 @@
 
 /* Variabilele (T, n, k, t, Δ): în indigo; cursivul îl pune browserul. */
 #gongfu math mi {
-    color: var(--c-indigo);
+    color: var(--formula-variabila);
 }
 
 /* Constantele numerice: bold, în culoarea lutului. */
 #gongfu math mn {
     font-weight: 700;
-    color: var(--c-lut);
+    color: var(--formula-numar);
 }
 
 /* Operatorii obișnuiți rămân în culoarea textului. */
@@ -42,13 +49,13 @@
 /* Simbolul sumei: mai mare și în verdele de bază. */
 #gongfu math munderover > mo:first-child {
     font-size: 1.5em;
-    color: var(--c-verde);
+    color: var(--formula-suma);
 }
 
 /* Limitele sumei: în verde, cu tot ce conțin. */
 #gongfu math munderover > :not(:first-child),
 #gongfu math munderover > :not(:first-child) * {
-    color: var(--c-verde);
+    color: var(--formula-suma);
 }
 
 /* Mărimea stă doar pe limite: pusă și pe elementele din ele, s-ar aplica de două ori (0,8 × 0,8). */

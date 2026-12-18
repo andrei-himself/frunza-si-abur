@@ -371,7 +371,8 @@
                     </p>
                     <p>
                         Oferta mai durează
-                        <time class="temporizator" datetime="<%= oferta?.['data-finalizare'] ?? '' %>">până la <%= oferta ? new Date(oferta['data-finalizare']).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }) : "" %></time>.
+                        <%# Fără ofertă, caseta e ascunsă; PT0S (o durată de zero secunde) ține atributul valid la W3C. -%>
+                        <time class="temporizator" datetime="<%= oferta?.['data-finalizare'] ?? 'PT0S' %>">până la <%= oferta ? new Date(oferta['data-finalizare']).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }) : "" %></time>.
                     </p>
                     <hr>
                 </div>
@@ -381,21 +382,23 @@
                 </p>
                 <hr>
                 <%# Bonusul 18: ceaiurile intrate în ofertă în ultimele zile, cele mai noi primele. -%>
-                <h3>Ceaiuri noi</h3>
+                <section id="noutati">
+                    <h3>Ceaiuri noi</h3>
 <% if (ceaiuriNoi === null) { -%>
-                <p>Lista ceaiurilor noi nu e disponibilă acum.</p>
+                    <p>Lista ceaiurilor noi nu e disponibilă acum.</p>
 <% } else if (ceaiuriNoi.length === 0) { -%>
-                <p>Nu am adus ceaiuri noi în ultimele <%= zileProdusNou %> de zile.</p>
+                    <p>Nu am adus ceaiuri noi de <%= numarZile(zileProdusNou) %> încoace.</p>
 <% } else { -%>
-                <ul class="ceaiuri-noi">
+                    <ul class="ceaiuri-noi">
 <% for (const ceai of ceaiuriNoi) { -%>
-                    <li>
-                        <a href="/produs/<%= ceai.id %>"><%= ceai.nume %></a> <span class="badge eticheta-nou">Nou</span>,
-                        din <time datetime="<%= ceai.data_adaugare %>"><%= dataRomana(ceai.data_adaugare) %></time>
-                    </li>
+                        <li>
+                            <a href="/produs/<%= ceai.id %>"><%= ceai.nume %></a> <span class="badge eticheta-nou">Nou</span>,
+                            din <time datetime="<%= ceai.data_adaugare %>"><%= dataRomana(ceai.data_adaugare) %></time>
+                        </li>
 <% } -%>
-                </ul>
+                    </ul>
 <% } -%>
+                </section>
             </section>
 
             <section id="utilizatori-online">

@@ -1,0 +1,31 @@
+<%#
+    Toate caracteristicile unui ceai, inclusiv cele care nu apar în lista de produse (regiunea, prepararea).
+    Folosit pe pagina ceaiului și în modalul din pagina de produse (bonusul 11). Parametri: ceai, oferta.
+-%>
+<dl class="toate-caracteristicile">
+    <dt>Preț</dt>
+    <dd>
+<% if (ceai.pret_redus !== null) { -%>
+        <del><%= formatPret(ceai.pret) %></del> <ins><%= formatPret(ceai.pret_redus) %></ins>
+        (ofertă: -<%= oferta.reducere %>%)
+<% } else { -%>
+        <%= formatPret(ceai.pret) %>
+<% } -%>
+    </dd>
+    <dt>Gramaj</dt>
+    <dd><%= ceai.gramaj %> g (<%= (ceai.gramaj / ceai.pret).toLocaleString("ro-RO", { maximumFractionDigits: 2 }) %> g pentru un leu)</dd>
+    <dt>Țara de origine</dt>
+    <dd><%= ceai.origine %>, <%= ceai.regiune %></dd>
+    <dt>Arome</dt>
+    <dd><%= ceai.arome.join(", ") %></dd>
+    <dt>În ofertă din</dt>
+    <dd><time datetime="<%= ceai.data_adaugare %>"><%= dataRomana(ceai.data_adaugare) %></time></dd>
+    <dt>Certificat ecologic</dt>
+    <dd><%= ceai.bio ? "da" : "nu" %></dd>
+    <dt>Temperatura apei</dt>
+    <dd><%= ceai.temperatura_apa %> °C</dd>
+    <dt>Prima infuzare</dt>
+    <dd><%= formatTimp(ceai.timp_infuzare) %></dd>
+    <dt>Infuzări</dt>
+    <dd><%= ceai.nr_infuzari === 1 ? "o singură infuzare" : `până la ${ceai.nr_infuzari} infuzări` %></dd>
+</dl>

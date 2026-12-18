@@ -62,17 +62,19 @@
         <%# Bonusul 11: la click pe un ceai, datele lui apar într-un modal, fără să se schimbe pagina. -%>
         <div class="modal fade" id="modal-ceai" tabindex="-1" role="dialog" aria-labelledby="titlu-modal-ceai" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content">
+                <%# section, nu div: titlul h2 al modalului e titlul unei secțiuni. -%>
+                <section class="modal-content">
                     <div class="modal-header">
                         <h2 class="modal-title" id="titlu-modal-ceai">Ceai</h2>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Închide"></button>
+                        <%# Antetul e închis la culoare în toate temele: varianta „dark” desenează un X deschis. -%>
+                        <button type="button" class="btn-close" data-bs-theme="dark" data-bs-dismiss="modal" aria-label="Închide"></button>
                     </div>
                     <div class="modal-body"></div>
                     <div class="modal-footer">
                         <a class="btn btn-primary" id="link-modal-ceai" href="/produse">Pagina ceaiului</a>
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Închide</button>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
 

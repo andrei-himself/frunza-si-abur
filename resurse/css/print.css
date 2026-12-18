@@ -56,7 +56,8 @@ body {
    și controalele care nu au sens pe hârtie (tema, orarul, filtrele, paginarea, butoanele ceaiurilor). */
 img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
 .container-iframe, #videoclipuri, #plan, #link-top, #hamburger, header > a[href="#continut"],
-.alegere-tema, #buton-orar, #container-comparare, .actiuni-ceai, .invelis-comparare, #filtre, #paginare, #imagini-ceai {
+.alegere-tema, #buton-orar, #container-comparare, .actiuni-ceai, .invelis-comparare, #filtre, #paginare, #imagini-ceai,
+#formular-cautare {
     display: none;
 }
 
@@ -79,11 +80,30 @@ img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
     display: none;
 }
 
-/* Gridurile devin block, ca celulele să nu fie tăiate între pagini. */
+/* Gridurile devin block, ca celulele să nu fie tăiate între pagini: gridul paginii și gridurile din ea
+   (listele de ceaiuri și de seturi, coloanele unui ceai, rândurile Bootstrap de pe pagina Despre). */
 #continut,
 #prezentare,
-#colectie {
+#colectie,
+.lista-ceaiuri,
+.lista-seturi,
+.lista-similare,
+.coloane-ceai,
+.row {
     display: block;
+}
+
+/* Cardurile Bootstrap au culoarea textului din variabila lor (--bs-card-color); pe hârtie, textul e negru. */
+.card {
+    color: var(--print-negru);
+}
+
+/* Un ceai, un set sau un card nu se rupe între două pagini. */
+article.ceai,
+.set-ceaiuri,
+.card,
+.lista-similare li {
+    break-inside: avoid;
 }
 
 /* Zonele pierd fundalurile și umbrele, ca să nu consume cerneală. */
@@ -113,6 +133,22 @@ footer a,
 footer a:hover {
     color: inherit;
     text-decoration: none;
+}
+
+/* Simbolul ⮳ al linkurilor externe are culoarea textului, nu pe cea de pe ecran. */
+a[href^="http"]::before,
+footer a[href^="http"]::before {
+    color: inherit;
+}
+
+/* Linkurile cu aspect de buton Bootstrap (a.btn): clasa .btn e mai specifică decât a, deci le resetăm separat. */
+a.btn {
+    padding: 0;
+    font-weight: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    box-shadow: none;
 }
 
 /* Prima pagină: titlul site-ului centrat, sub el meniul ca listă, apoi page break. */

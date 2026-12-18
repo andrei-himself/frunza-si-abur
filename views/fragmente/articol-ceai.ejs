@@ -2,7 +2,7 @@
     Un ceai din lista de produse, în formatul cerut (format-entitati): titlul cu numele, apoi două coloane.
     Coloana 1: imaginea și lista cu câte o caracteristică pe rând (numerică, un singur text, mai multe texte, dată, booleană).
     Coloana 2: categoria și descrierea. Atributele data-* țin valorile pentru filtrarea și sortarea din browser.
-    Parametri: ceai, actiuni (butoanele de pe pagina de produse: păstrare, ascundere, comparare).
+    Parametri: ceai, actiuni (pe pagina de produse: butoanele de păstrare, ascundere și comparare și detaliile pentru modal).
 -%>
 <article id="artc-<%= ceai.id %>" class="ceai <%= ceai.categorie %><%= ceai.cel_mai_ieftin ? ' cel-mai-ieftin' : '' %>"
     data-id="<%= ceai.id %>" data-nume="<%= ceai.nume %>" data-descriere="<%= ceai.descriere %>"
@@ -42,6 +42,10 @@
         </div>
     </div>
 <% if (locals.actiuni) { -%>
+    <%# Bonusul 11: toate detaliile ceaiului, pentru modal. Conținutul unui template nu se afișează în pagină. -%>
+    <template class="detalii-modal">
+        <%- include("caracteristici-ceai", { ceai, oferta: locals.oferta }) %>
+    </template>
     <%# Bonusul 6: păstrează la filtrare, ascunde până la următoarea operație, ascunde în această filă. Bonusul 20: compară. -%>
     <div class="actiuni-ceai">
         <button type="button" class="btn btn-sm btn-outline-primary buton-pastreaza" aria-pressed="false"

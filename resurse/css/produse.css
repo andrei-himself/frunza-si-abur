@@ -3,6 +3,11 @@
  * și compararea. Inputurile și butoanele sunt stilizate de Bootstrap (resurse/scss/custom.scss); aici e doar așezarea.
  */
 
+body {
+    /* Cercul de sub săgețile caruselului și conturul indicatorilor: verdele închis al schemei, semitransparent. */
+    --carusel-control: rgb(54 64 45 / 0.7);
+}
+
 /* ---------- Filtrele ---------- */
 #filtre {
     margin-block-end: var(--spatiu);
@@ -29,6 +34,12 @@
 
 #filtru-descriere {
     height: 6.5rem;
+}
+
+/* Floating label-ul textarea-ului: cu clasa is-invalid (pusă din produse.js) are culoarea de eroare a lui Bootstrap.
+   Bootstrap 5.3 colorează doar chenarul câmpului, nu și eticheta. */
+.form-floating.is-invalid > label {
+    color: var(--bs-form-invalid-color);
 }
 
 /* Titlul grupului de arome are mărimea celorlalte etichete (Bootstrap mărește legend). */
@@ -94,9 +105,11 @@ article.ceai h3 {
     gap: var(--spatiu);
 }
 
-/* Imaginile au aceeași mărime și sunt mici, ca să încapă în format. */
+/* Imaginile au aceeași mărime și sunt mici, ca să încapă în format.
+   Ca toate imaginile site-ului (etapa 2): lățimea în procente, cu o lățime minimă și una maximă. */
 .coloane-ceai img {
     width: 100%;
+    min-width: 6rem;
     max-width: 10rem;
     aspect-ratio: 1;
     object-fit: cover;
@@ -284,7 +297,7 @@ article.ceai.pastrat {
 #imagini-ceai .carousel-control-next-icon {
     width: 2.5rem;
     height: 2.5rem;
-    background-color: rgb(0 0 0 / 0.55);
+    background-color: var(--carusel-control);
     background-size: 55%;
     border-radius: 50%;
 }
@@ -295,17 +308,13 @@ article.ceai.pastrat {
 }
 
 #imagini-ceai .carousel-indicators [data-bs-target] {
-    box-shadow: 0 0 0 0.0625rem rgb(0 0 0 / 0.6);
+    box-shadow: 0 0 0 0.0625rem var(--carusel-control);
 }
 
 .toate-caracteristicile {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     gap: 0.35rem var(--spatiu);
-}
-
-.toate-caracteristicile dt {
-    color: var(--culoare-titlu);
 }
 
 .toate-caracteristicile dd {
@@ -336,13 +345,11 @@ article.ceai.pastrat {
 .lista-similare img,
 .set-ceaiuri img {
     width: 100%;
+    min-width: 5rem;
+    max-width: 10rem;
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--raza-zona);
-}
-
-.lista-similare img {
-    max-width: 10rem;
 }
 
 /* ---------- Seturile (bonusul 17) ---------- */
@@ -386,10 +393,6 @@ article.ceai.pastrat {
 }
 
 /* ---------- Fereastra de comparare (bonusul 20) ---------- */
-.fereastra-comparare {
-    padding-inline: var(--spatiu);
-}
-
 /* Coloana gridului poate fi mai îngustă decât tabelul: pe ecran îngust se derulează doar tabelul, nu toată pagina. */
 .fereastra-comparare .pagina {
     grid-template-columns: minmax(0, 1fr);
@@ -400,7 +403,9 @@ article.ceai.pastrat {
 }
 
 .tabel-comparare img {
-    width: min(8rem, 25vw);
+    width: 100%;
+    min-width: 4rem;
+    max-width: 8rem;
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
@@ -422,11 +427,13 @@ article.ceai.pastrat {
     }
 }
 
-/* Atribuirea fotografiei, sub imaginea din carusel. */
+/* Imaginile din carusel sunt figure: fără spațiul de sub figure din reset.css.
+   Doar marginea de jos; margin-right: -100% din Bootstrap ține imaginile una lângă alta la trecere. */
 .carousel-item {
-    margin: 0;
+    margin-block-end: 0;
 }
 
+/* Atribuirea fotografiei, sub imaginea din carusel. */
 .credit-imagine {
     padding: 0.3rem 0.5rem;
     font-size: 0.75rem;

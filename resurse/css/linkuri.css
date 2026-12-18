@@ -14,8 +14,10 @@ body {
     --durata-pata: 0.5s;
 }
 
-/* Linkurile vizitate au altă culoare decât cea implicită. */
-a:visited {
+/* Linkurile vizitate au altă culoare decât cea implicită.
+ * Butoanele Bootstrap care sunt linkuri (a.btn) păstrează culoarea butonului: pe fundalul lor, culoarea de link vizitat nu s-ar citi.
+ * :where() nu adaugă specificitate, deci regula rămâne la fel de ușor de suprascris ca înainte. */
+a:where(:not(.btn)):visited {
     color: var(--link-vizitat);
 }
 
