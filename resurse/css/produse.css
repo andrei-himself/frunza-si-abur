@@ -238,6 +238,14 @@ article.ceai.pastrat {
     max-width: 16rem;
 }
 
+/* Sub 1001px, modalul are 500px (modal-lg se lățește la 800px doar de la pragul lg): pe două coloane,
+   valorile caracteristicilor ar avea sub 70px. Aici coloanele vin una sub alta. */
+@media screen and (max-width: 1000px) {
+    #modal-ceai .coloane-ceai {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* ---------- Bonusul 20: lista de comparat, fixă în stânga jos ---------- */
 #container-comparare {
     position: fixed;

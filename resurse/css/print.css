@@ -93,7 +93,7 @@ img, picture, figure, figcaption, video, audio, iframe, object, embed, map,
     display: block;
 }
 
-/* Cardurile Bootstrap au culoarea textului din variabila lor (--bs-card-color); pe hârtie, textul e negru. */
+/* Cardurile Bootstrap își iau culoarea textului din variabila --bs-body-color, nu de pe body; pe hârtie, textul e negru. */
 .card {
     color: var(--print-negru);
 }
