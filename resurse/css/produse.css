@@ -148,17 +148,20 @@ article.ceai h3 {
     font-weight: 400;
 }
 
-/* Prețul vechi tăiat și prețul redus, când ceaiul e în ofertă (bonusul 12). */
+/* Prețul vechi tăiat și prețul redus, când ceaiul e în ofertă (bonusul 12).
+   Și în modal: conținutul lui e o copie, în afara articolului .ceai. */
 .ceai del,
 .ceai-detaliat del,
-.set-ceaiuri del {
+.set-ceaiuri del,
+#modal-ceai del {
     color: var(--culoare-text);
     opacity: 0.7;
 }
 
 .ceai ins,
 .ceai-detaliat ins,
-.set-ceaiuri ins {
+.set-ceaiuri ins,
+#modal-ceai ins {
     text-decoration: none;
     font-weight: 700;
     color: var(--culoare-accent);
