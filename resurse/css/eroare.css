@@ -8,7 +8,6 @@
 
 .eroare img {
     width: 20rem;
-    max-width: 100%;
     border-radius: var(--raza-zona);
 }
 

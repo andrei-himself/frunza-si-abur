@@ -11,7 +11,8 @@
 }
 
 #gongfu math {
-    font-family: "STIX Two Math", "Latin Modern Math", math;
+    /* Primul font matematic instalat; pe Linux e adesea doar Noto Sans Math. */
+    font-family: "STIX Two Math", "Latin Modern Math", "Noto Sans Math", math;
     font-size: 1.3rem;
     color: var(--culoare-text);
 }
@@ -22,9 +23,8 @@
     }
 }
 
-/* Variabilele (T, n, k, t, Δ): italic, în indigo. */
+/* Variabilele (T, n, k, t, Δ): în indigo; cursivul îl pune browserul. */
 #gongfu math mi {
-    font-style: italic;
     color: var(--c-indigo);
 }
 
@@ -45,11 +45,15 @@
     color: var(--c-verde);
 }
 
-/* Limitele sumei: mai mici, în verde. */
+/* Limitele sumei: în verde, cu tot ce conțin. */
 #gongfu math munderover > :not(:first-child),
 #gongfu math munderover > :not(:first-child) * {
-    font-size: 0.8em;
     color: var(--c-verde);
+}
+
+/* Mărimea stă doar pe limite: pusă și pe elementele din ele, s-ar aplica de două ori (0,8 × 0,8). */
+#gongfu math munderover > :not(:first-child) {
+    font-size: 0.8em;
 }
 
 /* Fracția are fundal de evidențiere, ca să se distingă termenul care crește la fiecare infuzie. */

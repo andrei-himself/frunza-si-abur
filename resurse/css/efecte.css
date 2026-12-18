@@ -54,7 +54,7 @@ hr {
     background-position: center;
     border-radius: var(--raza-zona);
     overflow: hidden;
-    filter: brightness(1.15) grayscale(0);
+    filter: grayscale(0);
     transition: filter 1.5s linear;
 }
 
@@ -76,7 +76,7 @@ hr {
 }
 
 .duotone:hover {
-    filter: brightness(1.15) grayscale(1);
+    filter: grayscale(1);
 }
 
 /* ---------- Reflexia textului (cerința „efect-css-reflexie-text”) ----------

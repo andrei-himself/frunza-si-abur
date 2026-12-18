@@ -31,9 +31,10 @@
     border-block-start: var(--grosime-linie) solid var(--tabel-border);
 }
 
+/* Padding-ul orizontal mic ține tabelul la 471px, cât încape în zona 2 pe ecranele mari de la ~1160px. */
 #ghid-preparare th,
 #ghid-preparare td {
-    padding: 0.45em 0.42em;
+    padding: 0.45em 0.3em;
     font-size: 0.9rem;
     border: var(--grosime-linie) solid var(--tabel-border);
     transition: background-color 0.4s ease;
@@ -60,12 +61,11 @@
 
 #ghid-preparare thead th {
     background-color: var(--tabel-antet);
-    color: var(--culoare-text-inversat);
+    color: var(--tabel-text-antet);
 }
 
 #ghid-preparare tfoot td {
     background-color: var(--culoare-highlight);
-    font-size: 0.9rem;
 }
 
 /*

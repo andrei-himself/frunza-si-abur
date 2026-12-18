@@ -24,7 +24,6 @@ $body-bg: $crem;
 $headings-color: $verde;
 $link-color: $indigo;
 $link-hover-color: $lut;
-$btn-color: $crem;  // textul butoanelor închise la culoare
 
 // Dimensiunile de ecran: aceleași praguri ca în layoutul site-ului (mediu de la 701px, mare de la 1001px)
 $grid-breakpoints: (
@@ -63,7 +62,6 @@ $line-height-base: 1.6;          // ca în site (Bootstrap are 1.5)
 $enable-shadows: true;           // umbre pe butoane și pe câmpuri
 $btn-font-weight: 700;
 $card-border-color: $salvie;
-$card-cap-bg: $piersica;
 $badge-border-radius: 2rem;      // insigne rotunde, ca pastilele
 
 @import "bootstrap/scss/bootstrap";

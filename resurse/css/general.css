@@ -53,6 +53,7 @@ body {
     --tabel-coloana-impara: var(--c-alb);
     --tabel-coloana-para: var(--c-salvie-deschis);
     --tabel-antet: var(--c-verde);
+    --tabel-text-antet: var(--c-alb);      /* alb pe verde: contrast 4,6:1 (crema ar avea 4,37:1, sub pragul de 4,5:1) */
     --tabel-rand-hover: var(--c-salvie);
     --tabel-celula-hover: var(--c-piersica);
     --tabel-border: var(--c-salvie);
@@ -192,7 +193,7 @@ main > section {
 #galerie-statica { background-color: var(--fundal-galerie); }
 .pagina > section { background-color: var(--fundal-pagina); }
 
-/* Subsecțiunile din zone sunt despărțite de conținutul de deasupra printr-o linie punctată. */
+/* Subsecțiunile din zone sunt despărțite de conținutul de deasupra printr-o linie întreruptă. */
 #descopera > section + section,
 #ghid-preparare > section {
     border-block-start: 0.125rem dashed var(--culoare-border);

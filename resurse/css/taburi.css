@@ -17,8 +17,6 @@
 }
 
 .container-iframe iframe {
-    display: block;
-    max-width: none;
     border: 0.25rem solid var(--tab-border);
 }
 
@@ -51,7 +49,8 @@
     box-shadow:
         inset 0 0 0.9rem 0.35rem var(--tab-stralucire),
         inset 0 0 0 0.15rem var(--tab-fundal);
-    transition: box-shadow 0.35s ease, color 0.35s ease;
+    /* background-size: pata de la hover din linkuri.css; fără ea, tranziția de aici ar înlocui-o pe a linkurilor. */
+    transition: box-shadow 0.35s ease, color 0.35s ease, background-size var(--durata-pata) ease;
 }
 
 .taburi-iframe a:hover,
